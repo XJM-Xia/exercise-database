@@ -1117,13 +1117,12 @@
     },
     "bodyweight-alternating-reverse-lunges": {
       "name": "Fente arrière alternée au poids du corps",
+      "description": "Une fente en pas arrière qui renforce les fessiers et les quadriceps : la cousine de la fente avant qui ménage les genoux.",
       "aliases": [
         "fentes arrière alternées",
-        "fente arrière au poids du corps",
         "alternating reverse lunge",
         "fente en pas arrière alternée"
-      ],
-      "description": "Une fente en pas arrière qui renforce les fessiers et les quadriceps : la cousine de la fente avant qui ménage les genoux."
+      ]
     },
     "bodyweight-box-squat": {
       "name": "Box squat au poids du corps",
@@ -5988,13 +5987,12 @@
     },
     "straight-arm-rope-pulldown-light": {
       "name": "Tirage bras tendus à la corde (poulie, charge légère)",
+      "description": "Un tirage bras tendus debout à la corde : les épaules s'étendent et les mains balaient de haut en bas vers les cuisses.",
       "aliases": [
         "Tirage bras tendus léger à la corde",
-        "Tirage bras tendus à la poulie haute",
         "Pull-over debout à la poulie haute avec corde",
         "Straight arm rope pulldown"
-      ],
-      "description": "Un tirage bras tendus debout à la corde : les épaules s'étendent et les mains balaient de haut en bas vers les cuisses."
+      ]
     },
     "straight-bar-bench-mid-row": {
       "name": "Rowing buste penché à la barre, debout sur banc",
@@ -6378,13 +6376,12 @@
     },
     "suspension-row": {
       "name": "Rowing aux sangles de suspension",
+      "description": "Inclinez-vous en arrière, corps gainé et bras tendus, puis tirez la poitrine vers les poignées des sangles de suspension.",
       "aliases": [
-        "traction australienne aux sangles de suspension",
         "tirage horizontal aux sangles de suspension",
         "rowing inversé aux sangles de suspension",
         "suspension strap row"
-      ],
-      "description": "Inclinez-vous en arrière, corps gainé et bras tendus, puis tirez la poitrine vers les poignées des sangles de suspension."
+      ]
     },
     "suspension-shoulder-scarecrow": {
       "name": "Rowing avec rotation externe aux sangles de suspension",

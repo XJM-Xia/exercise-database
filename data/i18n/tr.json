@@ -2882,16 +2882,15 @@
     },
     "dumbbell-row-unilateral": {
       "name": "Diz ve El Sehpada Tek Kol Dambıl Row",
+      "description": "Sehpa destekli tek kol dambıl row: kanat kasları, orta sırt ve biseps için klasik sırt kalınlığı hareketi.",
       "aliases": [
         "Diz ve El Sehpada Tek Kol Dambıl Row",
         "Sehpada tek kol dambıl row",
-        "Tek kol dambıl row",
         "Unilateral dumbbell row",
         "One arm dumbbell row",
         "Tek kol row",
         "Tek Taraflı Dambıl Row"
-      ],
-      "description": "Sehpa destekli tek kol dambıl row: kanat kasları, orta sırt ve biseps için klasik sırt kalınlığı hareketi."
+      ]
     },
     "dumbbell-russian-twist": {
       "name": "Dambıl Russian Twist",
@@ -5818,16 +5817,15 @@
     },
     "single-leg-barbell-squat": {
       "name": "Barbell Bulgarian Split Squat (Arka Ayak Alçak Kutuda)",
+      "description": "Bar sırtta, ön bacak üzerinde uyluk paralele yaklaşana kadar inilen, arka ayağı yükseltilmiş bir split squat.",
       "aliases": [
         "Barbell Bulgarian Split Squat (Arka Ayak Alçak Kutuda)",
-        "Barbell Bulgarian split squat",
         "Barbell bulgar squat",
         "Barbell ile tek bacak squat",
         "Arka ayak yükseltilmiş barbell split squat",
         "Single-leg barbell squat",
         "Tek Bacak Barbell Squat"
-      ],
-      "description": "Bar sırtta, ön bacak üzerinde uyluk paralele yaklaşana kadar inilen, arka ayağı yükseltilmiş bir split squat."
+      ]
     },
     "single-leg-bound": {
       "name": "Tek Bacakla İleri Sıçrama",

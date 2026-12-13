@@ -612,14 +612,13 @@
     },
     "barbell-bent-over-row-overhand": {
       "name": "Remo inclinado con barra y agarre prono",
+      "description": "Remo con barra en bisagra de cadera, con las palmas hacia abajo y la barra hacia el ombligo, que carga a la vez los dorsales y la zona media de la espalda.",
       "aliases": [
         "remo con barra con agarre prono",
-        "remo inclinado con barra",
         "remo con barra en pronación",
         "remo con barra con las palmas hacia abajo",
         "barbell bent over row"
-      ],
-      "description": "Remo con barra en bisagra de cadera, con las palmas hacia abajo y la barra hacia el ombligo, que carga a la vez los dorsales y la zona media de la espalda."
+      ]
     },
     "barbell-box-squats": {
       "name": "Sentadilla al cajón con barra",
@@ -2844,14 +2843,13 @@
     },
     "dumbbell-single-arm-chest-press": {
       "name": "Press de pecho a una mano con mancuerna",
+      "description": "Press de banca con una sola mancuerna que trabaja el pecho con antirrotación del core integrada: trabajo de día de empuje que también entrena el core.",
       "aliases": [
-        "press de banca a una mano con mancuerna",
         "press unilateral con mancuerna",
         "press de pecho unilateral con mancuerna",
         "press con mancuerna a un brazo",
         "single arm dumbbell chest press"
-      ],
-      "description": "Press de banca con una sola mancuerna que trabaja el pecho con antirrotación del core integrada: trabajo de día de empuje que también entrena el core."
+      ]
     },
     "dumbbell-single-arm-clean-and-press": {
       "name": "Cargada y press a una mano con mancuerna",
@@ -2885,13 +2883,12 @@
     },
     "dumbbell-single-arm-row": {
       "name": "Remo a una mano con mancuerna",
+      "description": "El remo clásico con apoyo en banco que trabaja los dorsales y el bíceps con un brazo cada vez. Un básico del día de tracción en cualquier gimnasio.",
       "aliases": [
-        "Remo unilateral con mancuerna",
         "Remo con mancuerna a un brazo",
         "Remo serrucho con mancuerna",
         "One-arm dumbbell row"
-      ],
-      "description": "El remo clásico con apoyo en banco que trabaja los dorsales y el bíceps con un brazo cada vez. Un básico del día de tracción en cualquier gimnasio."
+      ]
     },
     "dumbbell-single-arm-upright-row": {
       "name": "Remo al mentón a una mano con mancuerna",
@@ -3352,13 +3349,12 @@
     },
     "goblet-squat-prying-hold": {
       "name": "Sentadilla goblet isométrica con apertura de cadera",
+      "description": "Una sentadilla goblet profunda mantenida abajo mientras los codos empujan las rodillas hacia fuera y la cadera se desplaza.",
       "aliases": [
-        "sentadilla goblet con apertura de rodillas",
         "goblet squat prying",
         "mantenimiento en sentadilla goblet con kettlebell",
         "goblet squat hold"
-      ],
-      "description": "Una sentadilla goblet profunda mantenida abajo mientras los codos empujan las rodillas hacia fuera y la cadera se desplaza."
+      ]
     },
     "good-mornings": {
       "name": "Buenos días",
@@ -3434,13 +3430,12 @@
     },
     "hamstring-curl": {
       "name": "Curl femoral boca abajo con mancuerna",
+      "description": "Curl femoral boca abajo con una mancuerna sujeta entre los pies. Aísla los isquiotibiales sin máquina de curl femoral.",
       "aliases": [
-        "curl femoral tumbado con mancuerna",
         "curl de isquiotibiales con mancuerna",
         "curl femoral con mancuerna entre los pies",
         "prone dumbbell leg curl"
-      ],
-      "description": "Curl femoral boca abajo con una mancuerna sujeta entre los pies. Aísla los isquiotibiales sin máquina de curl femoral."
+      ]
     },
     "hand-plank": {
       "name": "Plancha alta sobre manos",
@@ -6132,13 +6127,12 @@
     },
     "straight-arm-rope-pulldown-light": {
       "name": "Jalón con brazos rectos en polea con cuerda (ligero)",
+      "description": "Jalón de pie con brazos rectos y cuerda: los hombros se extienden y las manos barren desde arriba hacia los muslos.",
       "aliases": [
         "jalón con brazos rectos con cuerda",
-        "pullover en polea con cuerda",
         "jalón con brazos estirados ligero",
         "straight arm pulldown"
-      ],
-      "description": "Jalón de pie con brazos rectos y cuerda: los hombros se extienden y las manos barren desde arriba hacia los muslos."
+      ]
     },
     "straight-bar-bench-mid-row": {
       "name": "Remo medio con barra recta sobre banco",
@@ -6421,13 +6415,12 @@
     },
     "suspension-inverted-row": {
       "name": "Remo invertido con cintas de suspensión",
+      "description": "Remo invertido con cintas de suspensión: inclínate hacia atrás con las piernas rectas y lleva el pecho hacia las asas para trabajar los dorsales y la espalda alta.",
       "aliases": [
-        "Remo con cintas de suspensión",
         "Remo australiano con cintas de suspensión",
         "Remo invertido con correas de suspensión",
         "Remo con cintas"
-      ],
-      "description": "Remo invertido con cintas de suspensión: inclínate hacia atrás con las piernas rectas y lleva el pecho hacia las asas para trabajar los dorsales y la espalda alta."
+      ]
     },
     "suspension-inverted-shoulder-press": {
       "name": "Press de hombros invertido con cintas de suspensión",
@@ -6530,14 +6523,13 @@
     },
     "suspension-row": {
       "name": "Remo con cintas de suspensión",
+      "description": "Remo invertido con cintas de suspensión: inclínate hacia atrás desde unas cintas ancladas arriba y lleva el pecho a las asas con el cuerpo rígido como en una plancha.",
       "aliases": [
-        "remo invertido con cintas de suspensión",
         "remo australiano con cintas",
         "remo con correas de suspensión",
         "remo en cintas",
         "suspension row"
-      ],
-      "description": "Remo invertido con cintas de suspensión: inclínate hacia atrás desde unas cintas ancladas arriba y lleva el pecho a las asas con el cuerpo rígido como en una plancha."
+      ]
     },
     "suspension-shoulder-scarecrow": {
       "name": "Espantapájaros con cintas de suspensión",

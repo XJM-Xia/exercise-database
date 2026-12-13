@@ -1316,13 +1316,12 @@
     },
     "burpee": {
       "name": "Burpee",
+      "description": "Agachamento com apoio das mãos, pernas lançadas para trás e flexão de braço, seguidos de uma subida na ponta dos pés com os braços estendidos acima da cabeça.",
       "aliases": [
         "burpees",
         "burpee com flexão",
-        "burpee sem salto",
-        "squat thrust"
-      ],
-      "description": "Agachamento com apoio das mãos, pernas lançadas para trás e flexão de braço, seguidos de uma subida na ponta dos pés com os braços estendidos acima da cabeça."
+        "burpee sem salto"
+      ]
     },
     "butterfly-swim": {
       "name": "Nado borboleta",
@@ -2053,13 +2052,12 @@
     },
     "decline-crunch": {
       "name": "Abdominal supra declinado",
+      "description": "Flexão parcial do tronco no banco declinado, que tira as costas do estofado e carrega o abdômen contra a gravidade.",
       "aliases": [
-        "abdominal declinado",
         "abdominal no banco declinado",
         "abdominal supra no banco declinado",
         "decline crunch"
-      ],
-      "description": "Flexão parcial do tronco no banco declinado, que tira as costas do estofado e carrega o abdômen contra a gravidade."
+      ]
     },
     "decline-machine-chest-press": {
       "name": "Supino declinado na máquina",
@@ -2589,13 +2587,12 @@
     },
     "dumbbell-neutral-grip-bent-over-row": {
       "name": "Remada curvada com halteres, pegada neutra",
+      "description": "Remada em pé com o tronco inclinado, um halter em cada mão e as palmas voltadas uma para a outra. Trabalha os dorsais e a parte superior das costas.",
       "aliases": [
-        "remada curvada bilateral com halteres",
         "remada curvada com halteres e palmas para dentro",
         "remada curvada com halteres em pegada martelo",
         "neutral-grip dumbbell row"
-      ],
-      "description": "Remada em pé com o tronco inclinado, um halter em cada mão e as palmas voltadas uma para a outra. Trabalha os dorsais e a parte superior das costas."
+      ]
     },
     "dumbbell-neutral-high-incline-bench-press": {
       "name": "Supino com halteres em inclinação alta, pegada neutra",
@@ -2789,13 +2786,12 @@
     },
     "dumbbell-single-arm-chest-press": {
       "name": "Supino unilateral com halter",
+      "description": "Supino com um único halter no banco reto, que treina o peitoral com trabalho antirrotação do core: um exercício do treino de empurrar que também vale como treino de core.",
       "aliases": [
-        "supino reto unilateral com halter",
         "supino com um braço só",
         "supino unilateral no banco",
         "single arm dumbbell chest press"
-      ],
-      "description": "Supino com um único halter no banco reto, que treina o peitoral com trabalho antirrotação do core: um exercício do treino de empurrar que também vale como treino de core."
+      ]
     },
     "dumbbell-single-arm-clean-and-press": {
       "name": "Clean e desenvolvimento unilateral com halter",
@@ -4465,13 +4461,12 @@
     },
     "machine-pulldown": {
       "name": "Puxada frontal na polia",
+      "description": "Puxada vertical na polia, feita na posição sentada. A barra larga desce de cima da cabeça até a parte superior do peito para trabalhar os dorsais e o bíceps.",
       "aliases": [
         "puxada alta",
         "puxada na frente",
-        "puxada frontal com pegada aberta",
         "lat pulldown"
-      ],
-      "description": "Puxada vertical na polia, feita na posição sentada. A barra larga desce de cima da cabeça até a parte superior do peito para trabalhar os dorsais e o bíceps."
+      ]
     },
     "machine-seated-cable-row": {
       "name": "Remada baixa na polia, pegada fechada",
@@ -5291,13 +5286,12 @@
     },
     "single-arm-dumbbell-bench-press": {
       "name": "Supino reto unilateral com halter",
+      "description": "Supino com um halter, deitado de barriga para cima no banco reto, descendo ao lado do peito e estendendo o braço sobre o ombro.",
       "aliases": [
-        "supino unilateral com halter",
         "supino com um braço",
         "supino com halter um braço",
         "one arm dumbbell bench press"
-      ],
-      "description": "Supino com um halter, deitado de barriga para cima no banco reto, descendo ao lado do peito e estendendo o braço sobre o ombro."
+      ]
     },
     "single-arm-dumbbell-overhead-press": {
       "name": "Desenvolvimento unilateral com halter em pé",
@@ -5994,13 +5988,12 @@
     },
     "straight-arm-rope-pulldown-light": {
       "name": "Pulldown na polia com corda (carga leve)",
+      "description": "Pulldown em pé na polia alta com corda e cotovelos quase estendidos. A extensão dos ombros leva as mãos em arco até as coxas.",
       "aliases": [
         "pulldown com corda",
-        "pullover na polia com corda",
         "puxada na polia com corda e braços estendidos",
         "straight-arm rope pulldown"
-      ],
-      "description": "Pulldown em pé na polia alta com corda e cotovelos quase estendidos. A extensão dos ombros leva as mãos em arco até as coxas."
+      ]
     },
     "straight-bar-bench-mid-row": {
       "name": "Remada curvada com barra em pé no banco",
@@ -6388,13 +6381,12 @@
     },
     "suspension-row": {
       "name": "Remada nas fitas de suspensão",
+      "description": "Incline o corpo para trás com as fitas de suspensão presas no alto. Puxe o peito em direção às alças e mantenha o alinhamento de prancha.",
       "aliases": [
         "remada suspensa",
-        "remada invertida nas fitas de suspensão",
         "remada com peso corporal em suspensão",
         "suspension row"
-      ],
-      "description": "Incline o corpo para trás com as fitas de suspensão presas no alto. Puxe o peito em direção às alças e mantenha o alinhamento de prancha."
+      ]
     },
     "suspension-shoulder-scarecrow": {
       "name": "Remada com rotação externa nas fitas de suspensão",

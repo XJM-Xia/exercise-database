@@ -2084,13 +2084,12 @@
     },
     "decline-sit-up": {
       "name": "Częściowe siady z leżenia na ławce skośnej głową w dół",
+      "description": "Leżąc na ławce skośnej głową w dół, unosisz głowę i barki w częściowym zgięciu tułowia. Miednica pozostaje oparta na ławce.",
       "aliases": [
         "Krótkie brzuszki na ławce skośnej",
         "Częściowe brzuszki głową w dół",
-        "Spięcia brzucha na ławce skośnej głową w dół",
         "Partial decline sit-up"
-      ],
-      "description": "Leżąc na ławce skośnej głową w dół, unosisz głowę i barki w częściowym zgięciu tułowia. Miednica pozostaje oparta na ławce."
+      ]
     },
     "deficit-barbell-romanian-deadlift": {
       "name": "Martwy ciąg rumuński ze sztangą z deficytu",
@@ -6375,13 +6374,12 @@
     },
     "suspension-row": {
       "name": "Wiosłowanie na taśmach podwieszanych",
+      "description": "Odchyl się w tył na taśmach podwieszanych i przyciągnij klatkę piersiową do uchwytów. Utrzymuj ciało w jednej linii przez całe powtórzenie.",
       "aliases": [
-        "Podciąganie australijskie na taśmach podwieszanych",
         "Przyciąganie klatki piersiowej do uchwytów taśm",
         "Wiosłowanie w odchyleniu na taśmach podwieszanych",
         "Suspension row"
-      ],
-      "description": "Odchyl się w tył na taśmach podwieszanych i przyciągnij klatkę piersiową do uchwytów. Utrzymuj ciało w jednej linii przez całe powtórzenie."
+      ]
     },
     "suspension-shoulder-scarecrow": {
       "name": "Wiosłowanie z rotacją zewnętrzną barków na taśmach podwieszanych",

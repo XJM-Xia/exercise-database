@@ -6108,14 +6108,13 @@
     },
     "single-leg-hip-thrust": {
       "name": "单腿臀推",
+      "description": "头和上背部贴地，用一条腿发力抬髋，另一条腿伸直悬空。",
       "aliases": [
         "单腿臀推",
         "地面单腿臀推",
         "单脚臀推",
-        "单腿臀桥",
         "Single-Leg Hip Thrust"
-      ],
-      "description": "头和上背部贴地，用一条腿发力抬髋，另一条腿伸直悬空。"
+      ]
     },
     "single-leg-hop": {
       "name": "单腿跳",
@@ -7140,14 +7139,13 @@
     },
     "suspension-row": {
       "name": "悬挂带划船",
+      "description": "悬挂带版反向划船：从头顶上方的悬挂带下身体后倾，保持平板支撑般的笔直姿态，把胸部拉向把手。",
       "aliases": [
         "悬挂带划船",
-        "悬挂带反向划船",
         "悬吊带划船",
         "悬挂绳划船",
         "Suspension Row"
-      ],
-      "description": "悬挂带版反向划船：从头顶上方的悬挂带下身体后倾，保持平板支撑般的笔直姿态，把胸部拉向把手。"
+      ]
     },
     "suspension-shoulder-scarecrow": {
       "name": "悬挂带稻草人式肩外旋",
@@ -7729,14 +7727,13 @@
     },
     "wide-push-ups": {
       "name": "超宽距俯卧撑",
+      "description": "低位正面视角的地面俯卧撑，双手间距很宽，约为肩宽的 1.5-2 倍。",
       "aliases": [
         "超宽距俯卧撑",
-        "宽距俯卧撑",
         "大宽距俯卧撑",
         "Extra-Wide Push-Up",
         "Wide Push-Ups"
-      ],
-      "description": "低位正面视角的地面俯卧撑，双手间距很宽，约为肩宽的 1.5-2 倍。"
+      ]
     },
     "worlds-greatest-stretch": {
       "name": "世界上最伟大的拉伸",

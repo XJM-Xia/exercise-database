@@ -2453,12 +2453,12 @@
     },
     "dumbbell-goblet-squat": {
       "name": "Goblet Squat mit Kurzhantel",
+      "description": "Eine Kniebeuge mit einer Kurzhantel vor der Brust: der sauberste Weg, das Bewegungsmuster der Kniebeuge zu vermitteln.",
       "aliases": [
         "Kniebeuge mit einer Kurzhantel vor der Brust",
         "Dumbbell Goblet Squat",
         "Goblet-Kniebeuge mit Kurzhantel"
-      ],
-      "description": "Eine Kniebeuge wie ohne Gewicht, belastet mit einer Kurzhantel vor der Brust: der sauberste Weg, das Bewegungsmuster der Kniebeuge zu vermitteln."
+      ]
     },
     "dumbbell-good-morning": {
       "name": "Good Morning mit Kurzhantel",
@@ -4350,12 +4350,12 @@
     },
     "machine-face-pulls": {
       "name": "Face Pull am Kabelzug mit Seil stehend",
+      "description": "Zug mit dem Seil vom hohen Kabelzug zum Gesicht für die hintere Schulter und den oberen Rücken: die bewährte Übung gegen nach vorn gerollte Schultern.",
       "aliases": [
         "Zug zur Stirn am Kabelzug mit Seil im Stand",
         "Cable Rope Face Pulls",
         "Stehender Face Pull mit Seil am hohen Kabelzug"
-      ],
-      "description": "Steh vor dem Kabelzug, das Seil ist knapp über Augenhöhe eingehängt. Zieh die Seilenden mit weit geführten Ellbogen seitlich neben das Gesicht."
+      ]
     },
     "machine-front-military-press": {
       "name": "Military Press an der Maschine (mit Scheiben beladen)",

@@ -1166,15 +1166,14 @@
     },
     "bodyweight-alternating-reverse-lunges": {
       "name": "맨몸 얼터네이팅 리버스 런지",
+      "description": "뒤로 발을 내딛으며 둔근과 대퇴사두근을 기르는 런지로, 포워드 런지보다 무릎 부담이 적은 형제 동작입니다.",
       "aliases": [
         "얼터네이팅 리버스 런지",
         "번갈아 뒤로 런지",
         "교차 리버스 런지",
-        "맨몸 리버스 런지",
         "Alternating Reverse Lunges",
         "Bodyweight Alternating Reverse Lunges"
-      ],
-      "description": "뒤로 발을 내딛으며 둔근과 대퇴사두근을 기르는 런지로, 포워드 런지보다 무릎 부담이 적은 형제 동작입니다."
+      ]
     },
     "bodyweight-box-squat": {
       "name": "맨몸 박스 스쿼트",
@@ -2535,14 +2534,13 @@
     },
     "dumbbell-goblet-reverse-lunge": {
       "name": "덤벨 고블릿 리버스 런지",
+      "description": "덤벨 하나를 가슴 앞에 고블릿으로 들고 뒤로 내딛는 런지로, 포워드 런지보다 무릎 부담이 적고 둔근 비중이 큽니다.",
       "aliases": [
         "고블릿 리버스 런지",
         "고블릿 뒤로 런지",
-        "덤벨 리버스 런지",
         "Goblet Reverse Lunge",
         "Dumbbell Goblet Reverse Lunge"
-      ],
-      "description": "덤벨 하나를 가슴 앞에 고블릿으로 들고 뒤로 내딛는 런지로, 포워드 런지보다 무릎 부담이 적고 둔근 비중이 큽니다."
+      ]
     },
     "dumbbell-goblet-split-squat": {
       "name": "덤벨 고블릿 스플릿 스쿼트",
@@ -2557,13 +2555,12 @@
     },
     "dumbbell-goblet-squat": {
       "name": "덤벨 고블릿 스쿼트",
+      "description": "덤벨 하나를 가슴 앞에 들고 하는 스쿼트로, 스쿼트 패턴을 가르치는 가장 깔끔한 방법입니다.",
       "aliases": [
         "고블릿 스쿼트",
         "고블렛 스쿼트",
-        "덤벨 스쿼트",
         "Dumbbell Goblet Squat"
-      ],
-      "description": "덤벨 하나를 가슴 앞에 들고 하는 스쿼트로, 스쿼트 패턴을 가르치는 가장 깔끔한 방법입니다."
+      ]
     },
     "dumbbell-good-morning": {
       "name": "덤벨 굿모닝",
@@ -6657,13 +6654,12 @@
     },
     "suspension-inverted-row": {
       "name": "서스펜션 인버티드 로우",
+      "description": "서스펜션 인버티드 로우: 다리를 편 채 뒤로 기대고 가슴을 손잡이 쪽으로 당겨 광배근과 등 상부를 훈련합니다.",
       "aliases": [
         "서스펜션 스트랩 인버티드 로우",
         "서스펜션 바디 로우",
-        "서스펜션 로우",
         "Suspension Inverted Row"
-      ],
-      "description": "서스펜션 인버티드 로우: 다리를 편 채 뒤로 기대고 가슴을 손잡이 쪽으로 당겨 광배근과 등 상부를 훈련합니다."
+      ]
     },
     "suspension-inverted-shoulder-press": {
       "name": "서스펜션 인버티드 숄더 프레스",
@@ -6765,13 +6761,12 @@
     },
     "suspension-row": {
       "name": "서스펜션 로우",
+      "description": "머리 위 스트랩에 몸을 뒤로 기댄 뒤, 플랭크처럼 몸을 곧게 유지하며 가슴을 손잡이까지 당기는 서스펜션 인버티드 로우입니다.",
       "aliases": [
         "서스펜션 스트랩 로우",
-        "서스펜션 인버티드 로우",
         "스트랩 로우",
         "Suspension Row"
-      ],
-      "description": "머리 위 스트랩에 몸을 뒤로 기댄 뒤, 플랭크처럼 몸을 곧게 유지하며 가슴을 손잡이까지 당기는 서스펜션 인버티드 로우입니다."
+      ]
     },
     "suspension-shoulder-scarecrow": {
       "name": "서스펜션 숄더 스케어크로",
