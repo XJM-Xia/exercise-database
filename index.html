@@ -1,370 +1,859 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="color-scheme" content="dark light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
-  <title>MoveKit Exercise Database | Open 3D Exercises in 13 Languages</title>
-  <meta name="description" content="Interactive browser for the open CC BY 4.0 MoveKit Exercise Database: searchable 3D exercises across all muscles, equipment types, movement patterns, and 13 languages with JSON, CSV, and ExerciseDB compatibility." />
-  <meta property="og:title" content="MoveKit Exercise Database | Open 3D Exercises in 13 Languages" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#F6F7F8" />
+  <title>MoveKit Open Exercise Database | 3D Exercises in 13 Languages</title>
+  <meta name="description" content="Browse the open CC BY 4.0 MoveKit Exercise Database: searchable 3D exercises across every muscle, equipment type and movement pattern in 13 languages, with JSON, CSV and ExerciseDB-compatible output." />
+  <meta property="og:title" content="MoveKit Open Exercise Database | 3D Exercises in 13 Languages" />
   <meta property="og:description" content="Zero-key ExerciseDB alternative in JSON and CSV with muscles, equipment, MET values, crosswalks, and 3D evaluation previews." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://movekit-dev.github.io/exercise-database/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B0F14'/%3E%3Cpolygon points='50,19 78.5,33.2 50,47.4 21.5,33.2' fill='%23FFFFFF'/%3E%3Cpolygon points='20.6,35.1 48.9,49.3 48.9,79.3 20.6,65.1' fill='%23FFFFFF'/%3E%3Cpolygon points='79.4,35.1 79.4,65.1 51.1,79.3 51.1,49.3' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Sora:wght@400;500;600;700&amp;display=swap" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("mk_exdb_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute("content", "#0B0F14");
+        }
+      } catch (err) {}
+    })();
+  </script>
   <style>
+    /* ==== Shared MoveKit storefront system (keep in sync with setup.html) ==== */
     :root {
-      --bg: #0b0e14;
-      --bg-elev: #121722;
-      --bg-card: #161c2a;
-      --bg-chip: #1e2638;
-      --bg-chip-hover: #28334b;
-      --border: #263148;
-      --border-strong: #394868;
-      --text: #eef2f9;
-      --text-muted: #9aa7c0;
-      --text-dim: #73829e;
-      --accent: #38bdf8;
-      --accent-strong: #0ea5e9;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.14);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --radius: 14px;
-      --radius-sm: 9px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color-scheme: light;
+      --bg: #F6F7F8;
+      --fg: #0B0F14;
+      --card: #FFFFFF;
+      --media-bg: #F0F1F3;
+      --muted: #F0F1F3;
+      --muted-hover: #E5E8EC;
+      --muted-fg: #55606D;
+      --border: #E6E8EB;
+      --border-strong: #D0D5DC;
+      --primary: #0B0F14;
+      --primary-fg: #FFFFFF;
+      --primary-hover: #1D2430;
+      --success: #16A34A;
+      --glass: rgba(246, 247, 248, 0.88);
+      --ring: rgba(11, 15, 20, 0.1);
+      --backdrop: rgba(11, 15, 20, 0.42);
+      --shadow-card: 0 1px 2px rgba(11, 15, 20, 0.04), 0 14px 32px -14px rgba(11, 15, 20, 0.16);
+      --shadow-pop: 0 2px 6px rgba(11, 15, 20, 0.05), 0 24px 56px -16px rgba(11, 15, 20, 0.24);
+      --radius-card: 16px;
+      --radius-pill: 9999px;
+      --font-sans: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    [data-theme="light"] {
-      --bg: #f6f8fc;
-      --bg-elev: #ffffff;
-      --bg-card: #ffffff;
-      --bg-chip: #edf2f8;
-      --bg-chip-hover: #dfe7f2;
-      --border: #d8e1ee;
-      --border-strong: #b6c5dc;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --accent: #0284c7;
-      --accent-strong: #0369a1;
-      --accent-soft: rgba(2, 132, 199, 0.11);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.12);
-      --amber: #b45309;
-      --amber-soft: rgba(180, 83, 9, 0.12);
-      --rose: #be123c;
-      --rose-soft: rgba(190, 18, 60, 0.11);
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0B0F14;
+      --fg: #F4F6F8;
+      --card: #121720;
+      --media-bg: #E9EBEE;
+      --muted: #1A222E;
+      --muted-hover: #242E3D;
+      --muted-fg: #98A4B3;
+      --border: #222B38;
+      --border-strong: #323E50;
+      --primary: #FFFFFF;
+      --primary-fg: #0B0F14;
+      --primary-hover: #E6E8EB;
+      --glass: rgba(11, 15, 20, 0.82);
+      --ring: rgba(244, 246, 248, 0.16);
+      --backdrop: rgba(0, 0, 0, 0.6);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 32px -14px rgba(0, 0, 0, 0.6);
+      --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.3), 0 24px 56px -16px rgba(0, 0, 0, 0.7);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    html, body {
+    [hidden] { display: none !important; }
+
+    html {
+      scrollbar-gutter: stable;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html.modal-open { overflow: hidden; }
+
+    body {
       margin: 0;
-      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    main { flex: 1; }
+
+    a { color: inherit; }
+
+    button, input, select { font-family: inherit; }
+
+    code { font-family: var(--font-mono); font-size: 0.92em; }
+
+    :focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    ::selection { background: var(--ring); }
 
     .container {
-      max-width: 1360px;
+      width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding-inline: 24px;
     }
 
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-      flex-wrap: wrap;
-      padding: 10px 0;
-    }
+    .ico-solid { fill: currentColor; stroke: none; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
-    }
+    [dir="rtl"] .ico-flip { transform: scaleX(-1); }
 
-    .brand:hover { text-decoration: none; }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.04em;
-    }
-
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    }
-
-    nav.topnav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link, .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 13px;
-      border-radius: var(--radius-sm);
+    .skip-link {
+      position: absolute;
+      top: -64px;
+      inset-inline-start: 12px;
+      z-index: 100;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--primary-fg);
       font-size: 13px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text);
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .nav-link:hover, .btn:hover {
-      background: var(--bg-chip);
-      border-color: var(--border-strong);
       text-decoration: none;
     }
 
-    .nav-link.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+    .skip-link:focus { top: 10px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
+    .header-inner {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--fg);
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 10px;
+    }
+
+    .mk-logo {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      display: block;
+    }
+
+    html[data-theme="dark"] .mk-logo circle { fill: #FFFFFF; }
+    html[data-theme="dark"] .mk-logo polygon { fill: #0B0F14; }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16.5px;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-badge {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--muted-fg);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      color: var(--muted-fg);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-pill:hover { background: var(--muted); color: var(--fg); }
+
+    .nav-pill.is-active {
+      background: var(--muted);
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--muted-fg);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover { background: var(--muted); color: var(--fg); }
+
+    .icon-btn .ico { width: 17px; height: 17px; }
+
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .mobile-pill, .menu-btn { display: none; }
+
+    .mobile-pill {
+      align-items: center;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mobile-menu {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      padding: 8px 12px 0;
+    }
+
+    .mobile-menu-sheet {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      box-shadow: var(--shadow-pop);
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      color: var(--fg);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .menu-link:hover { background: var(--muted); }
+    .menu-link.is-active { background: var(--muted); font-weight: 600; }
+    .menu-link .ico { color: var(--muted-fg); width: 14px; height: 14px; }
+
+    .mobile-menu-sheet .btn { margin-top: 6px; height: 44px; font-size: 14.5px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--muted); }
+
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn:disabled:hover { background: var(--card); }
+
     .btn-primary {
-      background: var(--accent-strong);
-      border-color: var(--accent-strong);
-      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
 
     .btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #06131f;
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
-    .btn-sm {
+    .btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
+
+    .btn.is-copied { color: var(--success); }
+
+    .link-btn {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Page head */
+    .page-head { padding-top: 24px; }
+
+    .page-title {
+      margin: 0 0 4px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted-fg);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    [dir="rtl"] .subtitle { text-align: right; }
+
+    .subtitle .nw { white-space: nowrap; }
+
+    /* Pill select */
+    .select-pill {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      height: 44px;
+      padding-inline-start: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .select-pill:focus-within {
+      border-color: var(--fg);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .select-lead {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      color: var(--muted-fg);
+      font-size: 12.5px;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .select-pill select {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      width: 100%;
+      max-width: 190px;
+      height: 100%;
+      margin: 0;
+      padding-block: 0;
+      padding-inline: 8px 32px;
+      border: 0;
+      border-radius: inherit;
+      outline: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .select-pill select option { background: var(--card); color: var(--fg); }
+
+    .select-pill .chev {
+      position: absolute;
+      inset-inline-end: 12px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      margin-top: -7px;
+      color: var(--muted-fg);
+      pointer-events: none;
+    }
+
+    /* Code blocks */
+    .code-card {
+      min-width: 0;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      min-height: 44px;
+      padding: 6px 8px;
+      padding-inline-start: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-label {
+      min-width: 0;
+      color: var(--muted-fg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      overflow-wrap: anywhere;
+    }
+
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      min-width: 0;
+      margin-inline-start: -6px;
+    }
+
+    .code-tab {
       height: 30px;
       padding: 0 10px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--muted-fg);
       font-size: 12px;
-      border-radius: 7px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
-    select.lang-select {
-      height: 36px;
-      padding: 0 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text);
-      font-size: 13px;
+    .code-tab:hover { color: var(--fg); }
+
+    .code-tab[aria-selected="true"] {
+      background: var(--card);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .copy-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      margin-inline-start: auto;
+      padding: 0 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .hero {
-      padding: 28px 0 20px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 20px;
-      align-items: end;
-    }
+    .copy-btn:hover { background: var(--muted); }
+    .copy-btn .ico { width: 13px; height: 13px; }
+    .copy-btn .icon-check { display: none; }
+    .copy-btn.is-copied { color: var(--success); }
+    .copy-btn.is-copied .icon-copy { display: none; }
+    .copy-btn.is-copied .icon-check { display: block; }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 3vw, 34px);
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .hero p {
+    .code-pre {
+      max-width: 100%;
+      max-height: 300px;
       margin: 0;
-      color: var(--text-muted);
-      max-width: 780px;
-      font-size: 15px;
+      padding: 14px;
+      overflow: auto;
+      direction: ltr;
+      text-align: left;
+      white-space: pre;
+      word-break: normal;
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      tab-size: 2;
     }
 
-    .hero-stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .code-pre code { font-size: inherit; }
 
-    .stat-pill {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      min-width: 96px;
-    }
-
-    .stat-pill strong {
-      display: block;
-      font-size: 18px;
-      line-height: 1.1;
-      color: var(--text);
-    }
-
-    .stat-pill span {
-      font-size: 11px;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .cta-banner {
+    /* Upgrade card */
+    .upgrade {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px 32px;
       flex-wrap: wrap;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      background: linear-gradient(90deg, var(--bg-elev), color-mix(in srgb, var(--accent-soft) 70%, var(--bg-elev)));
+      margin-top: 40px;
+      padding: 24px 28px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-card);
+      background: var(--card);
     }
 
-    .cta-banner-copy {
+    .upgrade-copy { flex: 1 1 420px; min-width: 0; }
+
+    .upgrade h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .upgrade p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted-fg);
       font-size: 13.5px;
-      color: var(--text-muted);
-      max-width: 820px;
+      line-height: 1.6;
     }
 
-    .cta-banner-copy strong { color: var(--text); }
-
-    .cta-banner-actions {
+    .upgrade-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .controls-panel {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    /* Footer */
+    .site-footer {
+      margin-top: 48px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-fg);
+      font-size: 12.5px;
     }
 
-    .search-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto auto;
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px 40px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      flex: 1 1 420px;
+      max-width: 660px;
+      min-width: 0;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px 16px;
+      max-width: 420px;
+    }
+
+    .site-footer a {
+      color: var(--fg);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: calc(100vw - 32px);
+      margin-inline: auto;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast .ico { color: var(--success); stroke-width: 2.6; }
+    .toast.is-plain .ico { display: none; }
+
+    @media (max-width: 899px) {
+      .site-header { height: 54px; }
+      .header-inner { display: flex; justify-content: space-between; gap: 10px; }
+      .main-nav, .brand-badge, .header-cta { display: none; }
+      .mobile-pill, .menu-btn { display: inline-flex; }
+      .menu-btn { display: inline-grid; }
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu { display: none !important; }
+    }
+
+    @media (max-width: 767px) {
+      .container { padding-inline: 16px; }
+      .page-head { padding-top: 14px; }
+      .page-title { font-size: 24px; }
+      .subtitle { margin-bottom: 12px; font-size: 12.5px; line-height: 1.45; }
+      .upgrade { margin-top: 32px; padding: 20px; }
+      .upgrade-actions, .upgrade-actions .btn { width: 100%; }
+      .site-footer { margin-top: 36px; }
+    }
+
+    @media (pointer: coarse) {
+      .select-pill select { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==== Library page ==== */
+    .controls {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      align-items: center;
+      margin-bottom: 20px;
     }
 
-    .search-box {
+    .control-row { display: contents; }
+
+    .search {
       position: relative;
-      display: flex;
-      align-items: center;
+      flex: 1;
+      min-width: 0;
     }
 
-    .search-box input {
+    .search input {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      height: 42px;
-      padding: 0 38px 0 14px;
-      border-radius: var(--radius-sm);
+      height: 44px;
+      margin: 0;
+      padding-block: 0;
+      padding-inline: 42px 42px;
       border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
+      border-radius: var(--radius-pill);
+      outline: 0;
+      background: var(--card);
+      color: var(--fg);
       font-size: 14px;
-      outline: none;
+      text-overflow: ellipsis;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+    .search input::placeholder { color: var(--muted-fg); opacity: 1; }
+
+    .search input::-webkit-search-cancel-button,
+    .search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+
+    .search input:focus {
+      border-color: var(--fg);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 15px;
+      margin-top: -8px;
+      color: var(--muted-fg);
+      pointer-events: none;
     }
 
     .search-clear {
       position: absolute;
-      inset-inline-end: 8px;
-      background: transparent;
+      top: 50%;
+      inset-inline-end: 7px;
+      width: 28px;
+      height: 28px;
+      margin-top: -14px;
+      display: grid;
+      place-items: center;
+      padding: 0;
       border: 0;
-      color: var(--text-dim);
-      font-size: 18px;
-      cursor: pointer;
-      display: none;
-      padding: 4px 6px;
-    }
-
-    .search-clear.visible { display: inline-block; }
-
-    .select-ctrl {
-      height: 42px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
+      border-radius: 50%;
+      background: var(--muted);
+      color: var(--muted-fg);
       cursor: pointer;
     }
 
-    .filter-section {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .search-clear:hover { background: var(--muted-hover); color: var(--fg); }
+    .search-clear .ico { width: 13px; height: 13px; }
 
-    .filter-header {
-      display: flex;
+    .pill-btn {
+      flex: none;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      gap: 7px;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
+
+    .pill-btn:hover { background: var(--muted); }
+    .pill-btn[aria-expanded="true"] { border-color: var(--fg); }
+    .pill-btn .ico { width: 15px; height: 15px; }
+
+    .count-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    /* Filter panel */
+    .filter-panel {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 20px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--card);
+    }
+
+    .filter-group { min-width: 0; }
 
     .filter-label {
-      font-size: 11px;
-      font-weight: 700;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 9px;
+      color: var(--muted-fg);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-dim);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0;
     }
 
     .chip-row {
@@ -376,95 +865,430 @@
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
+      gap: 6px;
+      max-width: 100%;
+      height: 30px;
+      padding: 0 11px;
       border: 1px solid var(--border);
-      background: var(--bg-chip);
-      color: var(--text-muted);
-      font-size: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--muted);
+      color: var(--fg);
+      font-size: 12.5px;
       font-weight: 500;
+      white-space: nowrap;
       cursor: pointer;
       user-select: none;
-      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
 
-    .chip:hover {
-      background: var(--bg-chip-hover);
-      color: var(--text);
+    .chip:hover { background: var(--muted-hover); }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
 
-    .chip.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+    .chip-count {
+      color: var(--muted-fg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .chip[aria-pressed="true"] .chip-count { color: inherit; opacity: 0.65; }
+
+    .filter-split {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 36px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--muted);
+    }
+
+    .segmented button {
+      height: 24px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--muted-fg);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .segmented button:hover { color: var(--fg); }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
       font-weight: 600;
     }
 
-    .chip .chip-count {
-      font-size: 11px;
-      opacity: 0.72;
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
     }
 
-    .filter-accordion {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
+    .switch-track {
+      position: relative;
+      flex: none;
+      width: 36px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      transition: background-color 0.15s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      inset-inline-start: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(11, 15, 20, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .switch[aria-checked="true"] .switch-track { background: var(--primary); }
+
+    .switch[aria-checked="true"] .switch-track::after {
+      background: var(--primary-fg);
+      transform: translateX(14px);
+    }
+
+    [dir="rtl"] .switch[aria-checked="true"] .switch-track::after { transform: translateX(-14px); }
+
+    .filter-foot {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
 
-    .filter-accordion[hidden] { display: none; }
-
+    /* Results bar */
     .results-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+    }
+
+    .result-summary {
+      color: var(--muted-fg);
       font-size: 13px;
-      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .active-tags {
       display: flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card:hover, .card:focus-within {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow);
-      transform: translateY(-2px);
-    }
-
-    .media-wrap {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #0d1117;
-      overflow: hidden;
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      height: 28px;
+      padding-inline: 11px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .media-wrap img, .media-wrap video {
+    .tag-pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag-pill:hover { background: var(--muted); }
+    .tag-pill .ico { width: 11px; height: 11px; color: var(--muted-fg); }
+
+    /* Grid and cards */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:focus-within { border-color: var(--border-strong); }
+
+    @media (hover: hover) {
+      .card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-card);
+        transform: translateY(-2px);
+      }
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--media-bg);
+      isolation: isolate;
+    }
+
+    .card-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+    }
+
+    .card-poster.is-broken { opacity: 0; }
+
+    .card-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 150ms ease;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .card-video.is-playing { opacity: 1; }
+
+    .media-tag, .media-duration {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 9px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #0B0F14;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .media-tag { top: 10px; inset-inline-start: 10px; }
+
+    .media-duration {
+      top: 10px;
+      inset-inline-end: 10px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.74);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(11, 15, 20, 0.1);
+      color: #0B0F14;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .play-btn .ico { width: 17px; height: 17px; margin-inline-start: 2px; }
+    [dir="rtl"] .play-btn .ico { margin-inline-start: -2px; }
+
+    .card-media.is-loading .play-btn::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border: 2px solid rgba(11, 15, 20, 0.1);
+      border-top-color: rgba(11, 15, 20, 0.5);
+      border-radius: 50%;
+      animation: mk-spin 0.8s linear infinite;
+    }
+
+    .card-media.is-playing .play-btn { opacity: 0; transform: scale(0.9); }
+    .card-media.is-playing .play-btn:focus-visible { opacity: 1; transform: none; }
+
+    @keyframes mk-spin { to { transform: rotate(360deg); } }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      padding: 14px 16px;
+    }
+
+    .card-title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      margin: 0;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    .card-desc {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      margin: 0;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      color: var(--muted-fg);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      background: var(--muted);
+      color: var(--fg);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag-outline {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--border);
+      color: var(--muted-fg);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted-fg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .act-btn:hover { background: var(--muted); color: var(--fg); }
+    .act-btn.is-copied, .act-btn.is-copied:hover { color: var(--success); }
+
+    .act-details {
+      margin-inline-start: auto;
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .act-details .ico { width: 13px; height: 13px; }
+
+    .skel-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      overflow: hidden;
+    }
+
+    .skel-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--media-bg);
+    }
+
+    .skel-media img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -473,404 +1297,587 @@
       display: block;
     }
 
-    .media-wrap video {
-      z-index: 2;
-      background: #0d1117;
+    .skel-body {
+      display: grid;
+      gap: 10px;
+      padding: 15px 16px;
     }
 
-    .play-badge {
-      position: absolute;
-      inset-inline-end: 10px;
-      bottom: 10px;
-      z-index: 3;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(11, 14, 20, 0.78);
-      color: #f8fafc;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      pointer-events: none;
-    }
-
-    .diff-badge {
-      position: absolute;
-      inset-inline-start: 10px;
-      top: 10px;
-      z-index: 3;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: capitalize;
-      backdrop-filter: blur(6px);
-    }
-
-    .diff-beginner { background: rgba(16, 185, 129, 0.85); color: #052e16; }
-    .diff-intermediate { background: rgba(245, 158, 11, 0.88); color: #451a03; }
-    .diff-advanced { background: rgba(244, 63, 94, 0.88); color: #fff1f2; }
-
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      flex: 1;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      cursor: pointer;
-    }
-
-    .card-title:hover { color: var(--accent); }
-
-    .card-id {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      flex-shrink: 0;
-      padding-top: 2px;
-    }
-
-    .card-desc {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
+    .skel-line {
+      height: 12px;
       border-radius: 6px;
-      background: var(--bg-chip);
-      color: var(--text-muted);
+      background: var(--muted);
+      animation: mk-pulse 1.4s ease-in-out infinite;
     }
 
-    .pill-muscle { background: var(--accent-soft); color: var(--accent); }
-    .pill-equip { background: var(--green-soft); color: var(--green); }
-    .pill-met { background: var(--amber-soft); color: var(--amber); font-family: var(--mono); }
+    .skel-line.is-title { width: 58%; height: 17px; }
+    .skel-line.is-short { width: 72%; }
+    .skel-line.is-chips { width: 40%; height: 22px; border-radius: var(--radius-pill); }
 
-    .card-actions {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .skel-foot { height: 41px; border-top: 1px solid var(--border); }
 
-    .card-actions .btn-sm { flex: 1; min-width: 78px; }
-
-    .load-more-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 26px 0 36px;
-    }
+    @keyframes mk-pulse { 50% { opacity: 0.5; } }
 
     .empty-state {
       grid-column: 1 / -1;
-      text-align: center;
-      padding: 54px 20px;
-      background: var(--bg-elev);
+      padding: 56px 20px;
       border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      color: var(--text-muted);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      color: var(--muted-fg);
+      text-align: center;
     }
 
+    .empty-state strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--fg);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .empty-state p { margin: 0 0 14px; font-size: 13px; }
+    .empty-state p:last-child { margin-bottom: 0; }
+
+    .load-more-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .load-progress {
+      color: var(--muted-fg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    /* Detail modal */
     dialog.modal {
-      width: min(860px, calc(100vw - 28px));
-      max-height: calc(100vh - 36px);
+      width: min(960px, calc(100vw - 32px));
+      max-width: none;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       padding: 0;
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      background: var(--bg-elev);
-      color: var(--text);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow-pop);
       overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    dialog.modal[open] { animation: mk-modal-in 0.18s ease; }
+
+    @keyframes mk-modal-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
     }
 
     dialog.modal::backdrop {
-      background: rgba(5, 8, 14, 0.75);
-      backdrop-filter: blur(4px);
+      background: var(--backdrop);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
     }
 
     .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
+      padding-block: 14px;
+      padding-inline: 22px 14px;
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--bg-elev);
-      z-index: 4;
+      background: var(--card);
     }
 
-    .modal-head h2 { margin: 0; font-size: 19px; }
+    .modal-heading { min-width: 0; }
+
+    .modal-title {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-sub {
+      margin: 2px 0 0;
+      overflow-wrap: anywhere;
+      color: var(--muted-fg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    [dir="rtl"] .modal-sub { direction: ltr; text-align: right; }
 
     .modal-body {
-      padding: 18px 20px 22px;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 22px;
+      padding: 20px 22px 24px;
     }
 
-    .modal-video-box {
+    .modal-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .modal-media {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #0d1117;
-      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--media-bg);
+      isolation: isolate;
+      cursor: pointer;
     }
 
-    .modal-video-box video {
+    .modal-poster {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 1;
     }
 
-    .modal-meta {
+    .modal-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 150ms ease;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .modal-video.is-playing { opacity: 1; }
+
+    .media-toggle {
+      position: absolute;
+      bottom: 10px;
+      inset-inline-start: 10px;
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #0B0F14;
+      cursor: pointer;
+    }
+
+    .media-toggle .ico { width: 14px; height: 14px; }
+    .media-toggle .icon-play { display: none; margin-inline-start: 1px; }
+    .media-toggle.is-paused .icon-play { display: block; }
+    .media-toggle.is-paused .icon-pause { display: none; }
+
+    .modal-note {
+      margin: 0;
+      color: var(--muted-fg);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .modal-note a, .modal-packs a {
+      color: var(--fg);
+      font-weight: 500;
+      text-underline-offset: 3px;
+    }
+
+    .modal-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .modal-col .card-chips { margin-top: 0; }
+
+    .modal-aliases, .modal-packs {
+      margin: 0;
+      color: var(--muted-fg);
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-aliases strong, .modal-packs strong { color: var(--fg); font-weight: 600; }
+
+    .modal-cta {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 13.5px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
     }
 
     .kv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .kv-cell {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-    }
-
-    .kv-cell span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .kv-cell strong { font-size: 13px; color: var(--text); }
-
-    .code-preview {
-      margin-top: 14px;
       grid-column: 1 / -1;
-      background: var(--bg);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin: 0;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      overflow-x: auto;
-      white-space: pre;
-      max-height: 220px;
+      border-radius: 14px;
+      background: var(--border);
+      overflow: hidden;
     }
 
-    .toast {
-      position: fixed;
-      inset-inline-end: 20px;
-      bottom: 20px;
-      z-index: 90;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--bg);
+    .kv {
+      min-width: 0;
+      padding: 10px 12px;
+      background: var(--card);
+    }
+
+    .kv dt {
+      color: var(--muted-fg);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .kv dd {
+      margin: 2px 0 0;
+      overflow-wrap: anywhere;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      line-height: 1.4;
     }
 
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0 40px;
-      margin-top: 32px;
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    .kv dd.is-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
     }
 
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-      .search-row { grid-template-columns: 1fr 1fr; }
-      .search-box { grid-column: 1 / -1; }
-      .modal-body { grid-template-columns: 1fr; }
+    .modal-code { grid-column: 1 / -1; }
+    .modal-code .code-pre { max-height: 260px; }
+
+    /* Localized content */
+    :lang(ko) { word-break: keep-all; }
+    :lang(ja), :lang(zh-CN) { line-break: strict; }
+
+    html:is(:lang(ar), :lang(hi), :lang(ja), :lang(ko), :lang(zh-CN)) :is(.card-title, .card-desc, .modal-title, .modal-desc, .modal-aliases, .chip, .tag, .tag-pill, .kv dd) {
+      letter-spacing: 0;
+    }
+
+    html:is(:lang(ar), :lang(hi)) .card-title { line-height: 1.5; }
+    html:is(:lang(ar), :lang(hi)) .card-desc { line-height: 1.6; }
+    html:is(:lang(ar), :lang(hi)) .modal-title { line-height: 1.5; }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 767px) {
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .search input { height: 40px; }
+
+      .control-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr);
+        gap: 8px;
+      }
+
+      .controls .select-pill, .controls .pill-btn { height: 36px; }
+      .controls .select-pill { padding-inline-start: 0; }
+      .controls .select-lead { display: none; }
+      .controls .select-pill select { max-width: none; padding-inline: 12px 28px; }
+      .controls .select-pill .chev { inset-inline-end: 10px; }
+      .controls .pill-btn { padding: 0 12px; }
+
+      .filter-panel { margin-bottom: 14px; padding: 16px; }
+      .filter-foot { justify-content: stretch; }
+      .filter-foot .btn { flex: 1; }
+
+      dialog.modal {
+        width: calc(100vw - 16px);
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        border-radius: 18px;
+      }
+
+      .modal-head { padding-inline: 16px 10px; }
+      .modal-body { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+      .kv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-cta .btn { flex: 1; }
+    }
+
+    /* Touch keyboards zoom the page on inputs under 16px */
+    @media (pointer: coarse) {
+      .search input { font-size: 16px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark">MK</span>
-        <span>MoveKit Exercise Database</span>
-        <span class="brand-tag">CC BY 4.0</span>
+  <a class="skip-link" href="#main">Skip to exercises</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="MoveKit Open Exercise Database">
+        <svg class="mk-logo" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#0B0F14"/>
+          <polygon points="50,19 78.5,33.2 50,47.4 21.5,33.2" fill="#FFFFFF"/>
+          <polygon points="20.6,35.1 48.9,49.3 48.9,79.3 20.6,65.1" fill="#FFFFFF"/>
+          <polygon points="79.4,35.1 79.4,65.1 51.1,79.3 51.1,49.3" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-name">MoveKit</span>
+        <span class="brand-badge">Open DB</span>
       </a>
-      <nav class="topnav" aria-label="Primary navigation">
-        <a class="nav-link active" href="./">Exercise Browser</a>
-        <a class="nav-link" href="./setup.html">SQL &amp; Migration Setup</a>
-        <a class="nav-link" href="https://github.com/movekit-dev/exercise-database" target="_blank" rel="noopener">GitHub Repo</a>
-        <select id="langSelect" class="lang-select" aria-label="Display language">
-          <option value="en">English (EN)</option>
-        </select>
-        <button id="themeToggle" class="btn" type="button" aria-label="Toggle color theme">Theme</button>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-pill is-active" href="./" aria-current="page">Library</a>
+        <a class="nav-pill" href="./setup.html">SQL &amp; Setup</a>
+        <a class="nav-pill" href="https://github.com/movekit-dev/exercise-database" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-pill" href="https://movekit.com/?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">MoveKit.com</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="mobile-pill" href="./setup.html">Setup</a>
+        <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="ico icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="ico icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Get Clean Packs</a>
+        <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu" hidden>
+      <nav class="mobile-menu-sheet" aria-label="Menu">
+        <a class="menu-link is-active" href="./" aria-current="page">Library</a>
+        <a class="menu-link" href="./setup.html">SQL &amp; Setup</a>
+        <a class="menu-link" href="https://github.com/movekit-dev/exercise-database" target="_blank" rel="noopener">GitHub <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="menu-link" href="https://movekit.com/?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">MoveKit.com <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="btn btn-primary" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Get Clean Packs</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <h1>Open 3D Exercise Database Browser</h1>
-        <p id="heroSubtitle">
-          Search the full catalog across all muscles, equipment types, movement patterns, and 13 languages.
-          Hover or tap any card to preview the 3D loopable clip, or copy clean JSON, ExerciseDB-compatible JSON, and MoveKit SDK snippets in one click.
+  <main id="main" class="container">
+    <section class="page-head" aria-label="Search and filters">
+      <h1 class="page-title">Open Exercise Database</h1>
+      <p id="subtitle" class="subtitle" dir="ltr"><span class="nw">Open 3D exercise metadata &middot;</span> <span class="nw">JSON and CSV &middot;</span> <span class="nw">13 languages &middot;</span> <span class="nw">CC BY 4.0</span></p>
+
+      <div class="controls">
+        <div class="search">
+          <svg class="ico search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="searchInput" type="search" placeholder="Search exercises" aria-label="Search exercises by name, alias, muscle or equipment" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+          <button id="clearSearch" class="search-clear" type="button" aria-label="Clear search" hidden>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="control-row">
+          <label class="select-pill">
+            <span class="select-lead"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3Z"/></svg></span>
+            <select id="langSelect" aria-label="Display language">
+              <option value="en">English</option>
+              <option value="pt-BR">Portugu&ecirc;s (Brasil)</option>
+              <option value="es">Espa&ntilde;ol</option>
+              <option value="de">Deutsch</option>
+              <option value="fr">Fran&ccedil;ais</option>
+              <option value="it">Italiano</option>
+              <option value="tr">T&uuml;rk&ccedil;e</option>
+              <option value="pl">Polski</option>
+              <option value="ko">&#54620;&#44397;&#50612;</option>
+              <option value="ja">&#26085;&#26412;&#35486;</option>
+              <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+              <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</option>
+              <option value="zh-CN">&#31616;&#20307;&#20013;&#25991;</option>
+            </select>
+            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+
+          <button id="filtersToggle" class="pill-btn" type="button" aria-expanded="false" aria-controls="filterPanel">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
+            <span>Filters</span>
+            <span id="filterBadge" class="count-badge" hidden>0</span>
+          </button>
+
+          <label class="select-pill">
+            <span class="select-lead">Sort</span>
+            <select id="sortSelect" aria-label="Sort exercises">
+              <option value="featured" selected>Featured</option>
+              <option value="az">A to Z</option>
+              <option value="za">Z to A</option>
+              <option value="duration">Duration</option>
+            </select>
+            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+      </div>
+
+      <div id="filterPanel" class="filter-panel" hidden>
+        <div class="filter-group" role="group" aria-labelledby="muscleFilterLabel">
+          <div class="filter-label"><span id="muscleFilterLabel">Primary Muscles</span><span id="muscleFilterCount" class="filter-count"></span></div>
+          <div id="muscleChips" class="chip-row"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="equipmentFilterLabel">
+          <div class="filter-label"><span id="equipmentFilterLabel">Equipment</span><span id="equipmentFilterCount" class="filter-count"></span></div>
+          <div id="equipmentChips" class="chip-row"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="patternFilterLabel">
+          <div class="filter-label"><span id="patternFilterLabel">Movement Patterns</span><span id="patternFilterCount" class="filter-count"></span></div>
+          <div id="patternChips" class="chip-row"></div>
+        </div>
+        <div class="filter-split">
+          <div class="filter-group" role="group" aria-labelledby="difficultyFilterLabel">
+            <div class="filter-label"><span id="difficultyFilterLabel">Difficulty</span><span id="difficultyFilterCount" class="filter-count"></span></div>
+            <div id="difficultyChips" class="chip-row"></div>
+          </div>
+          <div class="filter-group" role="group" aria-labelledby="mechanicFilterLabel">
+            <div class="filter-label"><span id="mechanicFilterLabel">Mechanic</span></div>
+            <div id="mechanicSeg" class="segmented">
+              <button type="button" data-mechanic="" aria-pressed="true">All</button>
+              <button type="button" data-mechanic="compound" aria-pressed="false">Compound</button>
+              <button type="button" data-mechanic="isolation" aria-pressed="false">Isolation</button>
+            </div>
+          </div>
+          <div class="filter-group" role="group" aria-labelledby="sideFilterLabel">
+            <div class="filter-label"><span id="sideFilterLabel">Laterality</span></div>
+            <button id="unilateralToggle" class="switch" type="button" role="switch" aria-checked="false">
+              <span class="switch-track"></span>
+              <span>Unilateral only</span>
+            </button>
+          </div>
+        </div>
+        <div class="filter-foot">
+          <button id="clearFilters" class="btn btn-sm" type="button" disabled>Clear filters</button>
+          <button id="showResults" class="btn btn-sm btn-primary" type="button">Show exercises</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="resultsBar" class="results-bar" hidden>
+      <span id="resultSummary" class="result-summary" role="status"></span>
+      <div id="activeTags" class="active-tags"></div>
+      <button id="clearAll" class="link-btn" type="button">Clear all</button>
+    </div>
+
+    <section id="grid" class="grid" aria-label="Exercises">
+      <div class="skel-card" aria-hidden="true"><div class="skel-media"><img src="https://previews.movekit.com/exercises/barbell-bench-press/poster-thumb.webp" alt="" width="640" height="360" fetchpriority="high" onerror="this.remove()" /></div><div class="skel-body"><div class="skel-line is-title"></div><div class="skel-line"></div><div class="skel-line is-short"></div><div class="skel-line is-chips"></div></div><div class="skel-foot"></div></div>
+      <div class="skel-card" aria-hidden="true"><div class="skel-media"><img src="https://previews.movekit.com/exercises/barbell-squat/poster-thumb.webp" alt="" width="640" height="360" fetchpriority="high" onerror="this.remove()" /></div><div class="skel-body"><div class="skel-line is-title"></div><div class="skel-line"></div><div class="skel-line is-short"></div><div class="skel-line is-chips"></div></div><div class="skel-foot"></div></div>
+      <div class="skel-card" aria-hidden="true"><div class="skel-media"><img src="https://previews.movekit.com/exercises/pull-ups/poster-thumb.webp" alt="" width="640" height="360" fetchpriority="high" onerror="this.remove()" /></div><div class="skel-body"><div class="skel-line is-title"></div><div class="skel-line"></div><div class="skel-line is-short"></div><div class="skel-line is-chips"></div></div><div class="skel-foot"></div></div>
+      <div class="skel-card" aria-hidden="true"><div class="skel-media"></div><div class="skel-body"><div class="skel-line is-title"></div><div class="skel-line"></div><div class="skel-line is-short"></div><div class="skel-line is-chips"></div></div><div class="skel-foot"></div></div>
+      <div class="skel-card" aria-hidden="true"><div class="skel-media"></div><div class="skel-body"><div class="skel-line is-title"></div><div class="skel-line"></div><div class="skel-line is-short"></div><div class="skel-line is-chips"></div></div><div class="skel-foot"></div></div>
+      <div class="skel-card" aria-hidden="true"><div class="skel-media"></div><div class="skel-body"><div class="skel-line is-title"></div><div class="skel-line"></div><div class="skel-line is-short"></div><div class="skel-line is-chips"></div></div><div class="skel-foot"></div></div>
+    </section>
+
+    <noscript>
+      <p class="empty-state">This browser needs JavaScript turned on to load the exercise catalog. The raw data is in <a href="./data/exercises.json">exercises.json</a> and <a href="./data/exercises.csv">exercises.csv</a>.</p>
+    </noscript>
+
+    <div id="loadMoreWrap" class="load-more-wrap" hidden>
+      <button id="loadMoreBtn" class="btn" type="button">Show more</button>
+      <span id="loadProgress" class="load-progress"></span>
+    </div>
+
+    <section class="upgrade" aria-labelledby="upgradeTitle">
+      <div class="upgrade-copy">
+        <h2 id="upgradeTitle">Ship clean 3D videos in production</h2>
+        <p>
+          The metadata here is free for commercial apps under CC BY 4.0. The previews are watermarked and meant for development and staging.
+          One-time packs, from Starter US$199 to Complete US$399, add clean 1080p H.264 MP4s, exact first-frame posters and audited coaching cues, with zero monthly lock-in.
         </p>
       </div>
-      <div class="hero-stats" aria-label="Dataset summary">
-        <div class="stat-pill"><strong id="statTotal">...</strong><span>Exercises</span></div>
-        <div class="stat-pill"><strong id="statMuscles">...</strong><span>Muscles</span></div>
-        <div class="stat-pill"><strong id="statEquipment">...</strong><span>Equipment</span></div>
-        <div class="stat-pill"><strong id="statLanguages">11</strong><span>Languages</span></div>
+      <div class="upgrade-actions">
+        <a class="btn btn-primary" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Get Clean Packs</a>
+        <a class="btn" href="./setup.html">SQL &amp; Setup</a>
       </div>
     </section>
-
-    <section class="cta-banner" aria-label="Commercial packs notice">
-      <div class="cta-banner-copy">
-        <strong>Prototype free, ship clean 3D videos:</strong>
-        Metadata in <code>data/</code> is free for commercial apps under CC BY 4.0. Watermarked previews below are for dev and staging evaluation only.
-        Upgrade to clean unwatermarked high-resolution H.264 MP4s, exact first-frame posters, and coaching cues with a one-time MoveKit pack (Starter US$199 to Complete US$399, API included).
-      </div>
-      <div class="cta-banner-actions">
-        <a class="btn btn-primary" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Explore Clean Packs</a>
-        <a class="btn" href="./setup.html">Export SQL / Migrate</a>
-      </div>
-    </section>
-
-    <section class="controls-panel" aria-label="Search and filters">
-      <div class="search-row">
-        <div class="search-box">
-          <input id="searchInput" type="search" placeholder="Search by name, alias, slug, muscle, or equipment (e.g. bench press, RDL, goblet, kettlebell)..." autocomplete="off" />
-          <button id="clearSearch" class="search-clear" type="button" aria-label="Clear search">&times;</button>
-        </div>
-        <select id="sortSelect" class="select-ctrl" aria-label="Sort exercises">
-          <option value="name">Sort: A to Z</option>
-          <option value="met-desc">Sort: Highest MET</option>
-          <option value="met-asc">Sort: Lowest MET</option>
-          <option value="duration">Sort: Clip Duration</option>
-          <option value="id">Sort: MoveKit ID</option>
-        </select>
-        <button id="toggleMoreFilters" class="btn" type="button" aria-expanded="false">More Filters</button>
-        <button id="resetFilters" class="btn" type="button">Reset All</button>
-      </div>
-
-      <div class="filter-section">
-        <div class="filter-header">
-          <span id="muscleFilterLabel" class="filter-label">Primary Muscles</span>
-        </div>
-        <div id="muscleChips" class="chip-row" role="group" aria-label="Filter by primary muscle"></div>
-      </div>
-
-      <div class="filter-section">
-        <div class="filter-header">
-          <span class="filter-label">Difficulty &amp; Mechanics</span>
-        </div>
-        <div class="chip-row" id="quickChips" role="group" aria-label="Filter by difficulty and mechanics"></div>
-      </div>
-
-      <div id="moreFilters" class="filter-accordion" hidden>
-        <div class="filter-section">
-          <span id="equipmentFilterLabel" class="filter-label">Equipment</span>
-          <div id="equipmentChips" class="chip-row" role="group" aria-label="Filter by equipment"></div>
-        </div>
-        <div class="filter-section">
-          <span id="patternFilterLabel" class="filter-label">Movement Patterns</span>
-          <div id="patternChips" class="chip-row" role="group" aria-label="Filter by movement pattern"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="results-bar">
-      <div id="resultSummary">Loading exercises...</div>
-      <div id="activeTags" class="active-tags"></div>
-    </div>
-
-    <section id="grid" class="grid" aria-live="polite"></section>
-
-    <div class="load-more-wrap">
-      <button id="loadMoreBtn" class="btn" type="button" hidden>Load More Exercises</button>
-    </div>
   </main>
 
   <dialog id="detailModal" class="modal" aria-labelledby="modalTitle">
     <div class="modal-head">
-      <h2 id="modalTitle">Exercise Details</h2>
-      <button id="closeModal" class="btn btn-sm" type="button">Close</button>
+      <div class="modal-heading">
+        <h2 id="modalTitle" class="modal-title">Exercise details</h2>
+        <p id="modalSub" class="modal-sub"></p>
+      </div>
+      <button id="closeModal" class="icon-btn" type="button" aria-label="Close details">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
     <div id="modalBody" class="modal-body"></div>
   </dialog>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    <span id="toastText"></span>
+  </div>
 
-  <footer class="container">
-    <div>
-      Exercise metadata by <a href="https://movekit.com?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">MoveKit</a>,
-      licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
-      Watermarked previews on <code>previews.movekit.com</code> are for development and staging evaluation only.
-      ExerciseDB is a trademark of its respective owner; MoveKit is independent and not affiliated with ExerciseDB or AscendAPI.
-    </div>
-    <div>
-      <a href="./data/exercises.json" target="_blank" rel="noopener">exercises.json</a> &middot;
-      <a href="./data/exercises.csv" target="_blank" rel="noopener">exercises.csv</a> &middot;
-      <a href="./data/taxonomies.json" target="_blank" rel="noopener">taxonomies.json</a> &middot;
-      <a href="./setup.html">SQL &amp; Migration Setup</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        Exercise metadata by <a href="https://movekit.com/?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">MoveKit</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+        Watermarked previews on <code>previews.movekit.com</code> are for development and staging evaluation only.
+        ExerciseDB is a trademark of its respective owner; MoveKit is independent and not affiliated with ExerciseDB or AscendAPI.
+      </p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">Library</a>
+        <a href="./setup.html">SQL &amp; Setup</a>
+        <a href="./data/exercises.json" target="_blank" rel="noopener">exercises.json</a>
+        <a href="./data/exercises.csv" target="_blank" rel="noopener">exercises.csv</a>
+        <a href="./data/taxonomies.json" target="_blank" rel="noopener">taxonomies.json</a>
+        <a href="https://github.com/movekit-dev/exercise-database" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://movekit.com/docs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">API Docs</a>
+        <a href="https://movekit.com/mcp-server?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Keyless MCP</a>
+      </nav>
     </div>
   </footer>
 
   <script>
     (() => {
+      "use strict";
+
       const PAGE_SIZE = 48;
       const MAX_ACTIVE_VIDEOS = 2;
+      const HOVER_INTENT_MS = 70;
+      const FADE_MS = 150;
+      const THEME_KEY = "mk_exdb_theme";
+      const UTM_QUERY = "?utm_source=github&utm_medium=pages&utm_campaign=exercise-database";
+      const PACKS_URL = "https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database";
+
+      // Flagship lifts first, in the same order as page 1 of movekit.com/library
+      const FEATURED_SLUGS = [
+        "barbell-bench-press","barbell-squat","pull-ups","barbell-overhead-press",
+        "dumbbell-single-arm-row","barbell-curl","lat-pulldown","dumbbell-bench-press",
+        "barbell-incline-bench-press","bodyweight-squat","dumbbell-lateral-raise","seated-leg-curl",
+        "push-up","glute-bridge","arnold-press","dumbbell-incline-bench-press",
+        "lying-leg-curl","machine-assisted-pull-up","floor-press","machine-leg-press",
+        "dead-bug","barbell-romanian-deadlift","barbell-deadlift","dumbbell-goblet-squat"
+      ];
+      const FEATURED_RANK = new Map(FEATURED_SLUGS.map((slug, i) => [slug, i]));
+
       const EXERCISEDB_BODYPART = {
         Adductors: "upper legs",
         Back: "back",
@@ -890,14 +1897,26 @@
         Triceps: "upper arms"
       };
 
+      const ICONS = {
+        play: '<svg class="ico ico-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4a.7.7 0 0 0 1.07.6l10.5-6.7a.7.7 0 0 0 0-1.2L9.07 4.7A.7.7 0 0 0 8 5.3Z"/></svg>',
+        pause: '<svg class="ico ico-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+        x: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+        arrow: '<svg class="ico ico-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+        copy: '<svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',
+        check: '<svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+      };
+
       const state = {
         exercises: [],
+        bySlug: new Map(),
         taxonomies: null,
         localeManifest: null,
+        totalLanguages: 13,
         locale: "en",
         i18nCache: new Map(),
+        searchIndex: new Map(),
         query: "",
-        sort: "name",
+        sort: "featured",
         muscles: new Set(),
         equipment: new Set(),
         patterns: new Set(),
@@ -905,137 +1924,320 @@
         mechanic: null,
         unilateralOnly: false,
         renderedCount: 0,
-        filtered: []
+        filtered: [],
+        loaded: false
       };
 
-      // Strictly cap active <video> elements at MAX_ACTIVE_VIDEOS to protect preview egress
-      const activeVideos = [];
-      let toastTimer = null;
-
+      const root = document.documentElement;
+      const byId = (id) => document.getElementById(id);
       const el = {
-        langSelect: document.getElementById("langSelect"),
-        themeToggle: document.getElementById("themeToggle"),
-        searchInput: document.getElementById("searchInput"),
-        clearSearch: document.getElementById("clearSearch"),
-        sortSelect: document.getElementById("sortSelect"),
-        toggleMoreFilters: document.getElementById("toggleMoreFilters"),
-        moreFilters: document.getElementById("moreFilters"),
-        resetFilters: document.getElementById("resetFilters"),
-        muscleChips: document.getElementById("muscleChips"),
-        quickChips: document.getElementById("quickChips"),
-        equipmentChips: document.getElementById("equipmentChips"),
-        patternChips: document.getElementById("patternChips"),
-        resultSummary: document.getElementById("resultSummary"),
-        activeTags: document.getElementById("activeTags"),
-        grid: document.getElementById("grid"),
-        loadMoreBtn: document.getElementById("loadMoreBtn"),
-        detailModal: document.getElementById("detailModal"),
-        modalTitle: document.getElementById("modalTitle"),
-        modalBody: document.getElementById("modalBody"),
-        closeModal: document.getElementById("closeModal"),
-        toast: document.getElementById("toast"),
-        statTotal: document.getElementById("statTotal"),
-        statMuscles: document.getElementById("statMuscles"),
-        statEquipment: document.getElementById("statEquipment"),
-        statLanguages: document.getElementById("statLanguages"),
-        heroSubtitle: document.getElementById("heroSubtitle"),
-        muscleFilterLabel: document.getElementById("muscleFilterLabel"),
-        equipmentFilterLabel: document.getElementById("equipmentFilterLabel"),
-        patternFilterLabel: document.getElementById("patternFilterLabel")
+        themeToggle: byId("themeToggle"),
+        menuToggle: byId("menuToggle"),
+        mobileMenu: byId("mobileMenu"),
+        subtitle: byId("subtitle"),
+        searchInput: byId("searchInput"),
+        clearSearch: byId("clearSearch"),
+        langSelect: byId("langSelect"),
+        sortSelect: byId("sortSelect"),
+        filtersToggle: byId("filtersToggle"),
+        filterBadge: byId("filterBadge"),
+        filterPanel: byId("filterPanel"),
+        muscleChips: byId("muscleChips"),
+        equipmentChips: byId("equipmentChips"),
+        patternChips: byId("patternChips"),
+        difficultyChips: byId("difficultyChips"),
+        muscleFilterCount: byId("muscleFilterCount"),
+        equipmentFilterCount: byId("equipmentFilterCount"),
+        patternFilterCount: byId("patternFilterCount"),
+        difficultyFilterCount: byId("difficultyFilterCount"),
+        mechanicSeg: byId("mechanicSeg"),
+        unilateralToggle: byId("unilateralToggle"),
+        clearFilters: byId("clearFilters"),
+        showResults: byId("showResults"),
+        resultsBar: byId("resultsBar"),
+        resultSummary: byId("resultSummary"),
+        activeTags: byId("activeTags"),
+        clearAll: byId("clearAll"),
+        grid: byId("grid"),
+        loadMoreWrap: byId("loadMoreWrap"),
+        loadMoreBtn: byId("loadMoreBtn"),
+        loadProgress: byId("loadProgress"),
+        detailModal: byId("detailModal"),
+        modalTitle: byId("modalTitle"),
+        modalSub: byId("modalSub"),
+        modalBody: byId("modalBody"),
+        closeModal: byId("closeModal"),
+        toast: byId("toast"),
+        toastText: byId("toastText")
       };
 
-      function showToast(msg) {
-        el.toast.textContent = msg;
+      const reduceMotion = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : { matches: false };
+
+      /* ---------- Theme (light studio by default, dark only when toggled) ---------- */
+
+      function applyTheme(theme, persist) {
+        const next = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        el.themeToggle.setAttribute("aria-pressed", String(next === "dark"));
+        el.themeToggle.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", next === "dark" ? "#0B0F14" : "#F6F7F8");
+        if (persist) {
+          try { localStorage.setItem(THEME_KEY, next); } catch (err) {}
+        }
+      }
+
+      el.themeToggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+      });
+
+      /* ---------- Mobile menu ---------- */
+
+      function setMenu(open) {
+        el.mobileMenu.hidden = !open;
+        el.menuToggle.setAttribute("aria-expanded", String(open));
+        el.menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      el.menuToggle.addEventListener("click", () => setMenu(el.mobileMenu.hidden));
+      el.mobileMenu.addEventListener("click", (evt) => {
+        if (evt.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("click", (evt) => {
+        if (el.mobileMenu.hidden) return;
+        if (evt.target.closest("#mobileMenu") || evt.target.closest("#menuToggle")) return;
+        setMenu(false);
+      });
+      document.addEventListener("keydown", (evt) => {
+        if (evt.key === "Escape" && !el.mobileMenu.hidden) {
+          setMenu(false);
+          el.menuToggle.focus();
+        }
+      });
+
+      /* ---------- Toast and clipboard ---------- */
+
+      let toastTimer = 0;
+
+      function showToast(msg, plain) {
+        el.toastText.textContent = msg;
+        el.toast.classList.toggle("is-plain", Boolean(plain));
         el.toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2000);
       }
 
-      async function copyText(text, label) {
+      function flashCopied(btn) {
+        if (!btn) return;
+        const label = btn.querySelector("[data-label]");
+        if (label && !btn.dataset.orig) btn.dataset.orig = label.textContent;
+        if (label) label.textContent = "Copied";
+        btn.classList.add("is-copied");
+        clearTimeout(btn.copiedTimer);
+        btn.copiedTimer = setTimeout(() => {
+          btn.classList.remove("is-copied");
+          if (label) label.textContent = btn.dataset.orig;
+        }, 1400);
+      }
+
+      function legacyCopy(text) {
+        // A modal dialog makes the rest of the page inert, so the helper field must live inside it
+        const host = el.detailModal.open ? el.detailModal : document.body;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;";
+        host.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        ta.remove();
+        return ok;
+      }
+
+      async function copyText(text, label, btn) {
+        let ok = true;
         try {
           await navigator.clipboard.writeText(text);
+        } catch (err) {
+          ok = legacyCopy(text);
+        }
+        if (ok) {
           showToast("Copied " + label);
-        } catch {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
-          showToast("Copied " + label);
+          flashCopied(btn);
+        } else {
+          showToast("Could not copy. Select the text and copy it by hand.", true);
         }
       }
 
-      function initTheme() {
-        const saved = localStorage.getItem("mk-theme");
-        const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-        const theme = saved || (prefersLight ? "light" : "dark");
-        document.documentElement.setAttribute("data-theme", theme);
-        el.themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      /* ---------- Zero-black-flash video: poster stays underneath, video fades in on a decoded frame ---------- */
+
+      const activeVideos = [];
+      let modalEntry = null;
+
+      function createRevealVideo(container, ex, className) {
+        const video = document.createElement("video");
+        video.className = className;
+        video.poster = ex.poster;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.preload = "auto";
+        video.disablePictureInPicture = true;
+        video.tabIndex = -1;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("aria-hidden", "true");
+
+        const entry = {
+          container,
+          video,
+          dead: false,
+          closing: false,
+          revealed: false,
+          viaHover: false,
+          fallbackTimer: 0,
+          closeTimer: 0
+        };
+
+        // The only place opacity flips to 1: a decoded frame with real dimensions must exist
+        const reveal = () => {
+          if (entry.dead || entry.closing || entry.revealed) return;
+          if (video.readyState >= 2 && video.videoWidth > 0) {
+            entry.revealed = true;
+            video.classList.add("is-playing");
+            container.classList.remove("is-loading");
+            container.classList.add("is-playing");
+          }
+        };
+
+        const onFrameReady = () => {
+          if (entry.dead || entry.closing || entry.revealed) return;
+          if (!(video.readyState >= 2 && video.videoWidth > 0)) return;
+          if (typeof video.requestVideoFrameCallback === "function") {
+            video.requestVideoFrameCallback(reveal);
+            clearTimeout(entry.fallbackTimer);
+            entry.fallbackTimer = setTimeout(reveal, 200);
+          } else {
+            reveal();
+          }
+        };
+
+        video.addEventListener("playing", onFrameReady);
+        video.addEventListener("loadeddata", onFrameReady);
+        video.addEventListener("canplay", onFrameReady);
+        video.addEventListener("error", () => container.classList.remove("is-loading"));
+
+        container.classList.add("is-loading");
+        container.appendChild(video);
+        video.src = ex.preview;
+        const started = video.play();
+        if (started && typeof started.catch === "function") {
+          started.catch(() => {
+            if (!entry.revealed) container.classList.remove("is-loading");
+          });
+        }
+        return entry;
       }
 
-      el.themeToggle.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || "dark";
-        const next = cur === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("mk-theme", next);
-        el.themeToggle.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
-      });
-
-      function unmountVideo(entry) {
-        if (!entry) return;
-        const idx = activeVideos.indexOf(entry);
-        if (idx !== -1) activeVideos.splice(idx, 1);
+      function destroyEntry(entry) {
+        if (!entry || entry.dead) return;
+        entry.dead = true;
+        clearTimeout(entry.fallbackTimer);
+        clearTimeout(entry.closeTimer);
+        entry.container.classList.remove("is-playing", "is-loading");
         try {
           entry.video.pause();
           entry.video.removeAttribute("src");
           entry.video.load();
-        } catch {}
+        } catch (err) {}
         entry.video.remove();
-        if (entry.badge) entry.badge.textContent = "3D Preview";
+      }
+
+      function findEntry(media) {
+        return activeVideos.find((v) => v.container === media) || null;
+      }
+
+      function setPlayButton(media, playing) {
+        const btn = media.querySelector(".play-btn");
+        if (!btn) return;
+        btn.setAttribute("aria-pressed", String(playing));
+        btn.setAttribute("aria-label", (playing ? "Stop preview: " : "Play preview: ") + (btn.dataset.name || ""));
+      }
+
+      function destroyCardVideo(entry) {
+        if (!entry) return;
+        const idx = activeVideos.indexOf(entry);
+        if (idx !== -1) activeVideos.splice(idx, 1);
+        destroyEntry(entry);
+        setPlayButton(entry.container, false);
+      }
+
+      // Soft unmount: fade back to the poster, then free the element
+      function unmountVideo(entry) {
+        if (!entry || entry.dead || entry.closing) return;
+        entry.closing = true;
+        clearTimeout(entry.fallbackTimer);
+        entry.container.classList.remove("is-playing", "is-loading");
+        entry.video.classList.remove("is-playing");
+        try { entry.video.pause(); } catch (err) {}
+        setPlayButton(entry.container, false);
+        entry.closeTimer = setTimeout(() => destroyCardVideo(entry), FADE_MS + 30);
       }
 
       function unmountAllCardVideos() {
-        while (activeVideos.length > 0) {
-          unmountVideo(activeVideos[0]);
-        }
+        while (activeVideos.length > 0) destroyCardVideo(activeVideos[0]);
       }
 
-      function mountCardVideo(container, previewUrl, badge) {
-        if (!container || !previewUrl) return;
-        const existing = activeVideos.find((v) => v.container === container);
-        if (existing) return;
-
-        while (activeVideos.length >= MAX_ACTIVE_VIDEOS) {
-          unmountVideo(activeVideos[0]);
+      function mountCardVideo(media, ex, viaHover) {
+        if (!media || !ex || !ex.preview) return null;
+        const existing = findEntry(media);
+        if (existing) {
+          if (!existing.closing) return existing;
+          destroyCardVideo(existing);
         }
-
-        const video = document.createElement("video");
-        video.src = previewUrl;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.autoplay = true;
-        video.preload = "none";
-        video.setAttribute("aria-hidden", "true");
-        container.appendChild(video);
-        if (badge) badge.textContent = "Playing";
-        const entry = { container, video, badge };
+        // Strictly cap live <video> elements at MAX_ACTIVE_VIDEOS to protect preview egress
+        while (activeVideos.length >= MAX_ACTIVE_VIDEOS) destroyCardVideo(activeVideos[0]);
+        const entry = createRevealVideo(media, ex, "card-video");
+        entry.viaHover = Boolean(viaHover);
         activeVideos.push(entry);
-        video.play().catch(() => {});
+        setPlayButton(media, true);
+        return entry;
       }
 
+      // Unmount guard: a card that scrolls offscreen gives up its video
       const cardObserver = new IntersectionObserver(
         (entries) => {
           for (const io of entries) {
-            if (!io.isIntersecting) {
-              const found = activeVideos.find((v) => v.container === io.target);
-              if (found) unmountVideo(found);
-            }
+            if (io.isIntersecting) continue;
+            const found = findEntry(io.target);
+            if (found) destroyCardVideo(found);
           }
         },
         { threshold: 0.1 }
       );
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) unmountAllCardVideos();
+      });
+
+      // Touch devices fire compatibility mouse events after a tap. Those must not start hover playback.
+      let lastTouchAt = 0;
+      const markTouch = () => { lastTouchAt = Date.now(); };
+      window.addEventListener("touchstart", markTouch, { passive: true, capture: true });
+      window.addEventListener("touchend", markTouch, { passive: true, capture: true });
+      const isTouchEcho = () => Date.now() - lastTouchAt < 900;
+
+      /* ---------- Localized labels ---------- */
+
+      function capitalize(str) {
+        const s = String(str == null ? "" : str);
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
 
       function getLocalePack() {
         return state.locale === "en" ? null : state.i18nCache.get(state.locale) || null;
@@ -1058,7 +2260,15 @@
 
       function tDifficulty(name) {
         const pack = getLocalePack();
-        return (pack && pack.difficulties && pack.difficulties[name]) || name;
+        return (pack && pack.difficulties && pack.difficulties[name]) || capitalize(name);
+      }
+
+      function defaultEnglishSummary(ex) {
+        const diff = ex.difficulty ? capitalize(ex.difficulty) : "Strength";
+        const pat = (ex.movementPattern || []).join(" / ") || "movement";
+        const prim = (ex.primaryMuscles || []).join(", ");
+        const eq = (ex.equipment || []).join(", ");
+        return diff + " " + pat.toLowerCase() + " exercise using " + eq + " targeting " + prim + ".";
       }
 
       function getLocalizedExercise(ex) {
@@ -1070,18 +2280,19 @@
             description: entry.description || defaultEnglishSummary(ex)
           };
         }
-        return {
-          name: ex.name,
-          description: defaultEnglishSummary(ex)
-        };
+        return { name: ex.name, description: defaultEnglishSummary(ex) };
       }
 
-      function defaultEnglishSummary(ex) {
-        const diff = ex.difficulty ? ex.difficulty.charAt(0).toUpperCase() + ex.difficulty.slice(1) : "Strength";
-        const pat = (ex.movementPattern || []).join(" / ") || "movement";
-        const prim = (ex.primaryMuscles || []).join(", ");
-        const eq = (ex.equipment || []).join(", ");
-        return diff + " " + pat.toLowerCase() + " exercise using " + eq + " targeting " + prim + ".";
+      function formatDuration(seconds) {
+        const n = Number(seconds);
+        if (!Number.isFinite(n) || n <= 0) return "";
+        return (Math.round(n * 10) / 10).toFixed(1) + "s";
+      }
+
+      /* ---------- Developer payloads ---------- */
+
+      function buildPayload(ex, loc) {
+        return state.locale === "en" ? ex : { ...ex, localized: { locale: state.locale, ...loc } };
       }
 
       function toExerciseDbCompat(ex) {
@@ -1113,7 +2324,7 @@
           'const res = await fetch("https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json");',
           "const catalog = await res.json();",
           "",
-          '// Switch mode to "local" (bundled or your own CDN) after upgrading to a MoveKit pack',
+          '// Switch mode to "local" after importing a MoveKit pack with `npx movekit import`',
           'const media = createExerciseMediaResolver({ mode: "preview", catalog });',
           'const { videoUrl, posterUrl } = media.resolve("' + ex.slug + '");',
           "console.log(videoUrl, posterUrl);"
@@ -1121,421 +2332,634 @@
       }
 
       function escapeHtml(str) {
-        return String(str ?? "")
+        return String(str == null ? "" : str)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
-      function buildChips() {
-        if (!state.taxonomies) return;
+      /* ---------- Search index (English plus every loaded locale) ---------- */
 
-        el.muscleChips.innerHTML = "";
-        for (const m of state.taxonomies.muscles) {
+      function norm(str) {
+        return String(str == null ? "" : str)
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "");
+      }
+
+      function buildSearchIndex() {
+        const packs = Array.from(state.i18nCache.values());
+        const index = new Map();
+        for (const ex of state.exercises) {
+          const muscles = [...(ex.primaryMuscles || []), ...(ex.secondaryMuscles || [])];
+          const equipment = ex.equipment || [];
+          const patterns = ex.movementPattern || [];
+          const parts = [
+            ex.name,
+            ex.slug,
+            String(ex.slug || "").replace(/-/g, " "),
+            ex.id,
+            ex.difficulty,
+            ex.mechanic,
+            defaultEnglishSummary(ex),
+            ...(ex.aliases || []),
+            ...muscles,
+            ...equipment,
+            ...patterns
+          ];
+          for (const pack of packs) {
+            const entry = pack.exercises && pack.exercises[ex.slug];
+            if (entry) parts.push(entry.name, entry.description, ...(entry.aliases || []));
+            for (const m of muscles) parts.push(pack.muscles && pack.muscles[m]);
+            for (const e of equipment) parts.push(pack.equipment && pack.equipment[e]);
+            for (const p of patterns) parts.push(pack.movementPatterns && pack.movementPatterns[p]);
+            parts.push(pack.difficulties && pack.difficulties[ex.difficulty]);
+          }
+          index.set(ex.slug, norm(parts.filter(Boolean).join(" | ")));
+        }
+        state.searchIndex = index;
+      }
+
+      /* ---------- Filters ---------- */
+
+      function activeFilterCount() {
+        return (
+          state.muscles.size +
+          state.equipment.size +
+          state.patterns.size +
+          state.difficulties.size +
+          (state.mechanic ? 1 : 0) +
+          (state.unilateralOnly ? 1 : 0)
+        );
+      }
+
+      function fillChipRow(container, group, items, translate) {
+        container.textContent = "";
+        for (const item of items) {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "chip" + (state.muscles.has(m.name) ? " selected" : "");
-          btn.innerHTML = escapeHtml(tMuscle(m.name)) + ' <span class="chip-count">' + m.count + "</span>";
-          btn.addEventListener("click", () => {
-            if (state.muscles.has(m.name)) state.muscles.delete(m.name);
-            else state.muscles.add(m.name);
-            applyFilters();
-          });
-          el.muscleChips.appendChild(btn);
+          btn.className = "chip";
+          btn.dataset.group = group;
+          btn.dataset.value = item.name;
+          btn.setAttribute("aria-pressed", String(state[group].has(item.name)));
+          const label = document.createElement("span");
+          label.textContent = translate(item.name);
+          const count = document.createElement("span");
+          count.className = "chip-count";
+          count.textContent = String(item.count);
+          btn.append(label, count);
+          container.appendChild(btn);
         }
+      }
 
-        el.quickChips.innerHTML = "";
-        for (const d of ["beginner", "intermediate", "advanced"]) {
-          const item = state.taxonomies.difficulties.find((x) => x.name === d);
-          if (!item) continue;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (state.difficulties.has(d) ? " selected" : "");
-          btn.innerHTML = escapeHtml(tDifficulty(d)) + ' <span class="chip-count">' + item.count + "</span>";
-          btn.addEventListener("click", () => {
-            if (state.difficulties.has(d)) state.difficulties.delete(d);
-            else state.difficulties.add(d);
-            applyFilters();
-          });
-          el.quickChips.appendChild(btn);
+      function buildFilterChips() {
+        const tax = state.taxonomies;
+        if (!tax) return;
+        const difficulties = ["beginner", "intermediate", "advanced"]
+          .map((name) => (tax.difficulties || []).find((d) => d.name === name))
+          .filter(Boolean);
+        fillChipRow(el.muscleChips, "muscles", tax.muscles || [], tMuscle);
+        fillChipRow(el.equipmentChips, "equipment", tax.equipment || [], tEquip);
+        fillChipRow(el.patternChips, "patterns", tax.patterns || [], tPattern);
+        fillChipRow(el.difficultyChips, "difficulties", difficulties, tDifficulty);
+        el.muscleFilterCount.textContent = String((tax.muscles || []).length);
+        el.equipmentFilterCount.textContent = String((tax.equipment || []).length);
+        el.patternFilterCount.textContent = String((tax.patterns || []).length);
+        el.difficultyFilterCount.textContent = String(difficulties.length);
+      }
+
+      function syncFilterUi() {
+        for (const chip of el.filterPanel.querySelectorAll(".chip[data-group]")) {
+          chip.setAttribute("aria-pressed", String(state[chip.dataset.group].has(chip.dataset.value)));
         }
-
-        for (const mech of ["compound", "isolation"]) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (state.mechanic === mech ? " selected" : "");
-          btn.textContent = mech === "compound" ? "Compound" : "Isolation";
-          btn.addEventListener("click", () => {
-            state.mechanic = state.mechanic === mech ? null : mech;
-            applyFilters();
-          });
-          el.quickChips.appendChild(btn);
+        for (const seg of el.mechanicSeg.querySelectorAll("button[data-mechanic]")) {
+          seg.setAttribute("aria-pressed", String((seg.dataset.mechanic || null) === state.mechanic));
         }
+        el.unilateralToggle.setAttribute("aria-checked", String(state.unilateralOnly));
+        const count = activeFilterCount();
+        el.filterBadge.textContent = String(count);
+        el.filterBadge.hidden = count === 0;
+        el.filtersToggle.setAttribute("aria-label", count > 0 ? "Filters, " + count + " active" : "Filters");
+        el.clearFilters.disabled = count === 0;
+        el.showResults.textContent =
+          "Show " + state.filtered.length + (state.filtered.length === 1 ? " exercise" : " exercises");
+      }
 
-        const uniBtn = document.createElement("button");
-        uniBtn.type = "button";
-        uniBtn.className = "chip" + (state.unilateralOnly ? " selected" : "");
-        uniBtn.textContent = "Unilateral Only";
-        uniBtn.addEventListener("click", () => {
-          state.unilateralOnly = !state.unilateralOnly;
-          applyFilters();
+      function setFilterPanel(open) {
+        el.filterPanel.hidden = !open;
+        el.filtersToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      function clearFilterState() {
+        state.muscles.clear();
+        state.equipment.clear();
+        state.patterns.clear();
+        state.difficulties.clear();
+        state.mechanic = null;
+        state.unilateralOnly = false;
+      }
+
+      function clearQuery() {
+        state.query = "";
+        el.searchInput.value = "";
+        el.clearSearch.hidden = true;
+      }
+
+      function matchesFilters(ex, terms) {
+        if (terms.length > 0) {
+          const hay = state.searchIndex.get(ex.slug) || "";
+          for (const term of terms) {
+            if (!hay.includes(term)) return false;
+          }
+        }
+        if (state.muscles.size > 0 && !(ex.primaryMuscles || []).some((m) => state.muscles.has(m))) return false;
+        if (state.equipment.size > 0 && !(ex.equipment || []).some((e) => state.equipment.has(e))) return false;
+        if (state.patterns.size > 0 && !(ex.movementPattern || []).some((p) => state.patterns.has(p))) return false;
+        if (state.difficulties.size > 0 && !state.difficulties.has(ex.difficulty)) return false;
+        if (state.mechanic && ex.mechanic !== state.mechanic) return false;
+        if (state.unilateralOnly && !ex.isUnilateral) return false;
+        return true;
+      }
+
+      function getCollator() {
+        try {
+          return new Intl.Collator(state.locale, { sensitivity: "base", numeric: true });
+        } catch (err) {
+          return new Intl.Collator("en", { sensitivity: "base", numeric: true });
+        }
+      }
+
+      function sortExercises(list) {
+        const names = new Map();
+        for (const ex of list) names.set(ex.slug, getLocalizedExercise(ex).name);
+        const collator = getCollator();
+        const byName = (a, b) => collator.compare(names.get(a.slug), names.get(b.slug));
+        const rank = (ex) => (FEATURED_RANK.has(ex.slug) ? FEATURED_RANK.get(ex.slug) : FEATURED_SLUGS.length);
+
+        if (state.sort === "az") return list.sort(byName);
+        if (state.sort === "za") return list.sort((a, b) => byName(b, a));
+        if (state.sort === "duration") {
+          return list.sort((a, b) => (a.durationSeconds || 0) - (b.durationSeconds || 0) || byName(a, b));
+        }
+        // Featured: flagship slugs in listed order, then compound lifts, then alphabetical
+        return list.sort((a, b) => {
+          const ra = rank(a);
+          const rb = rank(b);
+          if (ra !== rb) return ra - rb;
+          const ca = a.mechanic === "compound" ? 0 : 1;
+          const cb = b.mechanic === "compound" ? 0 : 1;
+          if (ca !== cb) return ca - cb;
+          return byName(a, b);
         });
-        el.quickChips.appendChild(uniBtn);
-
-        el.equipmentChips.innerHTML = "";
-        for (const eq of state.taxonomies.equipment) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (state.equipment.has(eq.name) ? " selected" : "");
-          btn.innerHTML = escapeHtml(tEquip(eq.name)) + ' <span class="chip-count">' + eq.count + "</span>";
-          btn.addEventListener("click", () => {
-            if (state.equipment.has(eq.name)) state.equipment.delete(eq.name);
-            else state.equipment.add(eq.name);
-            applyFilters();
-          });
-          el.equipmentChips.appendChild(btn);
-        }
-
-        el.patternChips.innerHTML = "";
-        for (const pat of state.taxonomies.patterns) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (state.patterns.has(pat.name) ? " selected" : "");
-          btn.innerHTML = escapeHtml(tPattern(pat.name)) + ' <span class="chip-count">' + pat.count + "</span>";
-          btn.addEventListener("click", () => {
-            if (state.patterns.has(pat.name)) state.patterns.delete(pat.name);
-            else state.patterns.add(pat.name);
-            applyFilters();
-          });
-          el.patternChips.appendChild(btn);
-        }
-      }
-
-      function matchesQuery(ex, q) {
-        if (!q) return true;
-        const loc = getLocalizedExercise(ex);
-        const hay = [
-          ex.name,
-          ex.slug,
-          ex.id,
-          loc.name,
-          loc.description,
-          ...(ex.aliases || []),
-          ...(ex.primaryMuscles || []),
-          ...(ex.secondaryMuscles || []),
-          ...(ex.equipment || []),
-          ...(ex.movementPattern || [])
-        ]
-          .join(" ")
-          .toLowerCase();
-        return q.split(/\s+/).every((part) => hay.includes(part));
       }
 
       function applyFilters() {
-        buildChips();
-        const q = state.query.trim().toLowerCase();
-        const filtered = state.exercises.filter((ex) => {
-          if (!matchesQuery(ex, q)) return false;
-          if (state.muscles.size > 0 && !(ex.primaryMuscles || []).some((m) => state.muscles.has(m))) return false;
-          if (state.equipment.size > 0 && !(ex.equipment || []).some((e) => state.equipment.has(e))) return false;
-          if (state.patterns.size > 0 && !(ex.movementPattern || []).some((p) => state.patterns.has(p))) return false;
-          if (state.difficulties.size > 0 && !state.difficulties.has(ex.difficulty)) return false;
-          if (state.mechanic && ex.mechanic !== state.mechanic) return false;
-          if (state.unilateralOnly && !ex.isUnilateral) return false;
-          return true;
-        });
-
-        filtered.sort((a, b) => {
-          if (state.sort === "met-desc") return (b.met || 0) - (a.met || 0) || a.name.localeCompare(b.name);
-          if (state.sort === "met-asc") return (a.met || 0) - (b.met || 0) || a.name.localeCompare(b.name);
-          if (state.sort === "duration") return (a.durationSeconds || 0) - (b.durationSeconds || 0);
-          if (state.sort === "id") return Number(a.id) - Number(b.id);
-          return getLocalizedExercise(a).name.localeCompare(getLocalizedExercise(b).name);
-        });
-
-        state.filtered = filtered;
+        if (!state.loaded) return;
+        const terms = norm(state.query).split(/\s+/).filter(Boolean);
+        state.filtered = sortExercises(state.exercises.filter((ex) => matchesFilters(ex, terms)));
         state.renderedCount = 0;
+
         unmountAllCardVideos();
-        el.grid.innerHTML = "";
+        cardObserver.disconnect();
+        el.grid.textContent = "";
 
-        el.resultSummary.textContent =
-          "Showing " + filtered.length + " of " + state.exercises.length + " exercises" +
-          (state.locale !== "en" ? " (" + state.locale + ")" : "");
-
-        renderActiveTags();
+        renderResultsBar();
+        syncFilterUi();
         renderNextBatch();
       }
 
-      function renderActiveTags() {
-        el.activeTags.innerHTML = "";
+      function renderResultsBar() {
+        const query = state.query.trim();
+        const active = activeFilterCount() > 0 || query.length > 0;
+        el.resultsBar.hidden = !active;
+        el.resultSummary.textContent =
+          "Showing " + state.filtered.length + " of " + state.exercises.length + " exercises";
+        el.activeTags.textContent = "";
+        if (!active) return;
+
         const addTag = (label, onRemove) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "chip selected";
-          btn.textContent = label + " x";
-          btn.addEventListener("click", onRemove);
+          btn.className = "tag-pill";
+          btn.setAttribute("aria-label", "Remove filter: " + label);
+          const text = document.createElement("span");
+          text.textContent = label;
+          btn.appendChild(text);
+          btn.insertAdjacentHTML("beforeend", ICONS.x);
+          btn.addEventListener("click", () => {
+            onRemove();
+            applyFilters();
+          });
           el.activeTags.appendChild(btn);
         };
-        for (const m of state.muscles) addTag(tMuscle(m), () => { state.muscles.delete(m); applyFilters(); });
-        for (const e of state.equipment) addTag(tEquip(e), () => { state.equipment.delete(e); applyFilters(); });
-        for (const p of state.patterns) addTag(tPattern(p), () => { state.patterns.delete(p); applyFilters(); });
-        for (const d of state.difficulties) addTag(tDifficulty(d), () => { state.difficulties.delete(d); applyFilters(); });
-        if (state.mechanic) addTag(state.mechanic, () => { state.mechanic = null; applyFilters(); });
-        if (state.unilateralOnly) addTag("Unilateral", () => { state.unilateralOnly = false; applyFilters(); });
+
+        if (query) addTag('"' + query + '"', clearQuery);
+        for (const m of state.muscles) addTag(tMuscle(m), () => state.muscles.delete(m));
+        for (const e of state.equipment) addTag(tEquip(e), () => state.equipment.delete(e));
+        for (const p of state.patterns) addTag(tPattern(p), () => state.patterns.delete(p));
+        for (const d of state.difficulties) addTag(tDifficulty(d), () => state.difficulties.delete(d));
+        if (state.mechanic) addTag(capitalize(state.mechanic), () => { state.mechanic = null; });
+        if (state.unilateralOnly) addTag("Unilateral", () => { state.unilateralOnly = false; });
       }
 
-      function createCard(ex) {
+      /* ---------- Cards ---------- */
+
+      function makeTag(text, outline) {
+        const span = document.createElement("span");
+        span.className = outline ? "tag tag-outline" : "tag";
+        span.textContent = text;
+        return span;
+      }
+
+      function makeActionButton(label, title, onClick) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "act-btn";
+        btn.textContent = label;
+        btn.title = title;
+        btn.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          onClick(btn);
+        });
+        return btn;
+      }
+
+      function createCard(ex, idx) {
         const loc = getLocalizedExercise(ex);
         const card = document.createElement("article");
         card.className = "card";
+        card.dataset.slug = ex.slug;
 
-        const mediaWrap = document.createElement("div");
-        mediaWrap.className = "media-wrap";
-        mediaWrap.tabIndex = 0;
-        mediaWrap.setAttribute("role", "button");
-        mediaWrap.setAttribute("aria-label", "Inspect " + loc.name);
+        const media = document.createElement("div");
+        media.className = "card-media";
 
+        // The poster never leaves the card: the video fades in above it
         const img = document.createElement("img");
-        img.src = ex.poster;
+        img.className = "card-poster";
         img.alt = loc.name + " 3D exercise poster";
-        img.loading = "lazy";
-        img.decoding = "async";
-        mediaWrap.appendChild(img);
+        img.width = 640;
+        img.height = 360;
+        img.draggable = false;
+        if (idx < 3) {
+          img.loading = "eager";
+          img.fetchPriority = "high";
+        } else {
+          img.loading = "lazy";
+          img.decoding = "async";
+        }
+        img.addEventListener("error", () => img.classList.add("is-broken"));
+        img.src = ex.poster;
+        media.appendChild(img);
 
-        const diffBadge = document.createElement("span");
-        diffBadge.className = "diff-badge diff-" + (ex.difficulty || "beginner");
-        diffBadge.textContent = tDifficulty(ex.difficulty);
-        mediaWrap.appendChild(diffBadge);
+        const tag = document.createElement("span");
+        tag.className = "media-tag";
+        tag.textContent = "3D Loop";
+        media.appendChild(tag);
 
-        const playBadge = document.createElement("span");
-        playBadge.className = "play-badge";
-        playBadge.textContent = "3D Preview";
-        mediaWrap.appendChild(playBadge);
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "play-btn";
+        playBtn.dataset.name = loc.name;
+        playBtn.setAttribute("aria-pressed", "false");
+        playBtn.setAttribute("aria-label", "Play preview: " + loc.name);
+        playBtn.innerHTML = ICONS.play;
+        media.appendChild(playBtn);
 
-        cardObserver.observe(mediaWrap);
-
-        mediaWrap.addEventListener("mouseenter", () => mountCardVideo(mediaWrap, ex.preview, playBadge));
-        mediaWrap.addEventListener("focus", () => mountCardVideo(mediaWrap, ex.preview, playBadge));
-        mediaWrap.addEventListener("mouseleave", () => {
-          const found = activeVideos.find((v) => v.container === mediaWrap);
-          if (found) unmountVideo(found);
-        });
-        mediaWrap.addEventListener("blur", () => {
-          const found = activeVideos.find((v) => v.container === mediaWrap);
-          if (found) unmountVideo(found);
-        });
-        mediaWrap.addEventListener("click", () => openModal(ex));
-        mediaWrap.addEventListener("keydown", (evt) => {
-          if (evt.key === "Enter" || evt.key === " ") {
-            evt.preventDefault();
-            openModal(ex);
-          }
-        });
+        const duration = formatDuration(ex.durationSeconds);
+        if (duration) {
+          const dur = document.createElement("span");
+          dur.className = "media-duration";
+          dur.textContent = duration;
+          media.appendChild(dur);
+        }
 
         const body = document.createElement("div");
         body.className = "card-body";
 
-        const titleRow = document.createElement("div");
-        titleRow.className = "card-title-row";
-
-        const title = document.createElement("h3");
+        const title = document.createElement("h2");
         title.className = "card-title";
         title.textContent = loc.name;
-        title.addEventListener("click", () => openModal(ex));
-
-        const idTag = document.createElement("span");
-        idTag.className = "card-id";
-        idTag.textContent = "#" + ex.id;
-
-        titleRow.appendChild(title);
-        titleRow.appendChild(idTag);
 
         const desc = document.createElement("p");
         desc.className = "card-desc";
         desc.textContent = loc.description;
 
-        const pills = document.createElement("div");
-        pills.className = "meta-pills";
-        for (const m of (ex.primaryMuscles || []).slice(0, 2)) {
-          const sp = document.createElement("span");
-          sp.className = "pill pill-muscle";
-          sp.textContent = tMuscle(m);
-          pills.appendChild(sp);
-        }
-        for (const eq of (ex.equipment || []).slice(0, 2)) {
-          const sp = document.createElement("span");
-          sp.className = "pill pill-equip";
-          sp.textContent = tEquip(eq);
-          pills.appendChild(sp);
-        }
-        if (ex.met) {
-          const metPill = document.createElement("span");
-          metPill.className = "pill pill-met";
-          metPill.textContent = "MET " + ex.met;
-          pills.appendChild(metPill);
-        }
-        if (ex.isUnilateral) {
-          const uniPill = document.createElement("span");
-          uniPill.className = "pill";
-          uniPill.textContent = "Unilateral";
-          pills.appendChild(uniPill);
-        }
+        const chips = document.createElement("div");
+        chips.className = "card-chips";
+        for (const m of (ex.primaryMuscles || []).slice(0, 2)) chips.appendChild(makeTag(tMuscle(m), false));
+        for (const eq of (ex.equipment || []).slice(0, 2)) chips.appendChild(makeTag(tEquip(eq), true));
+
+        body.append(title, desc, chips);
 
         const actions = document.createElement("div");
         actions.className = "card-actions";
+        actions.appendChild(
+          makeActionButton("JSON", "Copy MoveKit JSON", (btn) =>
+            copyText(JSON.stringify(buildPayload(ex, loc), null, 2), ex.slug + " JSON", btn)
+          )
+        );
+        actions.appendChild(
+          makeActionButton("ExerciseDB", "Copy ExerciseDB-compatible JSON", (btn) =>
+            copyText(JSON.stringify(toExerciseDbCompat(ex), null, 2), "ExerciseDB-compatible JSON", btn)
+          )
+        );
+        actions.appendChild(
+          makeActionButton("SDK", "Copy MoveKit SDK snippet", (btn) =>
+            copyText(toSdkSnippet(ex), "MoveKit SDK snippet", btn)
+          )
+        );
+        const details = makeActionButton("", "Open exercise details", () => openModal(ex));
+        details.classList.add("act-details");
+        details.setAttribute("aria-label", "Details: " + loc.name);
+        details.innerHTML = "<span>Details</span>" + ICONS.arrow;
+        actions.appendChild(details);
 
-        const copyJsonBtn = document.createElement("button");
-        copyJsonBtn.type = "button";
-        copyJsonBtn.className = "btn btn-sm";
-        copyJsonBtn.textContent = "Copy JSON";
-        copyJsonBtn.addEventListener("click", () => {
-          const payload = state.locale === "en" ? ex : { ...ex, localized: { locale: state.locale, ...loc } };
-          copyText(JSON.stringify(payload, null, 2), ex.slug + " JSON");
+        card.append(media, body, actions);
+
+        // Mouse hover previews the clip. Touch never lands here, so scrolling and taps stay untouched.
+        let hoverTimer = 0;
+        card.addEventListener("mouseenter", () => {
+          if (isTouchEcho() || reduceMotion.matches) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => mountCardVideo(media, ex, true), HOVER_INTENT_MS);
+        });
+        card.addEventListener("mouseleave", () => {
+          clearTimeout(hoverTimer);
+          const entry = findEntry(media);
+          if (entry && entry.viaHover) unmountVideo(entry);
         });
 
-        const copyCompatBtn = document.createElement("button");
-        copyCompatBtn.type = "button";
-        copyCompatBtn.className = "btn btn-sm";
-        copyCompatBtn.textContent = "ExerciseDB";
-        copyCompatBtn.title = "Copy ExerciseDB-compatible JSON";
-        copyCompatBtn.addEventListener("click", () => {
-          copyText(JSON.stringify(toExerciseDbCompat(ex), null, 2), "ExerciseDB-compat JSON");
+        // Play button: toggles the inline preview. A hover-started preview behaves like the card and opens details.
+        playBtn.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          clearTimeout(hoverTimer);
+          const entry = findEntry(media);
+          if (entry && !entry.closing) {
+            if (entry.viaHover) {
+              openModal(ex);
+            } else {
+              unmountVideo(entry);
+            }
+            return;
+          }
+          mountCardVideo(media, ex, false);
         });
 
-        const copySdkBtn = document.createElement("button");
-        copySdkBtn.type = "button";
-        copySdkBtn.className = "btn btn-sm";
-        copySdkBtn.textContent = "SDK";
-        copySdkBtn.title = "Copy MoveKit SDK snippet";
-        copySdkBtn.addEventListener("click", () => {
-          copyText(toSdkSnippet(ex), "MoveKit SDK snippet");
+        // Card click (a real click, never a scroll gesture) opens the detail modal
+        card.addEventListener("click", (evt) => {
+          if (evt.target.closest("button, a")) return;
+          const selection = window.getSelection ? String(window.getSelection()) : "";
+          if (selection.length > 0) return;
+          openModal(ex);
         });
 
-        actions.appendChild(copyJsonBtn);
-        actions.appendChild(copyCompatBtn);
-        actions.appendChild(copySdkBtn);
-
-        body.appendChild(titleRow);
-        body.appendChild(desc);
-        body.appendChild(pills);
-        body.appendChild(actions);
-
-        card.appendChild(mediaWrap);
-        card.appendChild(body);
+        cardObserver.observe(media);
         return card;
+      }
+
+      function showEmptyState(titleText, bodyText, withClear) {
+        el.grid.textContent = "";
+        const box = document.createElement("div");
+        box.className = "empty-state";
+        const strong = document.createElement("strong");
+        strong.textContent = titleText;
+        const p = document.createElement("p");
+        p.textContent = bodyText;
+        box.append(strong, p);
+        if (withClear) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-sm";
+          btn.textContent = "Clear all";
+          btn.addEventListener("click", resetAll);
+          box.appendChild(btn);
+        }
+        el.grid.appendChild(box);
       }
 
       function renderNextBatch() {
         if (state.filtered.length === 0) {
-          el.grid.innerHTML =
-            '<div class="empty-state"><strong>No matching exercises found.</strong><p>Try clearing a filter chip or searching by a different alias.</p></div>';
-          el.loadMoreBtn.hidden = true;
+          showEmptyState(
+            "No matching exercises",
+            "Try a different name or alias, or remove a filter.",
+            true
+          );
+          el.loadMoreWrap.hidden = true;
           return;
         }
         const end = Math.min(state.renderedCount + PAGE_SIZE, state.filtered.length);
         const frag = document.createDocumentFragment();
         for (let i = state.renderedCount; i < end; i += 1) {
-          frag.appendChild(createCard(state.filtered[i]));
+          frag.appendChild(createCard(state.filtered[i], i));
         }
         el.grid.appendChild(frag);
         state.renderedCount = end;
 
-        if (state.renderedCount < state.filtered.length) {
-          el.loadMoreBtn.hidden = false;
-          el.loadMoreBtn.textContent =
-            "Load More (" + (state.filtered.length - state.renderedCount) + " remaining)";
-        } else {
-          el.loadMoreBtn.hidden = true;
+        const remaining = state.filtered.length - state.renderedCount;
+        el.loadMoreWrap.hidden = remaining <= 0;
+        if (remaining > 0) {
+          el.loadMoreBtn.textContent = "Show " + Math.min(PAGE_SIZE, remaining) + " more";
+          el.loadProgress.textContent = state.renderedCount + " of " + state.filtered.length + " shown";
         }
       }
+
+      /* ---------- Detail modal ---------- */
+
+      const TAB_LABELS = {
+        json: "MoveKit JSON",
+        exdb: "ExerciseDB JSON",
+        sdk: "TypeScript SDK snippet"
+      };
 
       function openModal(ex) {
         unmountAllCardVideos();
-        const loc = getLocalizedExercise(ex);
-        el.modalTitle.textContent = loc.name + (state.locale !== "en" && loc.name !== ex.name ? " (" + ex.name + ")" : "");
+        destroyEntry(modalEntry);
+        modalEntry = null;
 
-        const payload = state.locale === "en" ? ex : { ...ex, localized: { locale: state.locale, ...loc } };
-        const jsonStr = JSON.stringify(payload, null, 2);
+        const loc = getLocalizedExercise(ex);
+        const localized = state.locale !== "en" && loc.name !== ex.name;
+        el.modalTitle.textContent = loc.name;
+        el.modalSub.textContent = (localized ? ex.name + " · " : "") + "#" + ex.id + " · " + ex.slug;
+
+        const sources = {
+          json: JSON.stringify(buildPayload(ex, loc), null, 2),
+          exdb: JSON.stringify(toExerciseDbCompat(ex), null, 2),
+          sdk: toSdkSnippet(ex)
+        };
+
+        const listOf = (arr, translate) => (arr || []).map(translate).join(", ") || "None";
+        const kv = [
+          ["MoveKit ID", "#" + ex.id, true],
+          ["Slug", ex.slug, true],
+          ["Difficulty", tDifficulty(ex.difficulty), false],
+          ["MET", ex.met, false],
+          ["Mechanic", ex.mechanic ? capitalize(ex.mechanic) : "n/a", false],
+          ["Force type", capitalize(ex.forceType), false],
+          ["Unilateral", ex.isUnilateral ? "Yes" : "No", false],
+          ["Duration", ex.durationSeconds + "s", false],
+          ["Primary muscles", listOf(ex.primaryMuscles, tMuscle), false],
+          ["Secondary muscles", listOf(ex.secondaryMuscles, tMuscle), false],
+          ["Equipment", listOf(ex.equipment, tEquip), false],
+          ["Movement pattern", listOf(ex.movementPattern, tPattern), false]
+        ];
+
+        const chips =
+          (ex.primaryMuscles || []).map((m) => '<span class="tag">' + escapeHtml(tMuscle(m)) + "</span>").join("") +
+          (ex.equipment || []).map((e) => '<span class="tag tag-outline">' + escapeHtml(tEquip(e)) + "</span>").join("");
+
+        const duration = formatDuration(ex.durationSeconds);
 
         el.modalBody.innerHTML = [
-          '<div>',
-          '  <div class="modal-video-box">',
-          '    <video src="' + escapeHtml(ex.preview) + '" poster="' + escapeHtml(ex.poster) + '" muted loop playsinline autoplay controls></video>',
-          '  </div>',
-          '  <p style="font-size:12px;color:var(--text-dim);margin:8px 0 0;">',
-          '    Watermarked 480p evaluation preview from <code>previews.movekit.com</code>. ',
-          '    <a href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Get clean unwatermarked H.264 MP4s</a>.',
-          '  </p>',
-          '</div>',
-          '<div class="modal-meta">',
-          '  <p style="margin:0;color:var(--text-muted);">' + escapeHtml(loc.description) + '</p>',
-          '  <div class="kv-grid">',
-          '    <div class="kv-cell"><span>MoveKit ID / Slug</span><strong>#' + escapeHtml(ex.id) + ' / ' + escapeHtml(ex.slug) + '</strong></div>',
-          '    <div class="kv-cell"><span>Difficulty / MET</span><strong>' + escapeHtml(tDifficulty(ex.difficulty)) + ' / ' + escapeHtml(ex.met) + ' MET</strong></div>',
-          '    <div class="kv-cell"><span>Mechanic / Force</span><strong>' + escapeHtml(ex.mechanic || "n/a") + ' / ' + escapeHtml(ex.forceType) + '</strong></div>',
-          '    <div class="kv-cell"><span>Unilateral / Duration</span><strong>' + (ex.isUnilateral ? "Yes" : "No") + ' / ' + escapeHtml(ex.durationSeconds) + 's</strong></div>',
-          '    <div class="kv-cell"><span>Primary Muscles</span><strong>' + escapeHtml((ex.primaryMuscles || []).map(tMuscle).join(", ")) + '</strong></div>',
-          '    <div class="kv-cell"><span>Equipment</span><strong>' + escapeHtml((ex.equipment || []).map(tEquip).join(", ")) + '</strong></div>',
-          '  </div>',
-          '  <div style="font-size:12px;color:var(--text-dim);"><strong>Aliases:</strong> ' + escapeHtml((ex.aliases || []).join(", ") || "None") + '</div>',
-          '  <div style="display:flex;gap:8px;flex-wrap:wrap;">',
-          '    <button id="mCopyJson" class="btn btn-sm" type="button">Copy JSON</button>',
-          '    <button id="mCopyCompat" class="btn btn-sm" type="button">Copy ExerciseDB JSON</button>',
-          '    <button id="mCopySdk" class="btn btn-sm" type="button">Copy SDK Snippet</button>',
-          '    <a class="btn btn-sm btn-primary" href="' + escapeHtml(ex.url) + '?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">View on MoveKit</a>',
-          '  </div>',
-          '</div>',
-          '<pre class="code-preview">' + escapeHtml(jsonStr) + '</pre>'
+          '<div class="modal-col">',
+          '  <div class="modal-media">',
+          '    <img class="modal-poster" src="' + escapeHtml(ex.poster) + '" alt="' + escapeHtml(loc.name + " 3D exercise poster") + '" width="640" height="360" />',
+          '    <span class="media-tag">3D Loop</span>',
+          duration ? '    <span class="media-duration">' + escapeHtml(duration) + "</span>" : "",
+          '    <button class="media-toggle" type="button" aria-label="Pause preview">' + ICONS.pause.replace('class="ico', 'class="ico icon-pause') + ICONS.play.replace('class="ico', 'class="ico icon-play') + "</button>",
+          "  </div>",
+          '  <p class="modal-note">Watermarked 480p evaluation preview from <code>previews.movekit.com</code>. <a href="' + PACKS_URL + '" target="_blank" rel="noopener">Get clean unwatermarked H.264 MP4s</a>.</p>',
+          "</div>",
+          '<div class="modal-col">',
+          '  <p class="modal-desc">' + escapeHtml(loc.description) + "</p>",
+          '  <div class="card-chips">' + chips + "</div>",
+          '  <p class="modal-aliases"><strong>Aliases:</strong> ' + escapeHtml((ex.aliases || []).join(", ") || "None") + "</p>",
+          (ex.packs || []).length > 0
+            ? '  <p class="modal-packs"><strong>Included in:</strong> ' + escapeHtml(ex.packs.join(", ")) + "</p>"
+            : "",
+          '  <div class="modal-cta">',
+          '    <a class="btn btn-primary" href="' + escapeHtml(ex.url + UTM_QUERY) + '" target="_blank" rel="noopener">View on MoveKit</a>',
+          '    <a class="btn" href="' + PACKS_URL + '" target="_blank" rel="noopener">Get Clean Packs</a>',
+          "  </div>",
+          "</div>",
+          '<dl class="kv-grid">',
+          kv
+            .map(
+              ([label, value, mono]) =>
+                '<div class="kv"><dt>' + escapeHtml(label) + "</dt><dd" + (mono ? ' class="is-mono" dir="ltr"' : "") + ">" + escapeHtml(value) + "</dd></div>"
+            )
+            .join(""),
+          "</dl>",
+          '<div class="code-card modal-code">',
+          '  <div class="code-head">',
+          '    <div class="code-tabs" role="tablist" aria-label="Developer output">',
+          '      <button class="code-tab" type="button" role="tab" data-tab="json" aria-selected="true">MoveKit JSON</button>',
+          '      <button class="code-tab" type="button" role="tab" data-tab="exdb" aria-selected="false" tabindex="-1">ExerciseDB JSON</button>',
+          '      <button class="code-tab" type="button" role="tab" data-tab="sdk" aria-selected="false" tabindex="-1">TypeScript SDK</button>',
+          "    </div>",
+          '    <button class="copy-btn" type="button" data-copy>' + ICONS.copy + ICONS.check + "<span data-label>Copy</span></button>",
+          "  </div>",
+          '  <pre class="code-pre" tabindex="0" role="tabpanel"><code></code></pre>',
+          "</div>"
         ].join("\n");
 
-        document.getElementById("mCopyJson").addEventListener("click", () => copyText(jsonStr, ex.slug + " JSON"));
-        document.getElementById("mCopyCompat").addEventListener("click", () =>
-          copyText(JSON.stringify(toExerciseDbCompat(ex), null, 2), "ExerciseDB-compat JSON")
-        );
-        document.getElementById("mCopySdk").addEventListener("click", () => copyText(toSdkSnippet(ex), "SDK snippet"));
+        // Same zero-black-flash pattern as the cards: poster below, video fades in on a decoded frame
+        const frame = el.modalBody.querySelector(".modal-media");
+        const toggle = frame.querySelector(".media-toggle");
+        const entry = createRevealVideo(frame, ex, "modal-video");
+        modalEntry = entry;
+
+        const syncToggle = () => {
+          const paused = entry.video.paused;
+          toggle.classList.toggle("is-paused", paused);
+          toggle.setAttribute("aria-label", paused ? "Play preview" : "Pause preview");
+        };
+        entry.video.addEventListener("play", syncToggle);
+        entry.video.addEventListener("pause", syncToggle);
+        frame.addEventListener("click", () => {
+          if (entry.dead) return;
+          if (entry.video.paused) {
+            const p = entry.video.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            entry.video.pause();
+          }
+        });
+
+        const codeEl = el.modalBody.querySelector(".code-pre code");
+        const pre = el.modalBody.querySelector(".code-pre");
+        const tabs = Array.from(el.modalBody.querySelectorAll("[data-tab]"));
+        const copyBtn = el.modalBody.querySelector("[data-copy]");
+        let activeTab = "json";
+
+        const showTab = (name) => {
+          activeTab = name;
+          codeEl.textContent = sources[name];
+          pre.scrollTop = 0;
+          pre.scrollLeft = 0;
+          for (const tab of tabs) {
+            const on = tab.dataset.tab === name;
+            tab.setAttribute("aria-selected", String(on));
+            tab.tabIndex = on ? 0 : -1;
+          }
+        };
+
+        tabs.forEach((tab, i) => {
+          tab.addEventListener("click", () => showTab(tab.dataset.tab));
+          tab.addEventListener("keydown", (evt) => {
+            if (evt.key !== "ArrowRight" && evt.key !== "ArrowLeft") return;
+            evt.preventDefault();
+            const step = evt.key === "ArrowRight" ? 1 : -1;
+            const next = tabs[(i + step + tabs.length) % tabs.length];
+            next.focus();
+            showTab(next.dataset.tab);
+          });
+        });
+        copyBtn.addEventListener("click", () => copyText(sources[activeTab], TAB_LABELS[activeTab], copyBtn));
+        showTab("json");
 
         if (typeof el.detailModal.showModal === "function") {
-          el.detailModal.showModal();
+          if (!el.detailModal.open) el.detailModal.showModal();
         } else {
           el.detailModal.setAttribute("open", "");
         }
+        root.classList.add("modal-open");
+        el.detailModal.scrollTop = 0;
+      }
+
+      function onModalClosed() {
+        destroyEntry(modalEntry);
+        modalEntry = null;
+        el.modalBody.textContent = "";
+        root.classList.remove("modal-open");
       }
 
       function closeModalCleanly() {
-        const vid = el.modalBody.querySelector("video");
-        if (vid) {
-          try {
-            vid.pause();
-            vid.removeAttribute("src");
-            vid.load();
-          } catch {}
+        if (el.detailModal.open && typeof el.detailModal.close === "function") {
+          el.detailModal.close();
+        } else {
+          el.detailModal.removeAttribute("open");
+          onModalClosed();
         }
-        el.modalBody.innerHTML = "";
-        if (el.detailModal.open) el.detailModal.close();
       }
 
       el.closeModal.addEventListener("click", closeModalCleanly);
+      el.detailModal.addEventListener("close", onModalClosed);
       el.detailModal.addEventListener("click", (evt) => {
-        if (evt.target === el.detailModal) closeModalCleanly();
+        if (evt.target !== el.detailModal) return;
+        const r = el.detailModal.getBoundingClientRect();
+        const inside =
+          evt.clientX >= r.left && evt.clientX <= r.right && evt.clientY >= r.top && evt.clientY <= r.bottom;
+        if (!inside) closeModalCleanly();
       });
-      el.detailModal.addEventListener("close", () => {
-        const vid = el.modalBody.querySelector("video");
-        if (vid) {
-          try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch {}
-        }
-      });
+
+      /* ---------- Controls ---------- */
+
+      function resetAll() {
+        clearQuery();
+        clearFilterState();
+        applyFilters();
+      }
 
       el.searchInput.addEventListener("input", () => {
         state.query = el.searchInput.value;
-        el.clearSearch.classList.toggle("visible", state.query.length > 0);
+        el.clearSearch.hidden = state.query.length === 0;
         applyFilters();
       });
 
       el.clearSearch.addEventListener("click", () => {
-        el.searchInput.value = "";
-        state.query = "";
-        el.clearSearch.classList.remove("visible");
+        clearQuery();
         applyFilters();
         el.searchInput.focus();
       });
@@ -1545,55 +2969,96 @@
         applyFilters();
       });
 
-      el.toggleMoreFilters.addEventListener("click", () => {
-        const open = el.moreFilters.hidden;
-        el.moreFilters.hidden = !open;
-        el.toggleMoreFilters.setAttribute("aria-expanded", String(open));
-        el.toggleMoreFilters.textContent = open ? "Hide Equipment & Patterns" : "More Filters";
+      el.filtersToggle.addEventListener("click", () => setFilterPanel(el.filterPanel.hidden));
+
+      el.filterPanel.addEventListener("click", (evt) => {
+        const chip = evt.target.closest(".chip[data-group]");
+        if (chip) {
+          const set = state[chip.dataset.group];
+          const value = chip.dataset.value;
+          if (set.has(value)) set.delete(value);
+          else set.add(value);
+          applyFilters();
+          return;
+        }
+        const seg = evt.target.closest("button[data-mechanic]");
+        if (seg) {
+          state.mechanic = seg.dataset.mechanic || null;
+          applyFilters();
+        }
       });
 
-      el.resetFilters.addEventListener("click", () => {
-        state.query = "";
-        el.searchInput.value = "";
-        el.clearSearch.classList.remove("visible");
-        state.muscles.clear();
-        state.equipment.clear();
-        state.patterns.clear();
-        state.difficulties.clear();
-        state.mechanic = null;
-        state.unilateralOnly = false;
-        state.sort = "name";
-        el.sortSelect.value = "name";
+      el.unilateralToggle.addEventListener("click", () => {
+        state.unilateralOnly = !state.unilateralOnly;
         applyFilters();
       });
 
+      el.clearFilters.addEventListener("click", () => {
+        clearFilterState();
+        applyFilters();
+      });
+
+      el.showResults.addEventListener("click", () => {
+        setFilterPanel(false);
+        el.filtersToggle.focus();
+      });
+
+      el.clearAll.addEventListener("click", resetAll);
       el.loadMoreBtn.addEventListener("click", renderNextBatch);
 
       el.langSelect.addEventListener("change", async () => {
         const nextLocale = el.langSelect.value;
         if (nextLocale !== "en" && !state.i18nCache.has(nextLocale)) {
-          el.resultSummary.textContent = "Loading " + nextLocale + " translations...";
+          el.langSelect.disabled = true;
           try {
             const res = await fetch("./data/i18n/" + encodeURIComponent(nextLocale) + ".json");
             if (!res.ok) throw new Error("HTTP " + res.status);
-            const data = await res.json();
-            state.i18nCache.set(nextLocale, data);
+            state.i18nCache.set(nextLocale, await res.json());
+            buildSearchIndex();
           } catch (err) {
-            showToast("Could not load locale " + nextLocale);
+            showToast("Could not load locale " + nextLocale, true);
             el.langSelect.value = state.locale;
             return;
+          } finally {
+            el.langSelect.disabled = false;
           }
         }
         state.locale = nextLocale;
         const pack = getLocalePack();
-        const isRtl = Boolean(pack && pack.rtl);
-        document.documentElement.lang = nextLocale;
-        document.documentElement.dir = isRtl ? "rtl" : "ltr";
+        root.lang = nextLocale;
+        root.dir = pack && pack.rtl ? "rtl" : "ltr";
+        buildFilterChips();
         applyFilters();
       });
 
+      function setSubtitle(parts) {
+        el.subtitle.textContent = "";
+        parts.forEach((part, i) => {
+          const span = document.createElement("span");
+          span.className = "nw";
+          span.textContent = part + (i < parts.length - 1 ? " ·" : "");
+          el.subtitle.appendChild(span);
+          if (i < parts.length - 1) el.subtitle.appendChild(document.createTextNode(" "));
+        });
+      }
+
+      function rebuildLanguageOptions(manifest) {
+        const current = el.langSelect.value;
+        el.langSelect.textContent = "";
+        const add = (value, label) => {
+          const opt = document.createElement("option");
+          opt.value = value;
+          opt.textContent = label;
+          el.langSelect.appendChild(opt);
+        };
+        add("en", "English");
+        for (const loc of manifest.locales || []) add(loc.locale, loc.nativeName || loc.locale);
+        el.langSelect.value = current;
+        if (el.langSelect.value !== current) el.langSelect.value = "en";
+      }
+
       async function boot() {
-        initTheme();
+        applyTheme(root.getAttribute("data-theme"), false);
         try {
           const [exRes, taxRes, i18nRes] = await Promise.all([
             fetch("./data/exercises.json"),
@@ -1605,46 +3070,44 @@
           const taxDoc = await taxRes.json();
 
           state.exercises = exDoc.exercises || [];
+          state.bySlug = new Map(state.exercises.map((ex) => [ex.slug, ex]));
           state.taxonomies = taxDoc;
 
-          let totalLanguages = 11;
           if (i18nRes && i18nRes.ok) {
             const manifest = await i18nRes.json();
             state.localeManifest = manifest;
-            totalLanguages = manifest.totalLanguages || ((manifest.locales || []).length + 1);
-            for (const loc of manifest.locales || []) {
-              const opt = document.createElement("option");
-              opt.value = loc.locale;
-              opt.textContent = loc.nativeName + " (" + loc.locale + ")";
-              el.langSelect.appendChild(opt);
-            }
+            state.totalLanguages = manifest.totalLanguages || (manifest.locales || []).length + 1;
+            rebuildLanguageOptions(manifest);
           }
 
           const totalExercises = state.exercises.length;
           const totalMuscles = (taxDoc.muscles || []).length;
           const totalEquipment = (taxDoc.equipment || []).length;
-          const totalPatterns = (taxDoc.patterns || []).length;
 
-          el.statTotal.textContent = String(totalExercises);
-          el.statMuscles.textContent = String(totalMuscles);
-          el.statEquipment.textContent = String(totalEquipment);
-          if (el.statLanguages) el.statLanguages.textContent = String(totalLanguages);
-          if (el.muscleFilterLabel) el.muscleFilterLabel.textContent = "Primary Muscles (" + totalMuscles + ")";
-          if (el.equipmentFilterLabel) el.equipmentFilterLabel.textContent = "Equipment (" + totalEquipment + ")";
-          if (el.patternFilterLabel) el.patternFilterLabel.textContent = "Movement Patterns (" + totalPatterns + ")";
-          if (el.heroSubtitle) {
-            el.heroSubtitle.textContent =
-              "Search " + totalExercises + " exercises across " + totalMuscles + " muscles, " + totalEquipment +
-              " equipment types, " + totalPatterns + " movement patterns, and " + totalLanguages +
-              " languages. Hover or tap any card to preview the 3D loopable clip, or copy clean JSON, ExerciseDB-compatible JSON, and MoveKit SDK snippets in one click.";
-          }
-          document.title = "MoveKit Exercise Database | " + totalExercises + " 3D Exercises in " + totalLanguages + " Languages";
+          setSubtitle([
+            totalExercises + " exercises",
+            totalMuscles + " muscles",
+            totalEquipment + " equipment",
+            state.totalLanguages + " languages",
+            "CC BY 4.0"
+          ]);
+          el.searchInput.placeholder = "Search " + totalExercises + " exercises";
+          document.title =
+            "MoveKit Open Exercise Database | " + totalExercises + " 3D Exercises in " + state.totalLanguages + " Languages";
 
+          state.loaded = true;
+          state.query = el.searchInput.value;
+          el.clearSearch.hidden = state.query.length === 0;
+          buildSearchIndex();
+          buildFilterChips();
           applyFilters();
         } catch (err) {
-          el.resultSummary.textContent = "Error loading dataset: " + err.message;
-          el.grid.innerHTML =
-            '<div class="empty-state"><strong>Could not load ./data/exercises.json.</strong><p>Serve this directory over HTTP (or view via GitHub Pages) to browse the interactive catalog.</p></div>';
+          el.loadMoreWrap.hidden = true;
+          showEmptyState(
+            "Could not load ./data/exercises.json",
+            "Serve this directory over HTTP, or open it on GitHub Pages, to browse the catalog. (" + err.message + ")",
+            false
+          );
         }
       }
 
