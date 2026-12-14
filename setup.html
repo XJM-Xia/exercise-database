@@ -714,7 +714,7 @@
           }
           lines.push(
             "",
-            '// Dev/staging previews. Switch mode to "local" after `npx movekit import` or "hosted" with MoveKit Hosted.',
+            '// Dev/staging previews. Switch mode to "local" after `npx movekit import` (bundled or your own CDN).',
             'const media = createExerciseMediaResolver({ mode: "preview", catalog });',
             mig !== "none"
               ? 'const slug = resolveLegacyId("' + sampleLegacy + '") ?? "barbell-bench-press";'
@@ -732,7 +732,7 @@
             'import { createExerciseMediaResolver } from "movekit";',
             "",
             "export function ExerciseDemo({ catalog, slug }: { catalog: any; slug: string }) {",
-            '  // Use mode: "preview" in staging, then "local" (bundled) or "hosted" in production',
+            '  // Use mode: "preview" in staging, then "local" (bundled or your own CDN) in production',
             '  const media = createExerciseMediaResolver({ mode: "preview", catalog });',
             "  const { videoUrl } = media.resolve(slug);",
             "  const player = useVideoPlayer(videoUrl, (p) => {",
@@ -885,7 +885,7 @@
           "- Seed my `" + sanitizeIdent(state.tableName) + "` table in " + dbNames[state.dialect] + " with `id`, `slug`, `name`, `aliases`, `primaryMuscles`, `secondaryMuscles`, `equipment`, `movementPattern`, `difficulty`, `met`, `mechanic`, `forceType`, and `isUnilateral`.",
           migLine,
           locLine,
-          "- Wire playback through `createExerciseMediaResolver` from `movekit` (`mode: \"preview\"` in dev/staging, switching to `\"local\"` or `\"hosted\"` for production). Never ship watermarked `previews.movekit.com` URLs in production.",
+          "- Wire playback through `createExerciseMediaResolver` from `movekit` (`mode: \"preview\"` in dev/staging, switching to `\"local\"` for production). Never ship watermarked `previews.movekit.com` URLs in production.",
           "- Include CC BY 4.0 metadata attribution to MoveKit (https://movekit.com) in the app credits."
         ].join("\n");
       }

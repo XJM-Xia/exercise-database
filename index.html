@@ -779,7 +779,7 @@
       <div class="cta-banner-copy">
         <strong>Prototype free, ship clean 3D videos:</strong>
         Metadata in <code>data/</code> is free for commercial apps under CC BY 4.0. Watermarked previews below are for dev and staging evaluation only.
-        Upgrade to clean unwatermarked high-resolution H.264 MP4s, exact first-frame posters, and coaching cues with a one-time MoveKit pack (Starter US$199 to Complete US$399) or optional MoveKit Hosted from US$29/mo.
+        Upgrade to clean unwatermarked high-resolution H.264 MP4s, exact first-frame posters, and coaching cues with a one-time MoveKit pack (Starter US$199 to Complete US$399, API included).
       </div>
       <div class="cta-banner-actions">
         <a class="btn btn-primary" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Explore Clean Packs</a>
@@ -1113,7 +1113,7 @@
           'const res = await fetch("https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json");',
           "const catalog = await res.json();",
           "",
-          '// Switch mode to "local" or "hosted" after upgrading to a MoveKit pack',
+          '// Switch mode to "local" (bundled or your own CDN) after upgrading to a MoveKit pack',
           'const media = createExerciseMediaResolver({ mode: "preview", catalog });',
           'const { videoUrl, posterUrl } = media.resolve("' + ex.slug + '");',
           "console.log(videoUrl, posterUrl);"

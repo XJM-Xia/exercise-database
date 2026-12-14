@@ -75,12 +75,12 @@ Open JSON and CSV dataset of <!-- movekit:count -->697<!-- /movekit:count --> ex
 
 ## Free vs. Paid
 
-| | Free (`exercise-database`) | Paid Packs (one-time) | MoveKit Hosted (optional add-on) |
-| --- | --- | --- | --- |
-| **Exercise metadata** | All <!-- movekit:count -->697<!-- /movekit:count --> exercises + 12-language i18n + crosswalks (CC BY 4.0) | All owned exercises + audited coaching cues (no attribution needed) | All owned exercises + audited coaching cues |
-| **3D MP4 videos & posters** | Watermarked 480p evaluation previews on `previews.movekit.com` (dev/staging only, no SLA) | Clean unwatermarked loopable high-resolution H.264 MP4s + exact first-frame posters (self-host offline) | Clean streaming URLs from `media.movekit.com` (`GET /v1/embeds`) |
-| **Pricing** | US$0 | One-time purchase: Starter US$199, Home US$269, Gym US$329, Complete US$399 (localized by country; API included) | From US$29/mo (25 GB), US$99/mo (100 GB), US$299/mo (500 GB) |
-| **Upgrade path** | Build against canonical `id` and `slug` | Run `npx movekit import` or unzip pack; flip `mode: "local"` | Run `npx movekit sync-hosted`; flip `mode: "hosted"` |
+| | Free (`exercise-database`) | Paid Packs (one-time) |
+| --- | --- | --- |
+| **Exercise metadata** | All <!-- movekit:count -->697<!-- /movekit:count --> exercises + 12-language i18n + crosswalks (CC BY 4.0) | All owned exercises + audited coaching cues (no attribution needed) |
+| **3D MP4 videos & posters** | Watermarked 480p evaluation previews on `previews.movekit.com` (dev/staging only, no SLA) | Clean unwatermarked loopable high-resolution H.264 MP4s + exact first-frame posters (self-host offline or on your own CDN) |
+| **Pricing** | US$0 | One-time purchase: Starter US$199, Home US$269, Gym US$329, Complete US$399 (localized by country; API included) |
+| **Upgrade path** | Build against canonical `id` and `slug` | Run `npx movekit import` or unzip pack; flip `mode: "local"` |
 
 ---
 
@@ -102,7 +102,7 @@ Every JSON and CSV file is mirrored on jsDelivr CDN and refreshed automatically 
 
 Use the [SQL & Migration Setup Configurator](https://movekit-dev.github.io/exercise-database/setup.html) to export PostgreSQL, SQLite, MySQL, or SQL Server `.sql` files in your browser, test legacy ID crosswalk lookups, or copy a pre-wired AI coding agent prompt.
 
-Pin a release tag like `@v1.0.20261206` in production for an immutable metadata snapshot. Use the `preview` and `poster` URLs in development and staging only, then switch to self-hosted or MoveKit Hosted media before launch.
+Pin a release tag like `@v1.0.20261206` in production for an immutable metadata snapshot. Use the `preview` and `poster` URLs in development and staging only, then switch to self-hosted media before launch.
 
 **JavaScript / React (dev & staging preview, 1-line switch to paid)**
 
@@ -115,7 +115,7 @@ const res = await fetch(
 const catalog = await res.json();
 
 // Dev/staging only: watermarked previews from previews.movekit.com.
-// When you upgrade, swap `catalog` to `./movekit/catalog.json` and flip `mode` to "local" or "hosted".
+// When you upgrade, swap `catalog` to `./movekit/catalog.json` and flip `mode` to "local".
 const media = createExerciseMediaResolver({ mode: "preview", catalog });
 const { videoUrl, posterUrl } = media.resolve("barbell-bench-press");
 
@@ -245,7 +245,7 @@ All 12 locales are listed in [`data/i18n/index.json`](./data/i18n/index.json) an
 | **ID crosswalks** | Built-in `crosswalk-exercisedb.json` & `crosswalk-free-exercise-db.json` | None | None | None |
 | **Visuals & codec** | Watermarked 480p 3D MP4 evaluation previews; clean loopable high-resolution H.264 MP4s via MoveKit | Static start/end JPG photos only (no animation) | 180x180 GymVisual GIFs/JPGs | 180p GIFs on free V1; paid GIF/video plans |
 | **Consistent style** | Single faceless 3D anatomical figure with muscle highlights across all clips | Mixed archival gym photos | Mixed GymVisual illustrations | Mixed illustrations/videos by tier |
-| **Commercial rights & legal risk** | **Clear commercial path:** CC BY 4.0 data + direct one-time commercial video license (US$199 to US$399, self-host offline) or optional MoveKit Hosted | Unlicense (static photos only) | **Media exception warning:** `NOTICE.md` states GymVisual owns media ("cloning this repo is not a license") | Recurring RapidAPI subscription; unofficial GitHub mirrors face DMCA takedowns |
+| **Commercial rights & legal risk** | **Clear commercial path:** CC BY 4.0 data + direct one-time commercial video license (US$199 to US$399, self-host offline or on your own CDN) | Unlicense (static photos only) | **Media exception warning:** `NOTICE.md` states GymVisual owns media ("cloning this repo is not a license") | Recurring RapidAPI subscription; unofficial GitHub mirrors face DMCA takedowns |
 
 *Third-party rows verified Dec 2026 against public GitHub repositories and official documentation.*
 
@@ -288,7 +288,7 @@ Validated by [`schema/exercise.schema.json`](./schema/exercise.schema.json):
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id` | `string` | Stable numeric-string ID (same across `exercise-database`, Paid Pack ZIPs, API v1, and Hosted) |
+| `id` | `string` | Stable numeric-string ID (same across `exercise-database`, Paid Pack ZIPs, and API v1) |
 | `slug` | `string` | Canonical URL slug (`barbell-bench-press`) |
 | `name` | `string` | Canonical display name |
 | `aliases` | `string[]` | Alternate names and gym abbreviations (`Bench Press`, `BB Bench Press`) |
@@ -364,15 +364,12 @@ Every MoveKit surface shares the same `id` and `slug` join keys. Prototype with 
 # Self-hosted: pull the 12 free sample clips (or every exercise you own with MOVEKIT_API_KEY)
 npx movekit import
 
-# MoveKit Hosted: sync clean streaming URLs and metadata into ./movekit/catalog.json
-npx movekit sync-hosted --csv
-
 # Coding agents / AI workout coaches (Claude Code, Cursor, Codex)
 npx skills add movekit-dev/agent-skills
 claude mcp add --transport http movekit https://movekit.com/mcp
 ```
 
-Every MoveKit pack or single exercise is a one-time purchase (Starter US$199, Home US$269, Gym US$329, Complete US$399, localized by country; single clips US$4.99) that includes API access for self-hosting, with optional MoveKit Hosted streaming URLs from US$29/month. See [movekit.com/packs](https://movekit.com/packs?utm_source=github&utm_medium=readme&utm_campaign=exercise-database) and [movekit.com/docs](https://movekit.com/docs?utm_source=github&utm_medium=readme&utm_campaign=exercise-database).
+Every MoveKit pack or single exercise is a one-time purchase (Starter US$199, Home US$269, Gym US$329, Complete US$399, localized by country; single clips US$4.99) that includes API access for self-hosting with no recurring fee. See [movekit.com/packs](https://movekit.com/packs?utm_source=github&utm_medium=readme&utm_campaign=exercise-database) and [movekit.com/docs](https://movekit.com/docs?utm_source=github&utm_medium=readme&utm_campaign=exercise-database).
 
 ## Frequently asked questions
 
@@ -386,11 +383,11 @@ You can use the structured metadata and i18n files in commercial and non-commerc
 
 ### Why use H.264 MP4 loops instead of animated GIFs in React Native, Flutter, or SwiftUI?
 
-Loopable H.264 MP4 clips are typically 15x to 25x smaller than equivalent animated GIFs, decode in hardware instead of CPU, and pair with exact first-frame posters to avoid layout shift on workout screens. Self-host owned clips offline with `expo-video`, Flutter `video_player`, SwiftUI `AVPlayer`, or HTML5 `<video autoPlay loop muted playsInline>`, or stream owned clips through optional MoveKit Hosted (from US$29/month).
+Loopable H.264 MP4 clips are typically 15x to 25x smaller than equivalent animated GIFs, decode in hardware instead of CPU, and pair with exact first-frame posters to avoid layout shift on workout screens. Self-host owned clips offline or from your own CDN with `expo-video`, Flutter `video_player`, SwiftUI `AVPlayer`, or HTML5 `<video autoPlay loop muted playsInline>`.
 
 ### How do I upgrade from free previews to paid MoveKit clips without rewriting my app?
 
-Every MoveKit surface shares the same `id` and `slug` join keys. Wire your UI with `createExerciseMediaResolver({ mode: "preview", catalog })` from the `movekit` npm package while building. After buying a pack, run `npx movekit import` (self-hosted) or `npx movekit sync-hosted` (MoveKit Hosted) and switch `mode` to `"local"` or `"hosted"`.
+Every MoveKit surface shares the same `id` and `slug` join keys. Wire your UI with `createExerciseMediaResolver({ mode: "preview", catalog })` from the `movekit` npm package while building. After buying a pack, run `npx movekit import` and switch `mode` to `"local"` (either bundled offline or pointed at your own storage/CDN via `localBaseUrl`).
 
 ### Can AI coding agents and AI workout coaches use MoveKit via MCP?
 
