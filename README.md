@@ -14,7 +14,7 @@ Open JSON and CSV dataset of <!-- movekit:count -->697<!-- /movekit:count --> ex
   <strong>
     <a href="https://movekit-dev.github.io/exercise-database/">Live Interactive 3D Exercise Browser</a>
     &nbsp;|&nbsp;
-    <a href="https://movekit-dev.github.io/exercise-database/setup.html">SQL Export &amp; Migration Configurator</a>
+    <a href="https://movekit-dev.github.io/exercise-database/setup.html">Setup: starter code, agent prompt, data files, SQL export</a>
     &nbsp;|&nbsp;
     <a href="https://movekit.com/packs?utm_source=github&utm_medium=readme&utm_campaign=exercise-database">Clean Commercial 3D Packs</a>
     &nbsp;|&nbsp;
@@ -69,7 +69,7 @@ Open JSON and CSV dataset of <!-- movekit:count -->697<!-- /movekit:count --> ex
   <em>Structured exercise metadata and 12-language i18n packs in <code>data/</code> are free for commercial and indie apps under CC BY 4.0 (see <a href="./ATTRIBUTION.md">ATTRIBUTION.md</a>). Watermarked 3D MP4 <code>preview</code> and WebP <code>poster</code> URLs on <code>previews.movekit.com</code> are for development, staging, and evaluation only; clean unwatermarked high-resolution H.264 MP4s and audited coaching cues ship via MoveKit.</em>
 </p>
 
-[Live Exercise Browser](https://movekit-dev.github.io/exercise-database/) | [SQL & Migration Setup](https://movekit-dev.github.io/exercise-database/setup.html) | [Explore in Datasette Lite](https://lite.datasette.io/?csv=https://raw.githubusercontent.com/movekit-dev/exercise-database/main/data/exercises.csv) | [Live JSON source](https://movekit.com/catalog.json) | [Attribution Guide](./ATTRIBUTION.md)
+[Live Exercise Browser](https://movekit-dev.github.io/exercise-database/) | [Setup](https://movekit-dev.github.io/exercise-database/setup.html) | [Explore in Datasette Lite](https://lite.datasette.io/?csv=https://raw.githubusercontent.com/movekit-dev/exercise-database/main/data/exercises.csv) | [Live JSON source](https://movekit.com/catalog.json) | [Attribution Guide](./ATTRIBUTION.md)
 
 > If this dataset saves you time, a GitHub star helps other fitness-app builders find it.
 
@@ -100,7 +100,7 @@ Every JSON and CSV file is mirrored on jsDelivr CDN and refreshed automatically 
 | `https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/muscles/{slug}.json` | Exercises by primary muscle (`chest.json`, `quadriceps.json`, `back.json`, ...) |
 | `https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/equipment/{slug}.json` | Exercises by equipment (`barbell.json`, `dumbbell.json`, `bodyweight.json`, ...) |
 
-Use the [SQL & Migration Setup Configurator](https://movekit-dev.github.io/exercise-database/setup.html) to export PostgreSQL, SQLite, MySQL, or SQL Server `.sql` files in your browser, test legacy ID crosswalk lookups, or copy a pre-wired AI coding agent prompt.
+The [setup page](https://movekit-dev.github.io/exercise-database/setup.html) has starter code for Next.js, React Native, Flutter, SwiftUI and Python, a prompt for coding agents, every data file with its address, a PostgreSQL, SQLite, MySQL or SQL Server `.sql` export built in your browser, and a tester for legacy ID crosswalk lookups.
 
 Pin a release tag like `@v1.0.20261206` in production for an immutable metadata snapshot. Use the `preview` and `poster` URLs in development and staging only, then switch to self-hosted media before launch.
 

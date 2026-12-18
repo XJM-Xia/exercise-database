@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, follow" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#F6F7F8" />
-  <title>SQL &amp; Setup | MoveKit Open Exercise Database</title>
-  <meta name="description" content="Generate PostgreSQL, SQLite, MySQL, and SQL Server seed files, ExerciseDB or free-exercise-db migration code, and AI coding agent prompts for the MoveKit Open Exercise Database." />
+  <title>Setup | MoveKit Open Exercise Database</title>
+  <meta name="description" content="Load the MoveKit Open Exercise Database into a fitness app: JSON and CSV addresses, starter code, a coding agent prompt, SQL export and an id map for ExerciseDB and free-exercise-db." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B0F14'/%3E%3Cpolygon points='50,19 78.5,33.2 50,47.4 21.5,33.2' fill='%23FFFFFF'/%3E%3Cpolygon points='20.6,35.1 48.9,49.3 48.9,79.3 20.6,65.1' fill='%23FFFFFF'/%3E%3Cpolygon points='79.4,35.1 79.4,65.1 51.1,79.3 51.1,49.3' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -707,100 +707,9 @@
       }
     }
 
-    /* ==== Setup page ==== */
-    .subtitle { max-width: 760px; }
-
-    .jump-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    .jump-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 34px;
-      padding-inline: 6px 13px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      background: var(--card);
-      color: var(--fg);
-      font-size: 12.5px;
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: border-color 0.15s ease;
-    }
-
-    .jump-link:hover { border-color: var(--border-strong); }
-
-    .jump-link .step-num { width: 22px; height: 22px; font-size: 11px; }
-
-    .step-card {
-      min-width: 0;
-      margin-bottom: 20px;
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      background: var(--card);
-      scroll-margin-top: 76px;
-    }
-
-    .step-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .step-num {
-      flex: none;
-      display: inline-grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--muted);
-      color: var(--fg);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 500;
-    }
-
-    .step-heading { flex: 1; min-width: 0; }
-
-    .step-heading h2 {
-      margin: 3px 0 4px;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-    }
-
-    .step-sub {
-      max-width: 780px;
-      margin: 0;
-      color: var(--muted-fg);
-      font-size: 13.5px;
-      line-height: 1.6;
-    }
-
-    .status-chip {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      height: 26px;
-      margin-top: 2px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      background: var(--muted);
-      color: var(--muted-fg);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      white-space: nowrap;
+    /* ==== Setup page: fields, tabs and form controls ==== */
+    .subtitle {
+      max-width: 760px;
     }
 
     .field-label {
@@ -834,7 +743,9 @@
       transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
 
-    .tab-btn:hover { background: var(--muted-hover); }
+    .tab-btn:hover {
+      background: var(--muted-hover);
+    }
 
     .tab-btn.active {
       background: var(--primary);
@@ -843,21 +754,15 @@
       font-weight: 600;
     }
 
-    .form-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 14px 18px;
-      margin-bottom: 18px;
-    }
-
     .field {
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
 
-    .field .field-label { margin-bottom: 6px; }
+    .field .field-label {
+      margin-bottom: 6px;
+    }
 
     .text-input {
       width: 220px;
@@ -873,17 +778,26 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .text-input.is-mono { font-family: var(--font-mono); }
+    .text-input.is-mono {
+      font-family: var(--font-mono);
+    }
 
-    .text-input::placeholder { color: var(--muted-fg); opacity: 1; }
+    .text-input::placeholder {
+      color: var(--muted-fg); opacity: 1;
+    }
 
     .text-input:focus {
       border-color: var(--fg);
       box-shadow: 0 0 0 3px var(--ring);
     }
 
-    .field .select-pill { height: 40px; padding-inline-start: 6px; }
-    .field .select-pill select { max-width: 260px; }
+    .field .select-pill {
+      height: 40px; padding-inline-start: 6px;
+    }
+
+    .field .select-pill select {
+      max-width: 260px;
+    }
 
     .check-field {
       display: inline-flex;
@@ -905,7 +819,9 @@
       cursor: pointer;
     }
 
-    .check-field code { color: var(--muted-fg); }
+    .check-field code {
+      color: var(--muted-fg);
+    }
 
     .action-row {
       display: flex;
@@ -915,85 +831,502 @@
       margin-top: 14px;
     }
 
-    .action-note {
-      min-width: 0;
-      color: var(--muted-fg);
-      font-size: 12px;
-      overflow-wrap: anywhere;
+    @media (max-width: 767px) {
+      .text-input {
+        width: 100%;
+      }
+
+      .field .select-pill {
+        width: 100%;
+      }
+
+      .field .select-pill select {
+        max-width: none;
+      }
+
+      .action-row .btn {
+        flex: 1 1 auto;
+      }
     }
 
-    .step-card .code-pre { max-height: 360px; }
+    @media (pointer: coarse) {
+      .text-input {
+        font-size: 16px;
+      }
+    }
 
-    .crosswalk-box {
+    /* ==== Setup page: one row of four choices, one part on screen at a time. ==== */
+
+    /* One spacing scale (4, 8, 12, 16, 24, 32, 48) and five type sizes:
+       32 title, 15 heading, 14 body, 13 small, 12 labels and code. */
+    :root {
+      --code-bg: #10151C;
+      --code-edge: #10151C;
+      --code-fg: #E6EAF0;
+      --code-muted: #8E9AAA;
+      --code-line: rgba(255, 255, 255, 0.09);
+      --code-btn: rgba(255, 255, 255, 0.07);
+      --code-btn-hover: rgba(255, 255, 255, 0.14);
+      --code-btn-edge: rgba(255, 255, 255, 0.16);
+
+      --box-pad: 24px;   /* panel, licence strip, upgrade block, SQL export box */
+      --col-gap: 32px;   /* between the two columns of every split */
+      --dk-text: 20px;   /* where text starts inside a dark surface, from its outer edge */
+      --dk-ctl: 8px;     /* where a button sits inside a dark surface, from its outer edge */
+      --dk-ctl-h: 32px;  /* buttons and pickers on a dark surface */
+      --tab-h: 36px;
+      --field-h: 40px;
+      --code-lh: 20px;
+    }
+
+    html[data-theme="dark"] {
+      --code-bg: #080B10;
+      --code-edge: #222B38;
+    }
+
+    /* ---- Dark surfaces: address bars, code cards, the id test result ---- */
+    .dk {
+      color-scheme: dark;
+      border: 1px solid var(--code-edge);
+      background: var(--code-bg);
+      color: var(--code-fg);
+    }
+
+    .dk ::selection { background: rgba(255, 255, 255, 0.24); }
+    .dk :focus-visible { outline-color: #FFFFFF; }
+
+    .code-card.dk { border-color: var(--code-edge); border-radius: 12px; background: var(--code-bg); }
+
+    .code-card.dk .code-head {
+      gap: 8px;
+      min-height: calc(var(--dk-ctl-h) + 2 * var(--dk-ctl) - 1px);
+      padding: calc(var(--dk-ctl) - 1px);
+      border-bottom-color: var(--code-line);
+    }
+
+    .code-card.dk .code-label {
+      padding-inline-start: calc(var(--dk-text) - var(--dk-ctl));
+      color: var(--code-muted);
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .code-card.dk .code-pre {
+      padding: 16px calc(var(--dk-text) - 1px);
+      color: var(--code-fg);
+      font-size: 12px;
+      line-height: var(--code-lh);
+    }
+
+    .dk .copy-btn {
+      height: var(--dk-ctl-h);
+      padding: 0 12px;
+      border-color: var(--code-btn-edge);
+      background: var(--code-btn);
+      color: var(--code-fg);
+      font-size: 12px;
+    }
+
+    .dk .copy-btn:hover { background: var(--code-btn-hover); }
+    .dk .copy-btn.is-copied { color: #4ADE80; }
+
+    .dk .select-pill {
+      height: var(--dk-ctl-h);
+      padding-inline-start: calc(var(--dk-text) - var(--dk-ctl) - 1px);
+      border-color: var(--code-btn-edge);
+      background: var(--code-btn);
+      color: var(--code-fg);
+    }
+
+    .dk .select-pill:hover { background: var(--code-btn-hover); }
+    .dk .select-pill:focus-within { border-color: var(--code-fg); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14); }
+    .dk .select-pill .select-lead, .dk .select-pill .chev { color: var(--code-muted); }
+    .dk .select-pill select { padding-inline: 6px 30px; font-size: 13px; }
+    .dk .select-pill .chev { inset-inline-end: 12px; }
+    .dk .select-pill select option { background: #161C25; color: #E6EAF0; }
+
+    /* An address on a dark bar, with its copy button */
+    .addr {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 12px;
       min-width: 0;
-      margin-bottom: 18px;
+      min-height: calc(var(--dk-ctl-h) + 2 * var(--dk-ctl));
+      padding: calc(var(--dk-ctl) - 1px);
+      padding-inline-start: calc(var(--dk-text) - 1px);
+      border-radius: 12px;
+    }
+
+    .addr-url {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-block: calc((var(--dk-ctl-h) - var(--code-lh)) / 2);
+      overflow: hidden;
+      color: var(--code-fg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: var(--code-lh);
+      overflow-wrap: anywhere;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    a.addr-url:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .addr .copy-btn { margin-inline-start: 0; }
+
+    /* ---- Light controls ---- */
+    .field-label { margin-bottom: 8px; font-size: 12px; line-height: 16px; }
+    .field .field-label { margin-bottom: 8px; }
+
+    .tab-row { gap: 8px; margin: 0; }
+    .tab-btn { height: var(--tab-h); padding: 0 14px; font-size: 13px; }
+
+    .text-input { height: var(--field-h); padding: 0 15px; font-size: 13px; }
+
+    .select-pill .select-lead { font-size: 12px; }
+    .select-pill select { font-size: 13px; }
+
+    /* ---- Page head ---- */
+    .page-head .page-title { margin-bottom: 8px; }
+    .page-head .subtitle { max-width: none; margin-bottom: 24px; }
+
+    /* ---- The four choices ---- */
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .pick {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
       padding: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pick:hover { background: var(--card); }
+
+    .pick-title {
+      padding-inline-end: 28px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Every description breaks into two even lines, so the four cards read as one row */
+    .pick-desc {
+      max-width: 14em;
+      color: var(--muted-fg);
+      font-size: 13px;
+      line-height: 20px;
+      text-wrap: balance;
+    }
+
+    .pick-dot {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 16px;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 50%;
+      background: var(--card);
+      transition: border-color 0.15s ease, border-width 0.15s ease;
+    }
+
+    .pick:hover .pick-dot { border-color: var(--muted-fg); }
+
+    .pick[aria-pressed="true"] {
+      border-color: var(--fg);
+      background: var(--card);
+    }
+
+    .pick[aria-pressed="true"] .pick-dot { border: 5px solid var(--fg); }
+
+    /* ---- The panel for the chosen part ---- */
+    .panel {
+      position: relative;
+      min-width: 0;
+      padding: var(--box-pad);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      /* An address that opens a part keeps the four choices in view */
+      scroll-margin-top: 100vh;
+    }
+
+    .panel-lede {
+      max-width: 720px;
+      margin: 0 0 24px;
+      color: var(--muted-fg);
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .sub-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .sub-text {
+      margin: 0;
+      color: var(--muted-fg);
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    /* A row: a name and a line about it on the left, its dark bar on the right.
+       The first line on the left sits on the same line as the text in the bar. */
+    .rows { margin: 0; padding: 0; list-style: none; }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 730px);
+      align-items: start;
+      gap: 12px var(--col-gap);
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .row > :first-child { padding-top: calc(var(--dk-ctl) + (var(--dk-ctl-h) - var(--code-lh)) / 2); }
+
+    /* ---- Starter code ---- */
+    .starter .addr { margin-bottom: 12px; }
+    /* Between 8 and 12 lines of code, so the panel moves at most a few lines between stacks */
+    .starter .code-pre {
+      min-height: calc(8 * var(--code-lh) + 32px);
+      max-height: calc(12 * var(--code-lh) + 32px);
+    }
+
+    /* ---- Coding agent prompt ---- */
+    .agent-top { margin-bottom: 16px; }
+
+    .head-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .code-pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .prompt .code-pre { max-height: calc(18 * var(--code-lh) + 32px); }
+
+    .agent-extras { margin-top: 24px; }
+    .agent-extras > .row:first-child { padding-top: 24px; }
+    .agent-extras > .row:last-child { padding-bottom: 0; }
+    .agent-extras .code-pre { max-height: calc(10 * var(--code-lh) + 32px); }
+
+    /* ---- Data files ---- */
+    .file-list > .row:first-child { padding-top: 0; border-top: 0; }
+
+    .file-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 4px;
+    }
+
+    .file-name:hover { text-decoration-color: currentColor; }
+    .file-name .ico { width: 14px; height: 14px; color: var(--muted-fg); }
+    .file-name + .sub-text { margin-top: 4px; }
+
+    .lang-pick { margin-top: 12px; }
+    .lang-pick .select-pill { height: var(--field-h); padding-inline-start: 15px; }
+    .lang-pick select { min-width: 180px; }
+
+    .sql {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 76px;
+    }
+
+    .sql-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 730px);
+      align-items: start;
+      gap: 12px var(--col-gap);
+    }
+
+    .sql-row > :first-child { padding-top: calc(var(--dk-ctl) + (var(--dk-ctl-h) - var(--code-lh)) / 2); }
+    /* Centred on the same line as the bars above */
+    .sql-toggle { justify-self: end; margin-top: calc(var(--dk-ctl) + (var(--dk-ctl-h) - 38px) / 2); }
+    .sql-toggle .chev { width: 14px; height: 14px; transition: transform 0.15s ease; }
+    .sql-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+    .sql-body {
+      display: grid;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+      gap: 24px var(--col-gap);
+      margin-top: 16px;
+      padding: var(--box-pad);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       background: var(--bg);
     }
 
-    .crosswalk-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px 16px;
-      flex-wrap: wrap;
+    .sql-form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .sql-form .text-input { width: 100%; }
+    .sql-form .select-pill { width: 100%; height: var(--field-h); padding-inline-start: 0; }
+    .sql-form .select-pill select { max-width: none; padding-inline: 15px 36px; }
+    .sql-form .select-pill .chev { inset-inline-end: 14px; }
+    .sql-form .check-field { align-items: flex-start; min-height: 0; font-size: 13px; line-height: 20px; }
+    .sql-form .check-field input { margin-top: 2px; }
+    .sql-form .check-field code { font-size: 12px; }
+    .sql-form .action-row { margin-top: 8px; gap: 8px; }
+
+    /* The preview fills the height of the form beside it */
+    .sql-out { display: flex; flex-direction: column; min-width: 0; }
+    .sql-out .code-card { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .sql-out .code-pre { flex: 1 1 0; height: auto; min-height: calc(8 * var(--code-lh) + 32px); max-height: none; }
+
+    /* ---- Id map ---- */
+    .migrate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+      gap: 24px var(--col-gap);
     }
 
-    .crosswalk-top strong {
-      min-width: 0;
-      font-size: 13px;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
+    .migrate-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 
-    .crosswalk-top a {
-      font-size: 12.5px;
-      font-weight: 500;
-      text-underline-offset: 3px;
-      white-space: nowrap;
-    }
+    .map-summary { margin: 0; font-size: 14px; line-height: 22px; }
+    .map-summary a { display: inline-block; margin-top: 8px; color: var(--fg); font-size: 13px; font-weight: 600; line-height: 20px; text-underline-offset: 3px; }
 
-    .crosswalk-box .text-input { width: 100%; max-width: 460px; }
+    .migrate-side .text-input { width: 100%; }
 
-    .lookup-result {
-      min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-      color: var(--muted-fg);
-      direction: ltr;
-      text-align: left;
+    .lookup-out {
+      min-height: calc(var(--dk-ctl-h) + 2 * var(--dk-ctl));
+      margin: 8px 0 0;
+      padding: calc((var(--dk-ctl-h) + 2 * var(--dk-ctl) - var(--code-lh)) / 2 - 1px) calc(var(--dk-text) - 1px);
+      border-radius: 12px;
       font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.6;
+      line-height: var(--code-lh);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+      direction: ltr;
+      text-align: left;
     }
 
-    @media (max-width: 767px) {
-      .jump-nav { margin-bottom: 14px; }
-      .step-card { margin-bottom: 14px; padding: 16px; }
-      .step-head { flex-wrap: wrap; }
-      .step-heading { flex-basis: calc(100% - 40px); }
-      .status-chip { margin-inline-start: 40px; }
-      .form-grid { flex-direction: column; align-items: stretch; }
-      .text-input { width: 100%; }
-      .field .select-pill { width: 100%; }
-      .field .select-pill select { max-width: none; }
-      .crosswalk-box .text-input { max-width: none; }
-      .action-row .btn { flex: 1 1 auto; }
-      .action-note { flex-basis: 100%; }
+    /* The code card runs the full height of the column beside it */
+    .migrate-code { display: flex; flex-direction: column; }
+    .migrate-code .code-pre { flex: 1 1 0; height: auto; min-height: calc(8 * var(--code-lh) + 32px); max-height: none; }
+
+    /* ---- Licence and credit ---- */
+    .licence {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+      grid-template-areas: "title credit" "main credit" "note note";
+      align-items: center;
+      column-gap: var(--col-gap);
+      margin-top: 24px;
+      padding: var(--box-pad);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      scroll-margin-top: 76px;
     }
+
+    .licence h2 { grid-area: title; align-self: end; margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: -0.015em; }
+    .nw { white-space: nowrap; }
+    .panel-lede, .sub-text, .map-summary, .licence p { text-wrap: pretty; }
+    .licence .lic-main { grid-area: main; align-self: start; margin: 0; font-size: 14px; line-height: 22px; text-wrap: balance; }
+    .licence .addr { grid-area: credit; }
+    .licence .lic-note {
+      grid-area: note;
+      margin: 16px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-fg);
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .upgrade { margin-top: 48px; padding: var(--box-pad); }
 
     /* Touch keyboards zoom the page on inputs under 16px */
     @media (pointer: coarse) {
-      .text-input { font-size: 16px; }
+      .text-input, .select-pill select { font-size: 16px; }
+      .dk .select-pill select { font-size: 13px; }
+    }
+
+    @media (max-width: 1100px) {
+      .row, .sql-row { grid-template-columns: minmax(0, 1fr); }
+      .row > :first-child, .sql-row > :first-child { padding-top: 0; }
+      .sql-toggle { justify-self: start; margin-top: 0; }
+      .migrate-grid, .sql-body { grid-template-columns: minmax(0, 1fr); }
+      /* Stacked, a code card sizes to its code again */
+      .sql-out .code-pre, .migrate-code .code-pre { flex: none; min-height: 0; max-height: calc(12 * var(--code-lh) + 32px); }
+      .licence { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "main" "credit" "note"; }
+      .licence .addr { margin-top: 16px; }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --box-pad: 16px;
+        --dk-ctl-h: 40px;
+        --tab-h: 40px;
+      }
+
+      .page-head .subtitle { margin-bottom: 16px; font-size: 13px; line-height: 20px; }
+
+      /* On a phone the four choices become a short list, like radio buttons */
+      .picks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 12px 16px; }
+      .pick-title { grid-column: 2; grid-row: 1; padding-inline-end: 0; }
+      .pick-desc { grid-column: 2; grid-row: 2; max-width: none; }
+      .pick-dot { position: static; grid-column: 1; grid-row: 1; }
+
+      .panel-lede { margin-bottom: 16px; }
+
+      .addr { flex-wrap: wrap; row-gap: 0; }
+      .addr-url { flex-basis: 100%; }
+      .addr .copy-btn { margin-inline-start: auto; }
+
+      .code-head > .select-pill .select-lead { display: none; }
+      .code-head > .select-pill { padding-inline-start: calc(var(--dk-text) - var(--dk-ctl) - 1px - 6px); }
+      .prompt .head-picks { flex-direction: column; flex-basis: 100%; }
+      .prompt .head-picks .select-pill { width: 100%; }
+      .prompt .head-picks .select-pill select { max-width: none; }
+      .starter .code-pre { min-height: 0; max-height: calc(12 * var(--code-lh) + 32px); }
+
+      .row { padding: 16px 0; }
+      .agent-extras > .row:first-child { padding-top: 16px; }
+      .agent-extras { margin-top: 16px; }
+
+      .sql-toggle { justify-self: stretch; }
+      .sql-form .action-row .btn { flex: 1 1 0; }
+
+      /* Inline links get a 40 px tap area without moving the text around them */
+      .file-name { padding-block: 10px; margin-block: -10px; }
+      .map-summary a { padding-block: 10px; margin: -2px 0 -10px; }
+      main .btn { height: 40px; }
+
+      .lookup-out { margin-top: 8px; }
+      .upgrade { margin-top: 32px; }
     }
   </style>
 </head>
@@ -1015,7 +1348,7 @@
 
       <nav class="main-nav" aria-label="Primary">
         <a class="nav-pill" href="./">Library</a>
-        <a class="nav-pill is-active" href="./setup.html" aria-current="page">SQL &amp; Setup</a>
+        <a class="nav-pill is-active" href="./setup.html" aria-current="page">Setup</a>
         <a class="nav-pill" href="https://github.com/movekit-dev/exercise-database" target="_blank" rel="noopener">GitHub</a>
         <a class="nav-pill" href="https://movekit.com/?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">MoveKit.com</a>
       </nav>
@@ -1036,7 +1369,7 @@
     <div id="mobileMenu" class="mobile-menu" hidden>
       <nav class="mobile-menu-sheet" aria-label="Menu">
         <a class="menu-link" href="./">Library</a>
-        <a class="menu-link is-active" href="./setup.html" aria-current="page">SQL &amp; Setup</a>
+        <a class="menu-link is-active" href="./setup.html" aria-current="page">Setup</a>
         <a class="menu-link" href="https://github.com/movekit-dev/exercise-database" target="_blank" rel="noopener">GitHub <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a class="menu-link" href="https://movekit.com/?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">MoveKit.com <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a class="btn btn-primary" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Get Clean Packs</a>
@@ -1046,180 +1379,356 @@
 
   <main id="main" class="container">
     <section class="page-head">
-      <h1 class="page-title">SQL &amp; Setup</h1>
-      <p class="subtitle">
-        Export a SQL seed, generate starter or migration code for your stack, and copy a prompt for your coding agent. Everything runs in your browser, with no API key.
-      </p>
-      <nav class="jump-nav" aria-label="Setup steps">
-        <a class="jump-link" href="#sql"><span class="step-num">1</span>SQL seed</a>
-        <a class="jump-link" href="#code"><span class="step-num">2</span>Stack and migration code</a>
-        <a class="jump-link" href="#agent"><span class="step-num">3</span>Agent prompt</a>
-      </nav>
+      <h1 class="page-title">Exercise database setup</h1>
+      <p class="subtitle"><span data-count>Hundreds of</span> exercises with muscles, equipment, difficulty and a 3D preview video for each. Use them in a fitness app as JSON, CSV or SQL.</p>
     </section>
 
-    <!-- STEP 1: SQL SEED GENERATOR -->
-    <section id="sql" class="step-card" aria-labelledby="step1Title">
-      <div class="step-head">
-        <span class="step-num">1</span>
-        <div class="step-heading">
-          <h2 id="step1Title">SQL Seed Generator</h2>
-          <p class="step-sub">
-            Builds a complete schema plus <code>INSERT</code> statements for <span id="sqlExerciseCount">the full catalog of exercises</span>, straight from <code>./data/exercises.json</code> in your browser. No backend calls.
-          </p>
-        </div>
-        <span id="sqlStatus" class="status-chip">Loading dataset...</span>
-      </div>
+    <div class="picks" role="group" aria-label="Parts of the setup">
+      <button type="button" class="pick" data-pick="code" aria-pressed="true" aria-controls="code">
+        <span class="pick-title" id="pickCodeTitle">Starter code</span>
+        <span class="pick-desc">For Next.js, React Native, Flutter, SwiftUI, Python.</span>
+        <span class="pick-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pick" data-pick="agent" aria-pressed="false" aria-controls="agent">
+        <span class="pick-title" id="pickAgentTitle">Coding agent prompt</span>
+        <span class="pick-desc">For Claude Code, Cursor or Codex.</span>
+        <span class="pick-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pick" data-pick="files" aria-pressed="false" aria-controls="files">
+        <span class="pick-title" id="pickFilesTitle">Data files</span>
+        <span class="pick-desc">JSON, CSV spreadsheet, SQL, translations.</span>
+        <span class="pick-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pick" data-pick="migrate" aria-pressed="false" aria-controls="migrate">
+        <span class="pick-title" id="pickMigrateTitle">ExerciseDB id map</span>
+        <span class="pick-desc">Keeps old exercise ids working.</span>
+        <span class="pick-dot" aria-hidden="true"></span>
+      </button>
+    </div>
 
-      <span id="dialectLabel" class="field-label">Database</span>
-      <div id="dialectTabs" class="tab-row" role="group" aria-labelledby="dialectLabel">
-        <button class="tab-btn active" type="button" data-dialect="postgres" aria-pressed="true">PostgreSQL</button>
-        <button class="tab-btn" type="button" data-dialect="sqlite" aria-pressed="false">SQLite</button>
-        <button class="tab-btn" type="button" data-dialect="mysql" aria-pressed="false">MySQL</button>
-        <button class="tab-btn" type="button" data-dialect="mssql" aria-pressed="false">SQL Server</button>
+    <!-- Starter code -->
+    <section id="code" class="panel starter" aria-labelledby="pickCodeTitle">
+      <div class="addr dk">
+        <code class="addr-url" data-out="jsonUrl">https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json</code>
+        <button class="copy-btn" type="button" data-copy="jsonUrl" aria-label="Copy the exercises.json address">
+          <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          <span data-label>Copy</span>
+        </button>
       </div>
-
-      <div class="form-grid">
-        <label class="field">
-          <span class="field-label">Table name</span>
-          <input id="tableName" class="text-input is-mono" type="text" value="exercises" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        </label>
-        <div class="field">
-          <label class="field-label" for="sqlLocale">Localized columns</label>
-          <span class="select-pill">
-            <select id="sqlLocale">
-              <option value="en">English only</option>
+      <div class="code-card dk">
+        <div class="code-head">
+          <label class="select-pill">
+            <span class="select-lead">Stack</span>
+            <select data-choice="stack" aria-label="Stack">
+              <option value="ts">TypeScript / Next.js</option>
+              <option value="rn">React Native / Expo</option>
+              <option value="flutter">Flutter</option>
+              <option value="swift">SwiftUI</option>
+              <option value="python">Python</option>
+              <option value="curl">cURL</option>
             </select>
             <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </div>
-        <label class="check-field">
-          <input id="includeDerived" type="checkbox" checked />
-          <span>Derived columns <code>met</code>, <code>mechanic</code>, <code>force_type</code>, <code>is_unilateral</code></span>
-        </label>
-      </div>
-
-      <div class="code-card">
-        <div class="code-head">
-          <span id="sqlMeta" class="code-label">Schema and first 5 rows</span>
-          <button id="copySqlPreviewBtn" class="copy-btn" type="button" title="Copy the schema and sample rows shown here">
-            <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
-            <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-            <span data-label>Copy preview</span>
-          </button>
-        </div>
-        <pre id="sqlPreview" class="code-pre" tabindex="0">Loading ./data/exercises.json...</pre>
-      </div>
-
-      <div class="action-row">
-        <button id="downloadSqlBtn" class="btn btn-primary" type="button">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-          Download .sql
-        </button>
-        <button id="copySqlBtn" class="btn" type="button"><span data-label>Copy SQL</span></button>
-        <span class="action-note">The preview shows the schema and the first 5 rows. Download and Copy SQL include every row.</span>
-      </div>
-    </section>
-
-    <!-- STEP 2: STACK AND MIGRATION CODE GENERATOR -->
-    <section id="code" class="step-card" aria-labelledby="step2Title">
-      <div class="step-head">
-        <span class="step-num">2</span>
-        <div class="step-heading">
-          <h2 id="step2Title">Stack &amp; Migration Code Generator</h2>
-          <p class="step-sub">
-            Copy-ready starter code with zero API keys. Pick a migration source to map legacy ExerciseDB or <code>free-exercise-db</code> IDs to MoveKit <code>id</code> and <code>slug</code> keys without breaking existing user logs.
-          </p>
-        </div>
-      </div>
-
-      <span id="frameworkLabel" class="field-label">Stack</span>
-      <div id="frameworkTabs" class="tab-row" role="group" aria-labelledby="frameworkLabel">
-        <button class="tab-btn active" type="button" data-fw="ts" aria-pressed="true">TypeScript / Next.js</button>
-        <button class="tab-btn" type="button" data-fw="rn" aria-pressed="false">React Native / Expo</button>
-        <button class="tab-btn" type="button" data-fw="flutter" aria-pressed="false">Flutter</button>
-        <button class="tab-btn" type="button" data-fw="swift" aria-pressed="false">SwiftUI</button>
-        <button class="tab-btn" type="button" data-fw="python" aria-pressed="false">Python</button>
-        <button class="tab-btn" type="button" data-fw="curl" aria-pressed="false">cURL</button>
-        <button class="tab-btn" type="button" data-fw="mcp" aria-pressed="false">MCP Server</button>
-      </div>
-
-      <span id="migrationLabel" class="field-label">Mode</span>
-      <div id="migrationTabs" class="tab-row" role="group" aria-labelledby="migrationLabel">
-        <button class="tab-btn active" type="button" data-mig="none" aria-pressed="true">Fresh Build (MoveKit IDs)</button>
-        <button class="tab-btn" type="button" data-mig="exercisedb" aria-pressed="false">Migrating from ExerciseDB</button>
-        <button class="tab-btn" type="button" data-mig="free-exercise-db" aria-pressed="false">Migrating from free-exercise-db</button>
-      </div>
-
-      <div id="crosswalkBox" class="crosswalk-box" hidden>
-        <div class="crosswalk-top">
-          <strong id="crosswalkSummary">Loading crosswalk...</strong>
-          <a id="crosswalkFileLink" href="./data/crosswalk-exercisedb.json" target="_blank" rel="noopener">Open raw crosswalk JSON</a>
-        </div>
-        <label class="field">
-          <span class="field-label">Test a legacy ID or name</span>
-          <input id="lookupInput" class="text-input is-mono" type="text" placeholder="e.g. 0025 or Barbell_Bench_Press_-_Medium_Grip" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        </label>
-        <div id="lookupResult" class="lookup-result" role="status">Enter a legacy ID or name above to test live mapping.</div>
-      </div>
-
-      <div class="code-card">
-        <div class="code-head">
-          <span id="codeMeta" class="code-label">TypeScript / Next.js</span>
-          <button id="copyCodeBtn" class="copy-btn" type="button">
+          </label>
+          <button class="copy-btn" type="button" data-copy="starter">
             <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
             <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
             <span data-label>Copy code</span>
           </button>
         </div>
-        <pre id="codePreview" class="code-pre" tabindex="0"></pre>
+        <pre class="code-pre" data-out="starter" tabindex="0" aria-label="Starter code"></pre>
       </div>
     </section>
 
-    <!-- STEP 3: AI CODING AGENT PROMPTS -->
-    <section id="agent" class="step-card" aria-labelledby="step3Title">
-      <div class="step-head">
-        <span class="step-num">3</span>
-        <div class="step-heading">
-          <h2 id="step3Title">AI Coding Agent Prompts</h2>
-          <p class="step-sub">
-            Paste this prompt into Claude Code, Cursor, Codex or ChatGPT. It carries the database, stack and migration source you picked above, and points the agent at MoveKit's agent skill, the keyless MCP catalog at <code>https://movekit.com/mcp/catalog</code>, and the CLI importer.
-          </p>
+    <!-- Coding agent prompt, with the MCP connection and the skill command -->
+    <section id="agent" class="panel prompt" aria-labelledby="pickAgentTitle" hidden>
+      <p class="panel-lede">Paste it into Claude Code, Cursor, Codex or another coding agent. It tells the agent where the data is and how to add the exercises and videos to your project.</p>
+      <div class="agent-top">
+        <span class="field-label" id="agentLabel">Agent</span>
+        <div class="tab-row" data-choice="agent" role="group" aria-labelledby="agentLabel">
+          <button class="tab-btn active" type="button" data-value="claude" aria-pressed="true">Claude Code</button>
+          <button class="tab-btn" type="button" data-value="cursor" aria-pressed="false">Cursor</button>
+          <button class="tab-btn" type="button" data-value="codex" aria-pressed="false">Codex / ChatGPT</button>
+          <button class="tab-btn" type="button" data-value="generic" aria-pressed="false">Other agent</button>
         </div>
       </div>
-
-      <span id="agentLabel" class="field-label">Agent</span>
-      <div id="agentTabs" class="tab-row" role="group" aria-labelledby="agentLabel">
-        <button class="tab-btn active" type="button" data-agent="claude" aria-pressed="true">Claude Code</button>
-        <button class="tab-btn" type="button" data-agent="cursor" aria-pressed="false">Cursor</button>
-        <button class="tab-btn" type="button" data-agent="codex" aria-pressed="false">Codex / ChatGPT</button>
-        <button class="tab-btn" type="button" data-agent="generic" aria-pressed="false">Any AI Agent</button>
-      </div>
-
-      <div class="code-card">
+      <div class="code-card dk">
         <div class="code-head">
-          <span id="agentMeta" class="code-label">Prompt for Claude Code</span>
-          <button id="copyPromptBtn" class="copy-btn" type="button">
+          <div class="head-picks">
+            <label class="select-pill">
+              <span class="select-lead">Stack</span>
+              <select data-choice="stack" aria-label="Stack">
+                <option value="ts">TypeScript / Next.js</option>
+                <option value="rn">React Native / Expo</option>
+                <option value="flutter">Flutter</option>
+                <option value="swift">SwiftUI</option>
+                <option value="python">Python</option>
+                <option value="curl">cURL</option>
+              </select>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <label class="select-pill">
+              <span class="select-lead">Database</span>
+              <select data-choice="promptDatabase" aria-label="Database">
+                <option value="none">Any</option>
+                <option value="postgres">PostgreSQL</option>
+                <option value="sqlite">SQLite</option>
+                <option value="mysql">MySQL</option>
+                <option value="mssql">SQL Server</option>
+              </select>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <label class="select-pill">
+              <span class="select-lead">Moving from</span>
+              <select data-choice="promptSource" aria-label="Moving from">
+                <option value="none">None</option>
+                <option value="exercisedb">ExerciseDB</option>
+                <option value="free-exercise-db">free-exercise-db</option>
+              </select>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+          </div>
+          <button class="copy-btn" type="button" data-copy="prompt">
             <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
             <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
             <span data-label>Copy prompt</span>
           </button>
         </div>
-        <pre id="agentPromptPreview" class="code-pre" tabindex="0" style="white-space: pre-wrap; overflow-wrap: anywhere;"></pre>
+        <pre class="code-pre wrap" data-out="prompt" tabindex="0" aria-label="Prompt"></pre>
       </div>
 
-      <div class="action-row">
-        <button id="copySkillCmdBtn" class="btn" type="button"><span data-label>Copy skill install command</span></button>
-        <code class="action-note">npx skills add movekit-dev/agent-skills</code>
+      <div class="agent-extras rows">
+        <div id="mcp" class="row">
+          <div>
+            <h2 class="sub-title">MCP connection</h2>
+            <p class="sub-text">Lets Claude, ChatGPT or Cursor search the catalogue directly.</p>
+          </div>
+          <div class="code-card dk">
+            <div class="code-head">
+              <span class="code-label" data-agent-for>For Claude Code</span>
+              <button class="copy-btn" type="button" data-copy="mcp">
+                <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+                <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                <span data-label>Copy</span>
+              </button>
+            </div>
+            <pre class="code-pre wrap" data-out="mcp" tabindex="0" aria-label="MCP setup"></pre>
+          </div>
+        </div>
+        <div id="skill" class="row">
+          <div>
+            <h2 class="sub-title">Agent skill</h2>
+            <p class="sub-text">The install command for the MoveKit coding agent skill.</p>
+          </div>
+          <div class="addr dk">
+            <code class="addr-url" data-out="skill">npx skills add movekit-dev/agent-skills</code>
+            <button class="copy-btn" type="button" data-copy="skill" aria-label="Copy the skill install command">
+              <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span data-label>Copy</span>
+            </button>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Data files, translations and the SQL export -->
+    <section id="files" class="panel" aria-labelledby="pickFilesTitle" hidden>
+      <p class="panel-lede">Every file is a plain address. No API key, no account.</p>
+      <ul class="file-list rows">
+        <li class="row">
+          <div>
+            <a class="file-name" data-file-href="json" href="./data/exercises.json" target="_blank" rel="noopener">exercises.json <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <p class="sub-text">Every exercise as JSON.</p>
+          </div>
+          <div class="addr dk">
+            <code class="addr-url" data-out="jsonUrl">https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json</code>
+            <button class="copy-btn" type="button" data-copy="jsonUrl" aria-label="Copy the exercises.json address">
+              <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span data-label>Copy</span>
+            </button>
+          </div>
+        </li>
+        <li class="row">
+          <div>
+            <a class="file-name" data-file-href="csv" href="./data/exercises.csv" download>exercises.csv <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
+            <p class="sub-text">Every exercise as a spreadsheet. Opens in Excel or Google Sheets.</p>
+          </div>
+          <div class="addr dk">
+            <code class="addr-url" data-out="csvUrl">https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.csv</code>
+            <button class="copy-btn" type="button" data-copy="csvUrl" aria-label="Copy the exercises.csv address">
+              <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span data-label>Copy</span>
+            </button>
+          </div>
+        </li>
+        <li class="row">
+          <div>
+            <a class="file-name" data-file-href="taxonomies" href="./data/taxonomies.json" target="_blank" rel="noopener">taxonomies.json <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <p class="sub-text">Muscles, equipment, difficulty levels and movement patterns.</p>
+          </div>
+          <div class="addr dk">
+            <code class="addr-url" data-out="taxonomiesUrl">https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/taxonomies.json</code>
+            <button class="copy-btn" type="button" data-copy="taxonomiesUrl" aria-label="Copy the taxonomies.json address">
+              <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span data-label>Copy</span>
+            </button>
+          </div>
+        </li>
+        <li class="row" id="translations">
+          <div>
+            <h2 class="sub-title">Translations</h2>
+            <p class="sub-text">Exercise names and descriptions in 12 more languages.</p>
+            <div class="lang-pick">
+              <label class="select-pill">
+                <span class="select-lead">Language</span>
+                <select data-choice="packLocale" data-locales aria-label="Language"></select>
+                <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </label>
+            </div>
+          </div>
+          <div class="tr-side">
+            <div class="addr dk">
+              <a class="addr-url" data-out="localeUrl" href="https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/i18n/es.json" target="_blank" rel="noopener">https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/i18n/es.json</a>
+              <button class="copy-btn" type="button" data-copy="localeUrl" aria-label="Copy the language pack address">
+                <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+                <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                <span data-label>Copy</span>
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div id="sql" class="sql">
+        <div class="sql-row">
+          <div>
+            <h2 class="sub-title">SQL export</h2>
+            <p class="sub-text">A .sql file that creates one table and fills it with every exercise. It is built in your browser.</p>
+          </div>
+          <button id="sqlToggle" class="btn sql-toggle" type="button" aria-expanded="false" aria-controls="sqlBody">
+            <span>Show SQL export</span>
+            <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div id="sqlBody" class="sql-body" hidden>
+          <div class="sql-form">
+            <div>
+              <span class="field-label" id="dialectLabel">Database</span>
+              <div class="tab-row" data-choice="dialect" role="group" aria-labelledby="dialectLabel">
+                <button class="tab-btn active" type="button" data-value="postgres" aria-pressed="true">PostgreSQL</button>
+                <button class="tab-btn" type="button" data-value="sqlite" aria-pressed="false">SQLite</button>
+                <button class="tab-btn" type="button" data-value="mysql" aria-pressed="false">MySQL</button>
+                <button class="tab-btn" type="button" data-value="mssql" aria-pressed="false">SQL Server</button>
+              </div>
+            </div>
+            <label class="field">
+              <span class="field-label">Table name</span>
+              <input class="text-input is-mono" type="text" value="exercises" maxlength="48" data-input="tableName" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            </label>
+            <div class="field">
+              <label class="field-label" for="sqlLocale">Translated columns</label>
+              <span class="select-pill">
+                <select id="sqlLocale" data-choice="sqlLocale" data-locales="with-english">
+                  <option value="en">English only</option>
+                </select>
+                <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+            <label class="check-field">
+              <input type="checkbox" data-check="includeDerived" checked />
+              <span>Extra columns <code>met</code>, <code>mechanic</code>, <code>force_type</code>, <code>is_unilateral</code></span>
+            </label>
+            <div class="action-row">
+              <button class="btn btn-primary" type="button" data-download="sql">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                Download .sql
+              </button>
+              <button class="btn" type="button" data-copy="sql"><span data-label>Copy SQL</span></button>
+            </div>
+          </div>
+          <div class="sql-out">
+            <div class="code-card dk">
+              <div class="code-head">
+                <span class="code-label" data-out="sqlMeta">PostgreSQL · first 5 shown</span>
+              </div>
+              <pre class="code-pre" data-out="sql" tabindex="0" aria-label="SQL preview">Loading the exercise list...</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Id map for apps moving from ExerciseDB or free-exercise-db -->
+    <section id="migrate" class="panel" aria-labelledby="pickMigrateTitle" hidden>
+      <p class="panel-lede">For apps that already store exercise ids from ExerciseDB or free-exercise-db. The map turns an old id into the matching MoveKit exercise, so saved workout logs keep working.</p>
+      <div class="migrate-grid">
+        <div class="migrate-side">
+          <div>
+            <span class="field-label" id="sourceLabel">Moving from</span>
+            <div class="tab-row" data-choice="source" role="group" aria-labelledby="sourceLabel">
+              <button class="tab-btn active" type="button" data-value="exercisedb" aria-pressed="true">ExerciseDB</button>
+              <button class="tab-btn" type="button" data-value="free-exercise-db" aria-pressed="false">free-exercise-db</button>
+            </div>
+          </div>
+          <p class="map-summary">
+            <span data-crosswalk-summary>Loading the id map...</span>
+            An old id without a match returns nothing. Check the close matches before you rely on them.<br />
+            <a data-crosswalk-href href="./data/crosswalk-exercisedb.json" target="_blank" rel="noopener">Open the id map file</a>
+          </p>
+          <div>
+            <label class="field-label" for="lookupInput">Test an old id</label>
+            <input id="lookupInput" class="text-input is-mono" type="text" data-lookup-input placeholder="e.g. 0025 or barbell bench press" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <div class="lookup-out dk" data-lookup-result role="status"></div>
+          </div>
+        </div>
+        <div class="code-card dk migrate-code">
+          <div class="code-head">
+            <label class="select-pill">
+              <span class="select-lead">Stack</span>
+              <select data-choice="stack" aria-label="Stack">
+                <option value="ts">TypeScript / Next.js</option>
+                <option value="rn">React Native / Expo</option>
+                <option value="flutter">Flutter</option>
+                <option value="swift">SwiftUI</option>
+                <option value="python">Python</option>
+                <option value="curl">cURL</option>
+              </select>
+              <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <button class="copy-btn" type="button" data-copy="migration">
+              <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span data-label>Copy code</span>
+            </button>
+          </div>
+          <pre class="code-pre" data-out="migration" tabindex="0" aria-label="Id map code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Always under the panel -->
+    <section id="licence" class="licence" aria-labelledby="licenceTitle">
+      <h2 id="licenceTitle">Licence and credit</h2>
+      <p class="lic-main">The exercise data is free for commercial apps under <span class="nw">CC BY 4.0.</span> Show this credit in your app or site.</p>
+      <div class="addr dk">
+        <code class="addr-url" data-out="attribution">Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0.</code>
+        <button class="copy-btn" type="button" data-copy="attribution" aria-label="Copy the credit line">
+          <svg class="ico icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <svg class="ico icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          <span data-label>Copy</span>
+        </button>
+      </div>
+      <p class="lic-note">The preview videos carry a watermark and are for development and testing. Clean videos come in one-time packs from US$199.</p>
     </section>
 
     <section class="upgrade" aria-labelledby="upgradeTitle">
       <div class="upgrade-copy">
-        <h2 id="upgradeTitle">Ship clean 3D videos in production</h2>
-        <p>
-          The metadata here is free for commercial apps under CC BY 4.0. The previews are watermarked and meant for development and staging.
-          One-time packs, from Starter US$199 to Complete US$399, add clean 1080p H.264 MP4s, exact first-frame posters and audited coaching cues, with zero monthly lock-in.
-        </p>
+        <h2 id="upgradeTitle">Clean 3D videos for production</h2>
+        <p>One-time packs, from Starter US$199 to Complete US$399, add clean 1080p H.264 MP4s, exact first-frame posters and audited coaching cues, with zero monthly lock-in.</p>
       </div>
       <div class="upgrade-actions">
         <a class="btn btn-primary" href="https://movekit.com/packs?utm_source=github&utm_medium=pages&utm_campaign=exercise-database" target="_blank" rel="noopener">Get Clean Packs</a>
@@ -1242,7 +1751,7 @@
       </p>
       <nav class="footer-links" aria-label="Footer">
         <a href="./">Library</a>
-        <a href="./setup.html">SQL &amp; Setup</a>
+        <a href="./setup.html">Setup</a>
         <a href="./data/exercises.json" target="_blank" rel="noopener">exercises.json</a>
         <a href="./data/exercises.csv" target="_blank" rel="noopener">exercises.csv</a>
         <a href="./data/taxonomies.json" target="_blank" rel="noopener">taxonomies.json</a>
@@ -1254,138 +1763,519 @@
   </footer>
 
   <script>
+    /* MoveKit Open Exercise Database, setup page core.
+     *
+     * One place for everything the setup page produces: file addresses, starter
+     * code, the id map for people moving from another dataset, the coding-agent
+     * prompt and the SQL export. A page is plain HTML that points at these values
+     * with data attributes; the core fills them in and keeps them current.
+     *
+     *   data-choice="stack"            a group of <button data-value="..."> or a <select>
+     *   data-out="starter"             an element whose text is the current value
+     *   data-copy="starter"            a button that copies the full current value
+     *   data-download="sql"            a button that saves the full SQL file
+     *   data-input="tableName"         a text input bound to a setting
+     *   data-check="includeDerived"    a checkbox bound to a setting
+     *   data-locales                   a <select> that gets one <option> per language
+     *   data-count                     text replaced by the number of exercises
+     *   data-lookup-input / data-lookup-result / data-crosswalk-summary
+     *
+     * Choices: stack, agent, dialect, source, promptDatabase, promptSource,
+     *          sqlLocale, packLocale, file
+     * Values:  jsonUrl, csvUrl, taxonomiesUrl, fileUrl, localeUrl, starter, migration, prompt,
+     *          mcp, skill, sql (preview on screen, full on copy and download),
+     *          sqlMeta, attribution, attributionMarkdown, attributionHtml
+     */
     (() => {
       "use strict";
 
       const CDN = "https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data";
+      const LOCAL = "./data";
       const THEME_KEY = "mk_exdb_theme";
       const SKILL_CMD = "npx skills add movekit-dev/agent-skills";
       const MCP_URL = "https://movekit.com/mcp/catalog";
 
-      const FW_NAMES = {
-        ts: "TypeScript / Next.js",
-        rn: "React Native / Expo",
-        flutter: "Flutter",
-        swift: "SwiftUI",
-        python: "Python",
-        curl: "cURL",
-        mcp: "MCP Server"
-      };
-      const DB_NAMES = {
-        postgres: "PostgreSQL",
-        sqlite: "SQLite",
-        mysql: "MySQL",
-        mssql: "SQL Server"
-      };
-      const AGENT_NAMES = {
-        claude: "Claude Code",
-        cursor: "Cursor",
-        codex: "Codex / ChatGPT",
-        generic: "any AI agent"
+      const STACKS = [
+        { id: "ts", name: "TypeScript / Next.js", promptName: "TypeScript / Next.js" },
+        { id: "rn", name: "React Native / Expo", promptName: "React Native / Expo (expo-video)" },
+        { id: "flutter", name: "Flutter", promptName: "Flutter (video_player)" },
+        { id: "swift", name: "SwiftUI", promptName: "SwiftUI (AVPlayer)" },
+        { id: "python", name: "Python", promptName: "Python backend" },
+        { id: "curl", name: "cURL", promptName: "REST / static JSON" }
+      ];
+      const AGENTS = [
+        { id: "claude", name: "Claude Code" },
+        { id: "cursor", name: "Cursor" },
+        { id: "codex", name: "Codex / ChatGPT" },
+        { id: "generic", name: "Other agent" }
+      ];
+      const DIALECTS = [
+        { id: "postgres", name: "PostgreSQL" },
+        { id: "sqlite", name: "SQLite" },
+        { id: "mysql", name: "MySQL" },
+        { id: "mssql", name: "SQL Server" }
+      ];
+      const SOURCES = [
+        { id: "exercisedb", name: "ExerciseDB", file: "crosswalk-exercisedb.json", sample: "0025", hint: "e.g. 0025 or barbell bench press" },
+        { id: "free-exercise-db", name: "free-exercise-db", file: "crosswalk-free-exercise-db.json", sample: "Barbell_Squat", hint: "e.g. Barbell_Squat or squat" }
+      ];
+      const FILES = [
+        { id: "json", name: "exercises.json", path: "exercises.json", what: "Every exercise as JSON" },
+        { id: "csv", name: "exercises.csv", path: "exercises.csv", what: "Every exercise as a spreadsheet" },
+        { id: "taxonomies", name: "taxonomies.json", path: "taxonomies.json", what: "Muscles, equipment, difficulty levels and movement patterns" },
+        { id: "i18n", name: "i18n/index.json", path: "i18n/index.json", what: "List of the translated language packs" }
+      ];
+      const ATTRIBUTION = {
+        text: "Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0.",
+        markdown: "Exercise data by [MoveKit](https://movekit.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        html: '<p>Exercise data by <a href="https://movekit.com" rel="noopener">MoveKit</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener nofollow">CC BY 4.0</a>.</p>'
       };
 
       const state = {
-        exercises: [],
-        i18nCache: new Map(),
-        crosswalks: new Map(),
-        localeCount: 12,
+        stack: "ts",
+        agent: "claude",
+        source: "exercisedb",        // which dataset the visitor is moving from
+        promptDatabase: "none",      // "none" or a dialect id: only then does the prompt mention a database
+        promptSource: "none",        // "none" or a source id: only then does the prompt carry the id map
         dialect: "postgres",
         tableName: "exercises",
         sqlLocale: "en",
         includeDerived: true,
-        fw: "ts",
-        mig: "none",
-        agent: "claude"
+        packLocale: "es",
+        file: "json"
       };
 
-      const root = document.documentElement;
-      const byId = (id) => document.getElementById(id);
-      const el = {
-        themeToggle: byId("themeToggle"),
-        menuToggle: byId("menuToggle"),
-        mobileMenu: byId("mobileMenu"),
-        sqlStatus: byId("sqlStatus"),
-        sqlExerciseCount: byId("sqlExerciseCount"),
-        dialectTabs: byId("dialectTabs"),
-        tableName: byId("tableName"),
-        sqlLocale: byId("sqlLocale"),
-        includeDerived: byId("includeDerived"),
-        sqlPreview: byId("sqlPreview"),
-        sqlMeta: byId("sqlMeta"),
-        downloadSqlBtn: byId("downloadSqlBtn"),
-        copySqlBtn: byId("copySqlBtn"),
-        copySqlPreviewBtn: byId("copySqlPreviewBtn"),
-        frameworkTabs: byId("frameworkTabs"),
-        migrationTabs: byId("migrationTabs"),
-        crosswalkBox: byId("crosswalkBox"),
-        crosswalkSummary: byId("crosswalkSummary"),
-        crosswalkFileLink: byId("crosswalkFileLink"),
-        lookupInput: byId("lookupInput"),
-        lookupResult: byId("lookupResult"),
-        codeMeta: byId("codeMeta"),
-        codePreview: byId("codePreview"),
-        copyCodeBtn: byId("copyCodeBtn"),
-        agentTabs: byId("agentTabs"),
-        agentMeta: byId("agentMeta"),
-        agentPromptPreview: byId("agentPromptPreview"),
-        copyPromptBtn: byId("copyPromptBtn"),
-        copySkillCmdBtn: byId("copySkillCmdBtn"),
-        toast: byId("toast"),
-        toastText: byId("toastText")
+      const data = { exercises: null, exercisesPromise: null, locales: [], localePacks: new Map(), crosswalks: new Map(), count: null };
+      const listeners = new Set();
+      const byId = (list, id) => list.find((x) => x.id === id) || list[0];
+      const nf = (n) => Number(n).toLocaleString("en-US");
+
+      /* ---------- Loading (small files up front, the big one only when SQL is asked for) ---------- */
+
+      async function getJson(path) {
+        const res = await fetch(LOCAL + "/" + path);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }
+
+      function loadExercises() {
+        if (!data.exercisesPromise) {
+          data.exercisesPromise = getJson("exercises.json").then((doc) => {
+            data.exercises = doc.exercises || [];
+            return data.exercises;
+          }).catch((err) => { data.exercisesPromise = null; throw err; });
+        }
+        return data.exercisesPromise;
+      }
+
+      async function loadLocalePack(locale) {
+        if (locale === "en") return null;
+        if (!data.localePacks.has(locale)) data.localePacks.set(locale, await getJson("i18n/" + encodeURIComponent(locale) + ".json"));
+        return data.localePacks.get(locale);
+      }
+
+      async function loadCrosswalk(sourceId) {
+        const src = byId(SOURCES, sourceId);
+        if (!data.crosswalks.has(src.id)) data.crosswalks.set(src.id, await getJson(src.file));
+        return data.crosswalks.get(src.id);
+      }
+
+      /* ---------- Addresses ---------- */
+
+      const url = (path) => CDN + "/" + path;
+      const localHref = (path) => LOCAL + "/" + path;
+      const localeUrl = (locale) => url("i18n/" + locale + ".json");
+
+      /* ---------- Starter code ---------- */
+
+      function starterCode(stackId) {
+        const stack = stackId || state.stack;
+        const catalog = url("exercises.json");
+        if (stack === "ts") {
+          return [
+            "// npm install movekit",
+            'import { createExerciseMediaResolver } from "movekit";',
+            "",
+            'const catalog = await fetch("' + catalog + '").then((r) => r.json());',
+            "",
+            '// Dev/staging previews. Switch mode to "local" after `npx movekit import` to ship clean pack clips.',
+            'const media = createExerciseMediaResolver({ mode: "preview", catalog });',
+            'const slug = "barbell-bench-press";',
+            "const { videoUrl, posterUrl } = media.resolve(slug);",
+            "console.log({ slug, videoUrl, posterUrl });"
+          ].join("\n");
+        }
+        if (stack === "rn") {
+          return [
+            "// npx expo install expo-video && npm install movekit",
+            'import { useVideoPlayer, VideoView } from "expo-video";',
+            'import { createExerciseMediaResolver } from "movekit";',
+            "",
+            "// catalog: the JSON from " + catalog,
+            "export function ExerciseDemo({ catalog, slug }: { catalog: any; slug: string }) {",
+            '  // Use mode: "preview" in staging, then "local" (bundled pack clips) in production',
+            '  const media = createExerciseMediaResolver({ mode: "preview", catalog });',
+            "  const { videoUrl } = media.resolve(slug);",
+            "  const player = useVideoPlayer(videoUrl, (p) => {",
+            "    p.loop = true;",
+            "    p.muted = true;",
+            "    p.play();",
+            "  });",
+            "  return <VideoView player={player} style={{ width: '100%', aspectRatio: 16 / 9 }} nativeControls={false} />;",
+            "}"
+          ].join("\n");
+        }
+        if (stack === "flutter") {
+          return [
+            "// pubspec.yaml: http + video_player",
+            "import 'dart:convert';",
+            "import 'package:http/http.dart' as http;",
+            "",
+            "Future<List<dynamic>> loadMoveKitExercises() async {",
+            "  final res = await http.get(Uri.parse('" + catalog + "'));",
+            "  final data = jsonDecode(res.body) as Map<String, dynamic>;",
+            "  return data['exercises'] as List<dynamic>;",
+            "}"
+          ].join("\n");
+        }
+        if (stack === "swift") {
+          return [
+            "import Foundation",
+            "",
+            "struct ExerciseCatalog: Decodable { let count: Int; let exercises: [Exercise] }",
+            "struct Exercise: Decodable, Identifiable {",
+            "    let id: String; let slug: String; let name: String",
+            "    let primaryMuscles: [String]; let equipment: [String]",
+            "    let met: Double; let mechanic: String?; let forceType: String; let isUnilateral: Bool",
+            "    let poster: URL; let preview: URL",
+            "}",
+            "",
+            'let url = URL(string: "' + catalog + '")!',
+            "let (data, _) = try await URLSession.shared.data(from: url)",
+            "let catalog = try JSONDecoder().decode(ExerciseCatalog.self, from: data)",
+            "print(catalog.count)"
+          ].join("\n");
+        }
+        if (stack === "python") {
+          return [
+            "import json, urllib.request",
+            "",
+            'with urllib.request.urlopen("' + catalog + '") as r:',
+            "    catalog = json.load(r)",
+            'by_slug = {e["slug"]: e for e in catalog["exercises"]}',
+            'print(catalog["count"], by_slug["barbell-bench-press"]["met"])'
+          ].join("\n");
+        }
+        return [
+          "# Fetch all exercises (no API key)",
+          "curl -fsSL " + catalog + " | jq '.count'",
+          "",
+          "# Fetch the " + localeName(state.packLocale) + " names",
+          "curl -fsSL " + localeUrl(state.packLocale) + ' | jq \'.exercises["barbell-bench-press"]\''
+        ].join("\n");
+      }
+
+      /* ---------- Moving from another dataset ---------- */
+
+      function migrationCode(stackId, sourceId) {
+        const stack = stackId || state.stack;
+        const src = byId(SOURCES, sourceId || state.source);
+        const map = url(src.file);
+        if (stack === "ts" || stack === "rn") {
+          return [
+            'const crosswalk = await fetch("' + map + '").then((r) => r.json());',
+            "",
+            "// Old " + src.name + " id -> MoveKit exercise. Returns null when there is no match.",
+            "export function toMoveKit(legacyId: string) {",
+            "  const hit = crosswalk.byLegacyId[legacyId];",
+            "  return hit ? { id: hit.movekitId, slug: hit.movekitSlug, confidence: hit.confidence } : null;",
+            "}",
+            "",
+            'console.log(toMoveKit("' + src.sample + '"));'
+          ].join("\n");
+        }
+        if (stack === "flutter") {
+          return [
+            "import 'dart:convert';",
+            "import 'package:http/http.dart' as http;",
+            "",
+            "// Old " + src.name + " id -> MoveKit slug. Returns null when there is no match.",
+            "Future<String?> toMoveKitSlug(String legacyId) async {",
+            "  final res = await http.get(Uri.parse('" + map + "'));",
+            "  final cw = jsonDecode(res.body) as Map<String, dynamic>;",
+            "  final hit = (cw['byLegacyId'] as Map<String, dynamic>)[legacyId];",
+            "  return hit == null ? null : hit['movekitSlug'] as String;",
+            "}"
+          ].join("\n");
+        }
+        if (stack === "swift") {
+          return [
+            "import Foundation",
+            "",
+            "struct Crosswalk: Decodable { let byLegacyId: [String: Match] }",
+            "struct Match: Decodable { let movekitId: String; let movekitSlug: String; let confidence: String }",
+            "",
+            'let url = URL(string: "' + map + '")!',
+            "let (data, _) = try await URLSession.shared.data(from: url)",
+            "let crosswalk = try JSONDecoder().decode(Crosswalk.self, from: data)",
+            "",
+            "// Old " + src.name + " id -> MoveKit exercise. nil when there is no match.",
+            'let match = crosswalk.byLegacyId["' + src.sample + '"]',
+            'print(match?.movekitSlug ?? "no match")'
+          ].join("\n");
+        }
+        if (stack === "python") {
+          return [
+            "import json, urllib.request",
+            "",
+            'with urllib.request.urlopen("' + map + '") as r:',
+            "    crosswalk = json.load(r)",
+            "",
+            "# Old " + src.name + " id -> MoveKit exercise. None when there is no match.",
+            "def to_movekit(legacy_id):",
+            '    hit = crosswalk["byLegacyId"].get(legacy_id)',
+            '    return {"id": hit["movekitId"], "slug": hit["movekitSlug"], "confidence": hit["confidence"]} if hit else None',
+            "",
+            'print(to_movekit("' + src.sample + '"))'
+          ].join("\n");
+        }
+        return [
+          "# Old " + src.name + " id -> MoveKit exercise",
+          "curl -fsSL " + map + " | jq '.byLegacyId[\"" + src.sample + "\"]'",
+          "",
+          "# How many old ids have a match, by confidence",
+          "curl -fsSL " + map + " | jq '.confidenceCounts'"
+        ].join("\n");
+      }
+
+      function crosswalkSummary(cw) {
+        const src = byId(SOURCES, state.source);
+        const c = cw.confidenceCounts || {};
+        return nf(cw.matchedLegacyIds) + " of " + nf(cw.sourceCount) + " " + src.name + " ids have a MoveKit match (" +
+          nf(c.exact || 0) + " exact, " + nf(c.alias || 0) + " by alias, " + nf(c.close || 0) + " close).";
+      }
+
+      function lookup(cw, raw) {
+        const q = String(raw || "").trim();
+        if (!q) return [];
+        const direct = cw.byLegacyId[q];
+        const rows = direct
+          ? [[q, direct]]
+          : Object.entries(cw.byLegacyId).filter(([id, v]) => {
+              const low = q.toLowerCase();
+              return id.toLowerCase().includes(low) || String(v.legacyName || "").toLowerCase().includes(low) || String(v.movekitSlug || "").includes(low);
+            }).slice(0, 5);
+        return rows.map(([id, v]) => ({ legacyId: id, legacyName: v.legacyName, slug: v.movekitSlug, id: v.movekitId, name: v.movekitName, confidence: v.confidence }));
+      }
+
+      function lookupText(cw, raw) {
+        const q = String(raw || "").trim();
+        const src = byId(SOURCES, state.source);
+        const fmt = (r) => r.legacyId + " (" + r.legacyName + ") -> " + r.slug + " [id " + r.id + ", " + r.confidence + "]";
+        if (!q) {
+          const sample = lookup(cw, src.sample)[0];
+          return sample ? "Example: " + fmt(sample) : "Type an old id or name.";
+        }
+        const hits = lookup(cw, q);
+        return hits.length ? hits.map(fmt).join("\n") : 'No match in this id map for "' + q + '".';
+      }
+
+      /* ---------- AI assistants ---------- */
+
+      function mcpCommand(agentId) {
+        const agent = agentId || state.agent;
+        const config = JSON.stringify({ mcpServers: { movekit: { type: "http", url: MCP_URL } } }, null, 2);
+        if (agent === "claude") return "claude mcp add --transport http movekit " + MCP_URL;
+        if (agent === "cursor") return "// .cursor/mcp.json\n" + config;
+        return config;
+      }
+
+      function agentPrompt(opts) {
+        const o = Object.assign({ stack: state.stack, agent: state.agent, database: state.promptDatabase, source: state.promptSource, tableName: state.tableName }, opts || {});
+        const stack = byId(STACKS, o.stack);
+        const db = o.database === "none" ? null : byId(DIALECTS, o.database);
+        const catalogUrl = url("exercises.json");
+        const fields = "`id`, `slug`, `name`, `aliases`, `primaryMuscles`, `secondaryMuscles`, `equipment`, `movementPattern`, `difficulty`, `met`, `mechanic`, `forceType`, and `isUnilateral`";
+        const mcpStep = {
+          claude: "2. Connect the keyless MoveKit MCP catalog with `claude mcp add --transport http movekit " + MCP_URL + "`, or read `" + catalogUrl + "`.",
+          cursor: "2. Add the keyless MoveKit MCP catalog `" + MCP_URL + "` as an HTTP server named `movekit` in `.cursor/mcp.json`, or read `" + catalogUrl + "`.",
+          codex: "2. Add the keyless MoveKit MCP catalog `" + MCP_URL + "` as a remote HTTP MCP server named `movekit` in your Codex MCP config or ChatGPT connector settings, or read `" + catalogUrl + "`.",
+          generic: "2. Query the keyless MoveKit MCP catalog at `" + MCP_URL + "` or read `" + catalogUrl + "`."
+        };
+        const dataLine = db
+          ? "- Seed my `" + sanitizeIdent(o.tableName) + "` table in " + db.name + " with " + fields + "."
+          : "- Load the exercises from `" + catalogUrl + "` and store them the way this project already stores data. Keep " + fields + ".";
+        const src = o.source === "none" ? null : byId(SOURCES, o.source);
+        const migLine = src
+          ? "- Preserve existing user workout logs by mapping legacy " + src.name + " IDs via " + url(src.file) + " (`byLegacyId`)."
+          : "- Key all stored exercises on MoveKit's canonical `id` and `slug` fields so upgrading to paid packs requires zero schema changes.";
+        const locLine = "- Support optional localization from " + url("i18n/index.json") + " (" + (data.locales.length || 12) + " additional languages available).";
+        return [
+          "Integrate the MoveKit Exercise Database into my " + stack.promptName + " project" + (db ? " backed by " + db.name : "") + ".",
+          "",
+          "Setup steps to use:",
+          "1. Install the MoveKit coding-agent skill if available: `" + SKILL_CMD + "`",
+          mcpStep[o.agent] || mcpStep.generic,
+          "3. Use `npx movekit import` to pull the 12 free unwatermarked sample clips (or all owned clips when `MOVEKIT_API_KEY` is set).",
+          "",
+          "Implementation requirements:",
+          dataLine,
+          migLine,
+          locLine,
+          "- Wire playback through `createExerciseMediaResolver` from `movekit` (`mode: \"preview\"` in dev/staging, switching to `\"local\"` with imported pack clips for production). Never ship watermarked `previews.movekit.com` URLs in production.",
+          "- Include CC BY 4.0 metadata attribution to MoveKit (https://movekit.com) in the app credits."
+        ].join("\n");
+      }
+
+      /* ---------- SQL export ---------- */
+
+      function sanitizeIdent(raw) {
+        const clean = String(raw || "exercises").replace(/[^a-zA-Z0-9_]/g, "_").replace(/^_+/, "");
+        return clean || "exercises";
+      }
+
+      function sqlStr(val, d) {
+        if (val === null || val === undefined) return "NULL";
+        const escaped = String(val).replace(/'/g, "''");
+        return d === "mssql" ? "N'" + escaped + "'" : "'" + escaped + "'";
+      }
+
+      function buildSql(rowsLimit) {
+        const exercises = data.exercises || [];
+        const tbl = sanitizeIdent(state.tableName);
+        const d = state.dialect;
+        const derived = state.includeDerived;
+        const locPack = state.sqlLocale !== "en" ? data.localePacks.get(state.sqlLocale) : null;
+        const type = (pg, my, ms, lite) => (d === "postgres" ? pg : d === "mysql" ? my : d === "mssql" ? ms : lite);
+        const json = type("JSONB NOT NULL", "JSON NOT NULL", "NVARCHAR(MAX) NOT NULL", "TEXT NOT NULL");
+        const real = type("DOUBLE PRECISION NOT NULL", "DOUBLE NOT NULL", "FLOAT NOT NULL", "REAL NOT NULL");
+        const urlType = d === "mssql" ? "NVARCHAR(500) NOT NULL" : "TEXT NOT NULL";
+
+        const cols = [
+          ["id", type("TEXT PRIMARY KEY", "VARCHAR(32) PRIMARY KEY", "NVARCHAR(32) PRIMARY KEY", "TEXT PRIMARY KEY")],
+          ["slug", type("TEXT NOT NULL UNIQUE", "VARCHAR(160) NOT NULL UNIQUE", "NVARCHAR(160) NOT NULL UNIQUE", "TEXT NOT NULL UNIQUE")],
+          ["name", type("TEXT NOT NULL", "VARCHAR(255) NOT NULL", "NVARCHAR(255) NOT NULL", "TEXT NOT NULL")],
+          ["aliases_json", json],
+          ["primary_muscles_json", json],
+          ["secondary_muscles_json", json],
+          ["equipment_json", json],
+          ["movement_pattern_json", json],
+          ["difficulty", type("TEXT NOT NULL", "VARCHAR(32) NOT NULL", "NVARCHAR(32) NOT NULL", "TEXT NOT NULL")],
+          ["duration_seconds", real]
+        ];
+        if (derived) {
+          cols.push(
+            ["met", real],
+            ["mechanic", type("TEXT", "VARCHAR(32)", "NVARCHAR(32)", "TEXT")],
+            ["force_type", type("TEXT NOT NULL", "VARCHAR(32) NOT NULL", "NVARCHAR(32) NOT NULL", "TEXT NOT NULL")],
+            ["is_unilateral", type("BOOLEAN NOT NULL", "TINYINT(1) NOT NULL", "BIT NOT NULL", "INTEGER NOT NULL")]
+          );
+        }
+        if (locPack) {
+          cols.push(
+            ["localized_name", type("TEXT", "VARCHAR(255)", "NVARCHAR(255)", "TEXT")],
+            ["localized_description", d === "mssql" ? "NVARCHAR(MAX)" : "TEXT"]
+          );
+        }
+        cols.push(["poster_url", urlType], ["preview_url", urlType], ["movekit_url", urlType]);
+
+        const header = [
+          "-- MoveKit Exercise Database (" + exercises.length + " exercises)",
+          "-- Structured metadata licensed under CC BY 4.0 (MoveKit, https://movekit.com)",
+          "-- Watermarked preview_url and poster_url are for dev and staging evaluation only.",
+          "",
+          d === "mssql" ? "IF OBJECT_ID(N'" + tbl + "', N'U') IS NULL\nCREATE TABLE " + tbl + " (" : "CREATE TABLE IF NOT EXISTS " + tbl + " (",
+          cols.map(([c, t]) => "  " + c + " " + t).join(",\n"),
+          ");",
+          ""
+        ].join("\n");
+
+        const colNames = cols.map(([c]) => c).join(", ");
+        const slice = rowsLimit ? exercises.slice(0, rowsLimit) : exercises;
+        const inserts = slice.map((ex) => {
+          const vals = [
+            sqlStr(ex.id, d), sqlStr(ex.slug, d), sqlStr(ex.name, d),
+            sqlStr(JSON.stringify(ex.aliases || []), d),
+            sqlStr(JSON.stringify(ex.primaryMuscles || []), d),
+            sqlStr(JSON.stringify(ex.secondaryMuscles || []), d),
+            sqlStr(JSON.stringify(ex.equipment || []), d),
+            sqlStr(JSON.stringify(ex.movementPattern || []), d),
+            sqlStr(ex.difficulty, d),
+            String(ex.durationSeconds ?? 0)
+          ];
+          if (derived) {
+            vals.push(
+              String(ex.met ?? 4.0),
+              sqlStr(ex.mechanic, d),
+              sqlStr(ex.forceType ?? "other", d),
+              d === "postgres" ? (ex.isUnilateral ? "TRUE" : "FALSE") : (ex.isUnilateral ? "1" : "0")
+            );
+          }
+          if (locPack) {
+            const loc = locPack.exercises && locPack.exercises[ex.slug];
+            vals.push(sqlStr(loc ? loc.name : ex.name, d), sqlStr(loc ? loc.description : "", d));
+          }
+          vals.push(sqlStr(ex.poster, d), sqlStr(ex.preview, d), sqlStr(ex.url, d));
+          return "INSERT INTO " + tbl + " (" + colNames + ") VALUES (" + vals.join(", ") + ");";
+        });
+        const trailer = rowsLimit && exercises.length > rowsLimit
+          ? "\n-- ... " + (exercises.length - rowsLimit) + " more rows are in the downloaded file and in Copy SQL"
+          : "";
+        return header + inserts.join("\n") + trailer + "\n";
+      }
+
+      // Full SQL, loading the exercise list and the language pack first if needed.
+      async function fullSql() {
+        await loadExercises();
+        if (state.sqlLocale !== "en") await loadLocalePack(state.sqlLocale);
+        return buildSql(null);
+      }
+
+      const sqlFileName = () => "movekit-" + sanitizeIdent(state.tableName) + "-" + state.dialect + ".sql";
+
+      /* ---------- Values a page can show or copy ---------- */
+
+      function localeName(locale) {
+        const hit = data.locales.find((l) => l.locale === locale);
+        return hit ? hit.englishName : locale === "es" ? "Spanish" : locale;
+      }
+
+      const VALUES = {
+        jsonUrl: () => url("exercises.json"),
+        csvUrl: () => url("exercises.csv"),
+        taxonomiesUrl: () => url("taxonomies.json"),
+        fileUrl: () => url(byId(FILES, state.file).path),
+        localeUrl: () => localeUrl(state.packLocale),
+        starter: () => starterCode(),
+        migration: () => migrationCode(),
+        prompt: () => agentPrompt(),
+        mcp: () => mcpCommand(),
+        skill: () => SKILL_CMD,
+        attribution: () => ATTRIBUTION.text,
+        attributionMarkdown: () => ATTRIBUTION.markdown,
+        attributionHtml: () => ATTRIBUTION.html,
+        sql: () => (data.exercises ? buildSql(5) : "Loading the exercise list..."),
+        sqlMeta: () => byId(DIALECTS, state.dialect).name + (data.exercises ? " · " + nf(data.exercises.length) + " rows" : "") +
+          (state.sqlLocale !== "en" ? " · with " + localeName(state.sqlLocale) : "") + " · first 5 shown"
       };
-
-      /* ---------- Theme (light studio by default, dark only when toggled) ---------- */
-
-      function applyTheme(theme, persist) {
-        const next = theme === "dark" ? "dark" : "light";
-        root.setAttribute("data-theme", next);
-        el.themeToggle.setAttribute("aria-pressed", String(next === "dark"));
-        el.themeToggle.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", next === "dark" ? "#0B0F14" : "#F6F7F8");
-        if (persist) {
-          try { localStorage.setItem(THEME_KEY, next); } catch (err) {}
-        }
-      }
-
-      el.themeToggle.addEventListener("click", () => {
-        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
-      });
-
-      /* ---------- Mobile menu ---------- */
-
-      function setMenu(open) {
-        el.mobileMenu.hidden = !open;
-        el.menuToggle.setAttribute("aria-expanded", String(open));
-        el.menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      }
-
-      el.menuToggle.addEventListener("click", () => setMenu(el.mobileMenu.hidden));
-      el.mobileMenu.addEventListener("click", (evt) => {
-        if (evt.target.closest("a")) setMenu(false);
-      });
-      document.addEventListener("click", (evt) => {
-        if (el.mobileMenu.hidden) return;
-        if (evt.target.closest("#mobileMenu") || evt.target.closest("#menuToggle")) return;
-        setMenu(false);
-      });
-      document.addEventListener("keydown", (evt) => {
-        if (evt.key === "Escape" && !el.mobileMenu.hidden) {
-          setMenu(false);
-          el.menuToggle.focus();
-        }
-      });
+      const COPY_LABELS = {
+        jsonUrl: "the address", csvUrl: "the address", taxonomiesUrl: "the address", fileUrl: "the address", localeUrl: "the address",
+        starter: "the code", migration: "the code", prompt: "the prompt", mcp: "the MCP setup", skill: "the command",
+        attribution: "the credit line", attributionMarkdown: "the credit line", attributionHtml: "the credit line", sql: "the full SQL"
+      };
 
       /* ---------- Toast and clipboard ---------- */
 
       let toastTimer = 0;
-
       function showToast(msg, plain) {
-        el.toastText.textContent = msg;
-        el.toast.classList.toggle("is-plain", Boolean(plain));
-        el.toast.classList.add("show");
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toastText");
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.toggle("is-plain", Boolean(plain));
+        toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2000);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
       }
 
       function flashCopied(btn) {
@@ -1414,536 +2304,251 @@
         return ok;
       }
 
-      async function copyText(text, label, btn) {
+      async function copy(text, label, btn) {
         let ok = true;
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch (err) {
-          ok = legacyCopy(text);
-        }
-        if (ok) {
-          showToast("Copied " + label);
-          flashCopied(btn);
-        } else {
-          showToast("Could not copy. Select the text and copy it by hand.", true);
-        }
+        try { await navigator.clipboard.writeText(text); } catch (err) { ok = legacyCopy(text); }
+        if (ok) { showToast("Copied " + label); flashCopied(btn); }
+        else showToast("Could not copy. Select the text and copy it by hand.", true);
+        return ok;
       }
 
-      /* ---------- Step 1: SQL seed generator ---------- */
-
-      function sanitizeIdent(raw) {
-        const clean = String(raw || "exercises").replace(/[^a-zA-Z0-9_]/g, "_").replace(/^_+/, "");
-        return clean || "exercises";
-      }
-
-      function sqlStr(val, dialect) {
-        if (val === null || val === undefined) return "NULL";
-        const escaped = String(val).replace(/'/g, "''");
-        return dialect === "mssql" ? "N'" + escaped + "'" : "'" + escaped + "'";
-      }
-
-      function buildSql(rowsLimit) {
-        const tbl = sanitizeIdent(state.tableName);
-        const d = state.dialect;
-        const derived = state.includeDerived;
-        const locPack = state.sqlLocale !== "en" ? state.i18nCache.get(state.sqlLocale) : null;
-
-        const cols = [
-          ["id", d === "postgres" ? "TEXT PRIMARY KEY" : d === "mysql" ? "VARCHAR(32) PRIMARY KEY" : d === "mssql" ? "NVARCHAR(32) PRIMARY KEY" : "TEXT PRIMARY KEY"],
-          ["slug", d === "mysql" ? "VARCHAR(160) NOT NULL UNIQUE" : d === "mssql" ? "NVARCHAR(160) NOT NULL UNIQUE" : "TEXT NOT NULL UNIQUE"],
-          ["name", d === "mysql" ? "VARCHAR(255) NOT NULL" : d === "mssql" ? "NVARCHAR(255) NOT NULL" : "TEXT NOT NULL"],
-          ["aliases_json", d === "postgres" ? "JSONB NOT NULL" : d === "mysql" ? "JSON NOT NULL" : d === "mssql" ? "NVARCHAR(MAX) NOT NULL" : "TEXT NOT NULL"],
-          ["primary_muscles_json", d === "postgres" ? "JSONB NOT NULL" : d === "mysql" ? "JSON NOT NULL" : d === "mssql" ? "NVARCHAR(MAX) NOT NULL" : "TEXT NOT NULL"],
-          ["secondary_muscles_json", d === "postgres" ? "JSONB NOT NULL" : d === "mysql" ? "JSON NOT NULL" : d === "mssql" ? "NVARCHAR(MAX) NOT NULL" : "TEXT NOT NULL"],
-          ["equipment_json", d === "postgres" ? "JSONB NOT NULL" : d === "mysql" ? "JSON NOT NULL" : d === "mssql" ? "NVARCHAR(MAX) NOT NULL" : "TEXT NOT NULL"],
-          ["movement_pattern_json", d === "postgres" ? "JSONB NOT NULL" : d === "mysql" ? "JSON NOT NULL" : d === "mssql" ? "NVARCHAR(MAX) NOT NULL" : "TEXT NOT NULL"],
-          ["difficulty", d === "mysql" ? "VARCHAR(32) NOT NULL" : d === "mssql" ? "NVARCHAR(32) NOT NULL" : "TEXT NOT NULL"],
-          ["duration_seconds", d === "postgres" ? "DOUBLE PRECISION NOT NULL" : d === "mysql" ? "DOUBLE NOT NULL" : d === "mssql" ? "FLOAT NOT NULL" : "REAL NOT NULL"]
-        ];
-
-        if (derived) {
-          cols.push(
-            ["met", d === "postgres" ? "DOUBLE PRECISION NOT NULL" : d === "mysql" ? "DOUBLE NOT NULL" : d === "mssql" ? "FLOAT NOT NULL" : "REAL NOT NULL"],
-            ["mechanic", d === "mysql" ? "VARCHAR(32)" : d === "mssql" ? "NVARCHAR(32)" : "TEXT"],
-            ["force_type", d === "mysql" ? "VARCHAR(32) NOT NULL" : d === "mssql" ? "NVARCHAR(32) NOT NULL" : "TEXT NOT NULL"],
-            ["is_unilateral", d === "postgres" ? "BOOLEAN NOT NULL" : d === "mysql" ? "TINYINT(1) NOT NULL" : d === "mssql" ? "BIT NOT NULL" : "INTEGER NOT NULL"]
-          );
-        }
-
-        if (locPack) {
-          cols.push(
-            ["localized_name", d === "mysql" ? "VARCHAR(255)" : d === "mssql" ? "NVARCHAR(255)" : "TEXT"],
-            ["localized_description", d === "mssql" ? "NVARCHAR(MAX)" : "TEXT"]
-          );
-        }
-
-        cols.push(
-          ["poster_url", d === "mssql" ? "NVARCHAR(500) NOT NULL" : "TEXT NOT NULL"],
-          ["preview_url", d === "mssql" ? "NVARCHAR(500) NOT NULL" : "TEXT NOT NULL"],
-          ["movekit_url", d === "mssql" ? "NVARCHAR(500) NOT NULL" : "TEXT NOT NULL"]
-        );
-
-        const header = [
-          "-- MoveKit Exercise Database (" + state.exercises.length + " exercises)",
-          "-- Structured metadata licensed under CC BY 4.0 (MoveKit, https://movekit.com)",
-          "-- Watermarked preview_url and poster_url are for dev and staging evaluation only.",
-          "",
-          d === "mssql"
-            ? "IF OBJECT_ID(N'" + tbl + "', N'U') IS NULL\nCREATE TABLE " + tbl + " ("
-            : "CREATE TABLE IF NOT EXISTS " + tbl + " (",
-          cols.map(([c, t]) => "  " + c + " " + t).join(",\n"),
-          ");",
-          ""
-        ].join("\n");
-
-        const colNames = cols.map(([c]) => c).join(", ");
-        const slice = rowsLimit ? state.exercises.slice(0, rowsLimit) : state.exercises;
-        const inserts = slice.map((ex) => {
-          const vals = [
-            sqlStr(ex.id, d),
-            sqlStr(ex.slug, d),
-            sqlStr(ex.name, d),
-            sqlStr(JSON.stringify(ex.aliases || []), d),
-            sqlStr(JSON.stringify(ex.primaryMuscles || []), d),
-            sqlStr(JSON.stringify(ex.secondaryMuscles || []), d),
-            sqlStr(JSON.stringify(ex.equipment || []), d),
-            sqlStr(JSON.stringify(ex.movementPattern || []), d),
-            sqlStr(ex.difficulty, d),
-            String(ex.durationSeconds ?? 0)
-          ];
-          if (derived) {
-            vals.push(
-              String(ex.met ?? 4.0),
-              sqlStr(ex.mechanic, d),
-              sqlStr(ex.forceType ?? "other", d),
-              d === "postgres" ? (ex.isUnilateral ? "TRUE" : "FALSE") : (ex.isUnilateral ? "1" : "0")
-            );
-          }
-          if (locPack) {
-            const loc = locPack.exercises && locPack.exercises[ex.slug];
-            vals.push(sqlStr(loc ? loc.name : ex.name, d), sqlStr(loc ? loc.description : "", d));
-          }
-          vals.push(sqlStr(ex.poster, d), sqlStr(ex.preview, d), sqlStr(ex.url, d));
-          return "INSERT INTO " + tbl + " (" + colNames + ") VALUES (" + vals.join(", ") + ");";
-        });
-
-        const trailer = rowsLimit && state.exercises.length > rowsLimit
-          ? "\n-- ... " + (state.exercises.length - rowsLimit) + " more INSERT rows are included in Download .sql and Copy SQL"
-          : "";
-
-        return header + inserts.join("\n") + trailer + "\n";
-      }
-
-      function renderSql() {
-        if (state.exercises.length === 0) return;
-        el.sqlPreview.textContent = buildSql(5);
-        el.sqlMeta.textContent =
-          DB_NAMES[state.dialect] + " · " + state.exercises.length + " rows" +
-          (state.sqlLocale !== "en" ? " · locale " + state.sqlLocale : "") +
-          " · preview of 5";
-      }
-
-      /* ---------- Step 2: stack and migration code ---------- */
-
-      function buildCodeSnippet() {
-        const mig = state.mig;
-        const cwFile = mig === "exercisedb" ? "crosswalk-exercisedb.json" : "crosswalk-free-exercise-db.json";
-        const sampleLegacy = mig === "exercisedb" ? "0025" : "Barbell_Bench_Press_-_Medium_Grip";
-
-        if (state.fw === "ts") {
-          const lines = [
-            "// npm install movekit",
-            'import { createExerciseMediaResolver } from "movekit";',
-            "",
-            'const catalog = await fetch("' + CDN + '/exercises.json").then((r) => r.json());'
-          ];
-          if (mig !== "none") {
-            lines.push(
-              'const crosswalk = await fetch("' + CDN + '/' + cwFile + '").then((r) => r.json());',
-              "",
-              "export function resolveLegacyId(legacyId: string) {",
-              "  const hit = crosswalk.byLegacyId[legacyId];",
-              "  return hit ? hit.movekitSlug : null;",
-              "}"
-            );
-          }
-          lines.push(
-            "",
-            '// Dev/staging previews. Switch mode to "local" after `npx movekit import` to ship clean pack clips.',
-            'const media = createExerciseMediaResolver({ mode: "preview", catalog });',
-            mig !== "none"
-              ? 'const slug = resolveLegacyId("' + sampleLegacy + '") ?? "barbell-bench-press";'
-              : 'const slug = "barbell-bench-press";',
-            "const { videoUrl, posterUrl } = media.resolve(slug);",
-            "console.log({ slug, videoUrl, posterUrl });"
-          );
-          return lines.join("\n");
-        }
-
-        if (state.fw === "rn") {
-          return [
-            "// npx expo install expo-video && npm install movekit",
-            'import { useVideoPlayer, VideoView } from "expo-video";',
-            'import { createExerciseMediaResolver } from "movekit";',
-            "",
-            "export function ExerciseDemo({ catalog, slug }: { catalog: any; slug: string }) {",
-            '  // Use mode: "preview" in staging, then "local" (bundled pack clips) in production',
-            '  const media = createExerciseMediaResolver({ mode: "preview", catalog });',
-            "  const { videoUrl } = media.resolve(slug);",
-            "  const player = useVideoPlayer(videoUrl, (p) => {",
-            "    p.loop = true;",
-            "    p.muted = true;",
-            "    p.play();",
-            "  });",
-            "  return <VideoView player={player} style={{ width: '100%', aspectRatio: 16 / 9 }} nativeControls={false} />;",
-            "}",
-            mig !== "none" ? "\n// Crosswalk endpoint: " + CDN + "/" + cwFile : ""
-          ].join("\n").trim();
-        }
-
-        if (state.fw === "flutter") {
-          return [
-            "// pubspec.yaml: http + video_player",
-            "import 'dart:convert';",
-            "import 'package:http/http.dart' as http;",
-            "",
-            "Future<List<dynamic>> loadMoveKitExercises() async {",
-            "  final res = await http.get(Uri.parse('" + CDN + "/exercises.json'));",
-            "  final data = jsonDecode(res.body) as Map<String, dynamic>;",
-            "  return data['exercises'] as List<dynamic>;",
-            "}",
-            mig !== "none"
-              ? [
-                  "",
-                  "Future<String?> mapLegacyId(String legacyId) async {",
-                  "  final res = await http.get(Uri.parse('" + CDN + "/" + cwFile + "'));",
-                  "  final cw = jsonDecode(res.body) as Map<String, dynamic>;",
-                  "  final hit = (cw['byLegacyId'] as Map<String, dynamic>)[legacyId];",
-                  "  return hit == null ? null : hit['movekitSlug'] as String;",
-                  "}"
-                ].join("\n")
-              : ""
-          ].join("\n").trim();
-        }
-
-        if (state.fw === "swift") {
-          return [
-            "import Foundation",
-            "",
-            "struct ExerciseCatalog: Decodable { let count: Int; let exercises: [Exercise] }",
-            "struct Exercise: Decodable, Identifiable {",
-            "    let id: String; let slug: String; let name: String",
-            "    let primaryMuscles: [String]; let equipment: [String]",
-            "    let met: Double; let mechanic: String?; let forceType: String; let isUnilateral: Bool",
-            "    let poster: URL; let preview: URL",
-            "}",
-            "",
-            'let url = URL(string: "' + CDN + '/exercises.json")!',
-            "let (data, _) = try await URLSession.shared.data(from: url)",
-            "let catalog = try JSONDecoder().decode(ExerciseCatalog.self, from: data)",
-            "print(catalog.count)",
-            mig !== "none" ? "// Crosswalk JSON: " + CDN + "/" + cwFile : ""
-          ].join("\n").trim();
-        }
-
-        if (state.fw === "python") {
-          const lines = [
-            "import json, urllib.request",
-            "",
-            'with urllib.request.urlopen("' + CDN + '/exercises.json") as r:',
-            "    catalog = json.load(r)",
-            'by_slug = {e["slug"]: e for e in catalog["exercises"]}'
-          ];
-          if (mig !== "none") {
-            lines.push(
-              'with urllib.request.urlopen("' + CDN + '/' + cwFile + '") as r:',
-              "    crosswalk = json.load(r)",
-              'hit = crosswalk["byLegacyId"].get("' + sampleLegacy + '")',
-              'print("Mapped:", hit, by_slug[hit["movekitSlug"]]["name"] if hit else None)'
-            );
-          } else {
-            lines.push('print(catalog["count"], by_slug["barbell-bench-press"]["met"])');
-          }
-          return lines.join("\n");
-        }
-
-        if (state.fw === "curl") {
-          return [
-            "# Fetch all exercises (no API key)",
-            "curl -fsSL " + CDN + "/exercises.json | jq '.count'",
-            "",
-            "# Fetch Spanish translations",
-            "curl -fsSL " + CDN + '/i18n/es.json | jq \'.exercises["barbell-bench-press"]\'',
-            mig !== "none"
-              ? "\n# Fetch legacy ID crosswalk\ncurl -fsSL " + CDN + "/" + cwFile + " | jq '.confidenceCounts'"
-              : ""
-          ].join("\n").trim();
-        }
-
-        return [
-          "# Connect MoveKit's keyless remote MCP server (no API key required)",
-          "claude mcp add --transport http movekit " + MCP_URL,
-          "",
-          "# Or paste into Cursor / Claude Desktop / Windsurf MCP config:",
-          JSON.stringify(
-            {
-              mcpServers: {
-                movekit: {
-                  type: "http",
-                  url: MCP_URL
-                }
-              }
-            },
-            null,
-            2
-          )
-        ].join("\n");
-      }
-
-      /* ---------- Step 3: AI coding agent prompts ---------- */
-
-      function buildAgentPrompt() {
-        const fwNames = {
-          ts: "TypeScript / Next.js",
-          rn: "React Native / Expo (expo-video)",
-          flutter: "Flutter (video_player)",
-          swift: "SwiftUI (AVPlayer)",
-          python: "Python backend",
-          curl: "REST / static JSON",
-          mcp: "MCP AI workout coach"
-        };
-        const catalogUrl = CDN + "/exercises.json";
-        const mcpStep = {
-          claude: "2. Connect the keyless MoveKit MCP catalog with `claude mcp add --transport http movekit " + MCP_URL + "`, or read `" + catalogUrl + "`.",
-          cursor: "2. Add the keyless MoveKit MCP catalog `" + MCP_URL + "` as an HTTP server named `movekit` in `.cursor/mcp.json`, or read `" + catalogUrl + "`.",
-          codex: "2. Add the keyless MoveKit MCP catalog `" + MCP_URL + "` as a remote HTTP MCP server named `movekit` in your Codex MCP config or ChatGPT connector settings, or read `" + catalogUrl + "`.",
-          generic: "2. Query the keyless MoveKit MCP catalog at `" + MCP_URL + "` or read `" + catalogUrl + "`."
-        };
-        const migLine =
-          state.mig === "exercisedb"
-            ? "- Preserve existing user workout logs by mapping legacy ExerciseDB IDs via " + CDN + "/crosswalk-exercisedb.json (`byLegacyId`)."
-            : state.mig === "free-exercise-db"
-              ? "- Preserve existing user workout logs by mapping legacy free-exercise-db IDs via " + CDN + "/crosswalk-free-exercise-db.json (`byLegacyId`)."
-              : "- Key all stored exercises on MoveKit's canonical `id` and `slug` fields so upgrading to paid packs requires zero schema changes.";
-
-        const locLine =
-          state.sqlLocale !== "en"
-            ? "- Load localized names and labels from " + CDN + "/i18n/" + state.sqlLocale + ".json."
-            : "- Support optional localization from " + CDN + "/i18n/index.json (" + state.localeCount + " additional languages available).";
-
-        return [
-          "Integrate the MoveKit Exercise Database into my " + fwNames[state.fw] + " project backed by " + DB_NAMES[state.dialect] + ".",
-          "",
-          "Setup steps to use:",
-          "1. Install the MoveKit coding-agent skill if available: `" + SKILL_CMD + "`",
-          mcpStep[state.agent] || mcpStep.generic,
-          "3. Use `npx movekit import` to pull the 12 free unwatermarked sample clips (or all owned clips when `MOVEKIT_API_KEY` is set).",
-          "",
-          "Implementation requirements:",
-          "- Seed my `" + sanitizeIdent(state.tableName) + "` table in " + DB_NAMES[state.dialect] + " with `id`, `slug`, `name`, `aliases`, `primaryMuscles`, `secondaryMuscles`, `equipment`, `movementPattern`, `difficulty`, `met`, `mechanic`, `forceType`, and `isUnilateral`.",
-          migLine,
-          locLine,
-          "- Wire playback through `createExerciseMediaResolver` from `movekit` (`mode: \"preview\"` in dev/staging, switching to `\"local\"` with imported pack clips for production). Never ship watermarked `previews.movekit.com` URLs in production.",
-          "- Include CC BY 4.0 metadata attribution to MoveKit (https://movekit.com) in the app credits."
-        ].join("\n");
-      }
-
-      /* ---------- Legacy ID crosswalk ---------- */
-
-      async function loadCrosswalk(kind) {
-        if (kind === "none") {
-          el.crosswalkBox.hidden = true;
-          return;
-        }
-        el.crosswalkBox.hidden = false;
-        const filename = kind === "exercisedb" ? "crosswalk-exercisedb.json" : "crosswalk-free-exercise-db.json";
-        el.crosswalkFileLink.href = "./data/" + filename;
-
-        if (!state.crosswalks.has(kind)) {
-          el.crosswalkSummary.textContent = "Loading ./data/" + filename + "...";
-          try {
-            const res = await fetch("./data/" + filename);
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            state.crosswalks.set(kind, await res.json());
-          } catch (err) {
-            el.crosswalkSummary.textContent = "Failed to load crosswalk: " + err.message;
-            return;
-          }
-        }
-        if (state.mig !== kind) return;
-        const cw = state.crosswalks.get(kind);
-        el.crosswalkSummary.textContent =
-          cw.sourceDataset + ": " + cw.matchedLegacyIds + " legacy IDs mapped to " + cw.uniqueMovekitMatched +
-          " MoveKit exercises (exact: " + cw.confidenceCounts.exact +
-          ", alias: " + cw.confidenceCounts.alias +
-          ", close: " + cw.confidenceCounts.close + ")";
-        el.lookupInput.placeholder = kind === "exercisedb" ? "e.g. 0025 or barbell bench press" : "e.g. Barbell_Bench_Press_-_Medium_Grip or bench press";
-        runLookup();
-      }
-
-      function runLookup() {
-        const cw = state.crosswalks.get(state.mig);
-        if (!cw) return;
-        const raw = el.lookupInput.value.trim();
-        if (!raw) {
-          const sampleKey = Object.keys(cw.byLegacyId)[0];
-          el.lookupResult.textContent = sampleKey
-            ? "Example: " + sampleKey + " -> " + JSON.stringify(cw.byLegacyId[sampleKey])
-            : "Type a legacy ID or name to inspect mapping.";
-          return;
-        }
-        if (cw.byLegacyId[raw]) {
-          el.lookupResult.textContent = raw + " -> " + JSON.stringify(cw.byLegacyId[raw]);
-          return;
-        }
-        const q = raw.toLowerCase();
-        const hits = Object.entries(cw.byLegacyId)
-          .filter(([id, v]) =>
-            id.toLowerCase().includes(q) ||
-            String(v.legacyName || "").toLowerCase().includes(q) ||
-            String(v.movekitSlug || "").includes(q)
-          )
-          .slice(0, 5);
-        if (hits.length === 0) {
-          el.lookupResult.textContent = "No match found in this crosswalk for \"" + raw + "\".";
-        } else {
-          el.lookupResult.textContent = hits
-            .map(([id, v]) => id + " (" + v.legacyName + ") -> " + v.movekitSlug + " [#" + v.movekitId + ", " + v.confidence + "]")
-            .join("\n");
-        }
-      }
-
-      /* ---------- Rendering and events ---------- */
-
-      function renderAll() {
-        renderSql();
-        el.codePreview.textContent = buildCodeSnippet();
-        el.codeMeta.textContent =
-          FW_NAMES[state.fw] +
-          (state.mig === "exercisedb"
-            ? " · ExerciseDB migration"
-            : state.mig === "free-exercise-db"
-              ? " · free-exercise-db migration"
-              : " · fresh build");
-        el.agentPromptPreview.textContent = buildAgentPrompt();
-        el.agentMeta.textContent = "Prompt for " + AGENT_NAMES[state.agent];
-      }
-
-      function bindTabGroup(container, attr, onSelect) {
-        container.addEventListener("click", (evt) => {
-          const btn = evt.target.closest("button[" + attr + "]");
-          if (!btn) return;
-          for (const b of container.querySelectorAll("button[" + attr + "]")) {
-            b.classList.remove("active");
-            b.setAttribute("aria-pressed", "false");
-          }
-          btn.classList.add("active");
-          btn.setAttribute("aria-pressed", "true");
-          onSelect(btn.getAttribute(attr));
-        });
-      }
-
-      bindTabGroup(el.dialectTabs, "data-dialect", (val) => { state.dialect = val; renderAll(); });
-      bindTabGroup(el.frameworkTabs, "data-fw", (val) => { state.fw = val; renderAll(); });
-      bindTabGroup(el.migrationTabs, "data-mig", async (val) => {
-        state.mig = val;
-        renderAll();
-        await loadCrosswalk(val);
-      });
-      bindTabGroup(el.agentTabs, "data-agent", (val) => { state.agent = val; renderAll(); });
-
-      el.tableName.addEventListener("input", () => { state.tableName = el.tableName.value; renderAll(); });
-      el.includeDerived.addEventListener("change", () => { state.includeDerived = el.includeDerived.checked; renderAll(); });
-      el.lookupInput.addEventListener("input", runLookup);
-
-      el.sqlLocale.addEventListener("change", async () => {
-        const loc = el.sqlLocale.value;
-        if (loc !== "en" && !state.i18nCache.has(loc)) {
-          el.sqlLocale.disabled = true;
-          try {
-            const res = await fetch("./data/i18n/" + encodeURIComponent(loc) + ".json");
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            state.i18nCache.set(loc, await res.json());
-          } catch (err) {
-            showToast("Could not load locale " + loc, true);
-            el.sqlLocale.value = state.sqlLocale;
-            return;
-          } finally {
-            el.sqlLocale.disabled = false;
-          }
-        }
-        state.sqlLocale = loc;
-        renderAll();
-      });
-
-      el.downloadSqlBtn.addEventListener("click", () => {
-        if (state.exercises.length === 0) return;
-        const sql = buildSql(null);
-        const blob = new Blob([sql], { type: "application/sql;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
+      function download(filename, text, mime) {
+        const blob = new Blob([text], { type: (mime || "text/plain") + ";charset=utf-8" });
+        const href = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "movekit-" + sanitizeIdent(state.tableName) + "-" + state.dialect + ".sql";
+        a.href = href;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Downloaded " + a.download);
-      });
+        setTimeout(() => URL.revokeObjectURL(href), 1000);
+        showToast("Downloaded " + filename);
+      }
 
-      el.copySqlBtn.addEventListener("click", () => {
-        if (state.exercises.length === 0) return;
-        copyText(buildSql(null), "full SQL (" + state.exercises.length + " rows)", el.copySqlBtn);
-      });
-      el.copySqlPreviewBtn.addEventListener("click", () =>
-        copyText(el.sqlPreview.textContent, "SQL preview", el.copySqlPreviewBtn)
-      );
-      el.copyCodeBtn.addEventListener("click", () =>
-        copyText(el.codePreview.textContent, "code snippet", el.copyCodeBtn)
-      );
-      el.copyPromptBtn.addEventListener("click", () =>
-        copyText(el.agentPromptPreview.textContent, "AI agent prompt", el.copyPromptBtn)
-      );
-      el.copySkillCmdBtn.addEventListener("click", () =>
-        copyText(SKILL_CMD, "skill install command", el.copySkillCmdBtn)
-      );
+      /* ---------- Binding a page to the values ---------- */
 
-      async function boot() {
-        applyTheme(root.getAttribute("data-theme"), false);
-        el.codePreview.textContent = buildCodeSnippet();
-        el.agentPromptPreview.textContent = buildAgentPrompt();
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+
+      function render() {
+        for (const el of $$("[data-out]")) {
+          const fn = VALUES[el.dataset.out];
+          if (!fn) continue;
+          const value = fn();
+          if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") { if (el.value !== value) el.value = value; }
+          else if (el.tagName === "A" && el.dataset.out.endsWith("Url")) { el.href = value; if (!("keepText" in el.dataset)) el.textContent = value; }
+          else if (el.textContent !== value) el.textContent = value;
+        }
+        for (const group of $$("[data-choice]")) {
+          const key = group.dataset.choice;
+          if (group.tagName === "SELECT") { if (group.value !== state[key] && [...group.options].some((o) => o.value === state[key])) group.value = state[key]; continue; }
+          for (const b of $$("[data-value]", group)) {
+            const on = b.dataset.value === String(state[key]);
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", String(on));
+          }
+        }
+        for (const el of $$("[data-input]")) { const v = state[el.dataset.input]; if (document.activeElement !== el && el.value !== v) el.value = v; }
+        for (const el of $$("[data-check]")) el.checked = Boolean(state[el.dataset.check]);
+        for (const el of $$("[data-source-name]")) el.textContent = byId(SOURCES, state.source).name;
+        for (const el of $$("[data-stack-name]")) el.textContent = byId(STACKS, state.stack).name;
+        for (const el of $$("[data-agent-for]")) el.textContent = state.agent === "generic" ? "For other agents" : "For " + byId(AGENTS, state.agent).name;
+        for (const el of $$("[data-lookup-input]")) el.placeholder = byId(SOURCES, state.source).hint;
+        for (const a of $$("a[data-file-href]")) a.href = localHref(byId(FILES, a.dataset.fileHref).path);
+        for (const a of $$("a[data-crosswalk-href]")) a.href = localHref(byId(SOURCES, state.source).file);
+        for (const fn of listeners) fn(state);
+      }
+
+      async function refreshAsync(changed) {
+        const needsSql = $$('[data-out="sql"]').some((el) => el.dataset.wanted === "1");
+        if (needsSql && (!data.exercises || (state.sqlLocale !== "en" && !data.localePacks.has(state.sqlLocale)))) {
+          try { await loadExercises(); await loadLocalePack(state.sqlLocale); render(); }
+          catch (err) { for (const el of $$('[data-out="sql"]')) el.textContent = "Could not load the exercise list (" + err.message + ")."; }
+        }
+        if (!changed || changed.includes("source")) refreshCrosswalk();
+      }
+
+      async function refreshCrosswalk() {
+        const wanted = $$("[data-crosswalk-summary], [data-lookup-result]").some((el) => el.dataset.wanted === "1");
+        if (!wanted) return;
+        const asked = state.source;
         try {
-          const [exRes, i18nRes] = await Promise.all([
-            fetch("./data/exercises.json"),
-            fetch("./data/i18n/index.json").catch(() => null)
-          ]);
-          if (!exRes.ok) throw new Error("HTTP " + exRes.status);
-          const exDoc = await exRes.json();
-          state.exercises = exDoc.exercises || [];
-          el.sqlStatus.textContent = "Ready: " + state.exercises.length + " exercises";
-          if (el.sqlExerciseCount) {
-            el.sqlExerciseCount.textContent = "all " + state.exercises.length + " exercises";
-          }
-
-          if (i18nRes && i18nRes.ok) {
-            const manifest = await i18nRes.json();
-            const locales = manifest.locales || [];
-            if (locales.length > 0) state.localeCount = locales.length;
-            for (const loc of locales) {
-              const opt = document.createElement("option");
-              opt.value = loc.locale;
-              opt.textContent = "English + " + loc.nativeName + " (" + loc.locale + ")";
-              el.sqlLocale.appendChild(opt);
-            }
-          }
-          renderAll();
+          const cw = await loadCrosswalk(asked);
+          if (state.source !== asked) return;
+          for (const el of $$("[data-crosswalk-summary]")) el.textContent = crosswalkSummary(cw);
+          const q = ($$("[data-lookup-input]")[0] || {}).value || "";
+          for (const el of $$("[data-lookup-result]")) el.textContent = lookupText(cw, q);
         } catch (err) {
-          el.sqlStatus.textContent = "Load failed";
-          el.sqlPreview.textContent = "Could not load ./data/exercises.json (" + err.message + ").";
+          for (const el of $$("[data-crosswalk-summary]")) el.textContent = "Could not load the id map (" + err.message + ").";
         }
       }
 
-      boot();
+      function set(patch) {
+        const changed = Object.keys(patch).filter((k) => state[k] !== patch[k]);
+        if (!changed.length) return;
+        Object.assign(state, patch);
+        render();
+        refreshAsync(changed);
+      }
+
+      function bind() {
+        document.addEventListener("click", (evt) => {
+          const choice = evt.target.closest("[data-choice] [data-value]");
+          if (choice && choice.closest("[data-choice]").tagName !== "SELECT") {
+            set({ [choice.closest("[data-choice]").dataset.choice]: choice.dataset.value });
+            return;
+          }
+          const copyBtn = evt.target.closest("[data-copy]");
+          if (copyBtn) {
+            const key = copyBtn.dataset.copy;
+            if (key === "sql") fullSql().then((sql) => copy(sql, "the full SQL (" + nf(data.exercises.length) + " rows)", copyBtn)).catch(() => showToast("Could not load the exercise list.", true));
+            else if (VALUES[key]) copy(VALUES[key](), COPY_LABELS[key] || "it", copyBtn);
+            return;
+          }
+          const dl = evt.target.closest('[data-download="sql"]');
+          if (dl) fullSql().then((sql) => download(sqlFileName(), sql, "application/sql")).catch(() => showToast("Could not load the exercise list.", true));
+        });
+        document.addEventListener("change", (evt) => {
+          const t = evt.target;
+          if (t.matches("select[data-choice]")) set({ [t.dataset.choice]: t.value });
+          if (t.matches("[data-check]")) set({ [t.dataset.check]: t.checked });
+        });
+        document.addEventListener("input", (evt) => {
+          const t = evt.target;
+          if (t.matches("[data-input]")) set({ [t.dataset.input]: t.value });
+          if (t.matches("[data-lookup-input]")) refreshCrosswalk();
+        });
+
+        // Load the heavy files only once the part that needs them is on screen.
+        const lazy = $$('[data-out="sql"], [data-crosswalk-summary], [data-lookup-result]');
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            let hit = false;
+            for (const e of entries) if (e.isIntersecting && e.target.dataset.wanted !== "1") { e.target.dataset.wanted = "1"; hit = true; }
+            if (hit) refreshAsync();
+          }, { rootMargin: "300px" });
+          lazy.forEach((el) => io.observe(el));
+        } else {
+          lazy.forEach((el) => { el.dataset.wanted = "1"; });
+        }
+      }
+
+      /* ---------- Page chrome: theme, mobile menu ---------- */
+
+      function initChrome() {
+        const root = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const menuToggle = document.getElementById("menuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+        function applyTheme(theme, persist) {
+          const next = theme === "dark" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          if (themeToggle) {
+            themeToggle.setAttribute("aria-pressed", String(next === "dark"));
+            themeToggle.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+          }
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", next === "dark" ? "#0B0F14" : "#F6F7F8");
+          if (persist) { try { localStorage.setItem(THEME_KEY, next); } catch (err) {} }
+        }
+        applyTheme(root.getAttribute("data-theme"), false);
+        if (themeToggle) themeToggle.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+        if (!menuToggle || !mobileMenu) return;
+        const setMenu = (open) => {
+          mobileMenu.hidden = !open;
+          menuToggle.setAttribute("aria-expanded", String(open));
+          menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+        menuToggle.addEventListener("click", () => setMenu(mobileMenu.hidden));
+        mobileMenu.addEventListener("click", (evt) => { if (evt.target.closest("a")) setMenu(false); });
+        document.addEventListener("click", (evt) => {
+          if (mobileMenu.hidden || evt.target.closest("#mobileMenu") || evt.target.closest("#menuToggle")) return;
+          setMenu(false);
+        });
+        document.addEventListener("keydown", (evt) => {
+          if (evt.key === "Escape" && !mobileMenu.hidden) { setMenu(false); menuToggle.focus(); }
+        });
+      }
+
+      async function loadSmall() {
+        try {
+          const manifest = await getJson("i18n/index.json");
+          data.locales = manifest.locales || [];
+          data.count = manifest.totalExercises || null;
+          for (const sel of $$("select[data-locales]")) {
+            const withEnglish = sel.dataset.locales === "with-english";
+            for (const loc of data.locales) {
+              const opt = document.createElement("option");
+              opt.value = loc.locale;
+              opt.textContent = withEnglish ? "English + " + loc.nativeName : loc.nativeName + " (" + loc.englishName + ")";
+              sel.appendChild(opt);
+            }
+          }
+          if (data.count) for (const el of $$("[data-count]")) el.textContent = nf(data.count);
+          render();
+        } catch (err) { /* the page still works with its static text */ }
+      }
+
+      function init() {
+        initChrome();
+        bind();
+        render();
+        loadSmall();
+      }
+
+      window.MKSetup = {
+        CDN, MCP_URL, SKILL_CMD, STACKS, AGENTS, DIALECTS, SOURCES, FILES, ATTRIBUTION,
+        state, set, subscribe: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
+        url, localeUrl, starterCode, migrationCode, mcpCommand, agentPrompt, fullSql, sqlFileName,
+        loadExercises, loadCrosswalk, lookup, copy, download, showToast, render, refresh: refreshAsync, values: VALUES
+      };
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+
+  <script>
+    /* Layout only: which part is on screen, and the SQL export row inside Data files.
+       Everything else (values, choices, copy, download) is done by the core script above. */
+    (() => {
+      "use strict";
+      const PARTS = ["code", "agent", "files", "migrate"];
+      const picks = [...document.querySelectorAll("[data-pick]")];
+      const sqlToggle = document.getElementById("sqlToggle");
+      const sqlBody = document.getElementById("sqlBody");
+
+      function setSql(open) {
+        sqlBody.hidden = !open;
+        sqlToggle.setAttribute("aria-expanded", String(open));
+        sqlToggle.firstElementChild.textContent = open ? "Hide SQL export" : "Show SQL export";
+      }
+
+      function showPart(id) {
+        for (const p of PARTS) document.getElementById(p).hidden = p !== id;
+        for (const b of picks) b.setAttribute("aria-pressed", String(b.dataset.pick === id));
+      }
+
+      // The address decides what is on screen: #code, #agent, #files, #migrate, and #sql for Data files with the export open.
+      function fromAddress() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (id === "sql") { showPart("files"); setSql(true); return; }
+        if (id === "files") setSql(false);
+        if (id === "mcp" || id === "skill") { showPart("agent"); return; }
+        if (id === "translations") { showPart("files"); return; }
+        showPart(PARTS.includes(id) ? id : "code");
+      }
+
+      function go(id) {
+        if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+        fromAddress();
+      }
+
+      for (const b of picks) b.addEventListener("click", () => go(b.dataset.pick));
+      sqlToggle.addEventListener("click", () => go(sqlBody.hidden ? "sql" : "files"));
+      window.addEventListener("popstate", fromAddress);
+      window.addEventListener("hashchange", fromAddress);
+      fromAddress();
+      if (location.hash === "#sql") window.addEventListener("load", () => document.getElementById("sql").scrollIntoView());
     })();
   </script>
 </body>
