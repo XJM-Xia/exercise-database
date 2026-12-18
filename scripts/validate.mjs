@@ -407,12 +407,27 @@ if (existsSync(readmePath)) {
     }
   }
 
+  // In a page, the count only matters where a visitor would read it: in text between tags,
+  // or beside the word "exercises" inside a script string. Styles and script numbers
+  // (font-weight: 700, a 767px breakpoint, a 720 ms timer) are not exercise counts, and
+  // matching them would stop the sync the day the catalogue reaches one of those numbers.
+  const blank = (block) => block.replace(/[^\n]/g, "");
+  const countNearExercisesRe = new RegExp(`(?<!\\d)${countStr}(?!\\d)[^\\n]{0,24}\\bexercises?\\b`, "i");
   for (const rel of ["index.html", "setup.html", "context7.json"]) {
     const full = path.join(ROOT, rel);
     if (!existsSync(full)) continue;
-    const fileLines = readFileSync(full, "utf8").split("\n");
-    for (let i = 0; i < fileLines.length; i += 1) {
-      if (countRe.test(fileLines[i])) {
+    const raw = readFileSync(full, "utf8");
+    const isHtml = rel.endsWith(".html");
+    const visible = isHtml
+      ? raw
+          .replace(/<style\b[\s\S]*?<\/style>/gi, blank)
+          .replace(/<script\b[\s\S]*?<\/script>/gi, blank)
+          .replace(/<[^>]*>/g, blank)
+      : raw;
+    const visibleLines = visible.split("\n");
+    const rawLines = raw.split("\n");
+    for (let i = 0; i < rawLines.length; i += 1) {
+      if (countRe.test(visibleLines[i] ?? "") || (isHtml && countNearExercisesRe.test(rawLines[i]))) {
         fail(`${rel}:${i + 1} contains hardcoded exercise count ${countStr}`);
       }
     }
