@@ -412,6 +412,8 @@ if (existsSync(readmePath)) {
   // (font-weight: 700, a 767px breakpoint, a 720 ms timer) are not exercise counts, and
   // matching them would stop the sync the day the catalogue reaches one of those numbers.
   const blank = (block) => block.replace(/[^\n]/g, "");
+  // In page text the count must stand alone: not inside a character code (&#1575;) or a unit (1080p).
+  const pageCountRe = new RegExp(`(?<![\\d#])${countStr}(?!\\w)`);
   const countNearExercisesRe = new RegExp(`(?<!\\d)${countStr}(?!\\d)[^\\n]{0,24}\\bexercises?\\b`, "i");
   for (const rel of ["index.html", "setup.html", "context7.json"]) {
     const full = path.join(ROOT, rel);
@@ -427,7 +429,7 @@ if (existsSync(readmePath)) {
     const visibleLines = visible.split("\n");
     const rawLines = raw.split("\n");
     for (let i = 0; i < rawLines.length; i += 1) {
-      if (countRe.test(visibleLines[i] ?? "") || (isHtml && countNearExercisesRe.test(rawLines[i]))) {
+      if ((isHtml ? pageCountRe : countRe).test(visibleLines[i] ?? "") || (isHtml && countNearExercisesRe.test(rawLines[i]))) {
         fail(`${rel}:${i + 1} contains hardcoded exercise count ${countStr}`);
       }
     }
