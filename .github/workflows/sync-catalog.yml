@@ -66,5 +66,5 @@ jobs:
             data/taxonomies.json \
             schema/exercise.schema.json \
             --title "MoveKit Exercise Database (${MONTH_LABEL}): ${COUNT} exercises" \
-            --notes "Snapshot of ${COUNT} exercises across ${MUSCLES} primary muscles and ${EQUIPMENT} equipment types in JSON and CSV (CC BY 4.0 metadata). Includes downloadable JSON, CSV, taxonomies, and JSON Schema files. Clean commercial 3D MP4 animations, exact first-frame posters, coaching cues, and API access ship via https://movekit.com/packs (one-time Starter US\$199 to Complete US\$399, localized by country) and optional MoveKit Hosted from US\$29/month."
+            --notes "Snapshot of ${COUNT} exercises across ${MUSCLES} primary muscles and ${EQUIPMENT} equipment types in JSON and CSV (CC BY 4.0 metadata). Includes downloadable JSON, CSV, taxonomies, and JSON Schema files. Clean commercial 3D MP4 animations, exact first-frame posters, coaching cues, and API access ship via https://movekit.com/packs (one-time packs, priced for your country) and optional MoveKit Hosted."
           echo "Published ${COUNT} exercises release ${TAG}"

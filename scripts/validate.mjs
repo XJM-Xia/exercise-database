@@ -41,6 +41,45 @@ const EXPECTED_LOCALES = ["pt-BR", "es", "de", "fr", "it", "tr", "pl", "ko", "ja
 const problems = [];
 const fail = (msg) => problems.push(msg);
 
+// US list prices follow the store's pack file: MoveKit's sync rewrites every price marker
+// from it. A marker is an HTML comment pair named movekit:price-starter, -home, -gym,
+// -complete or -clip around the bare amount, with the currency sign typed in front of it.
+// A price typed outside a marker would stay behind on the next price change, so it fails
+// here. So does a marker in a file the sync does not rewrite (it rewrites PRICE_FILES only).
+const PRICE_KEYS = new Set(["price-starter", "price-home", "price-gym", "price-complete", "price-clip"]);
+const PRICE_FILES = new Set(["README.md", "ATTRIBUTION.md", "index.html", "setup.html"]);
+const PRICE_AMOUNT = String.raw`\d{1,3}(?:,\d{3})*(?:\.\d{2})?`;
+const PRICE_PAIR_SOURCE = `<!-- movekit:(price-[a-z0-9-]+) -->(${PRICE_AMOUNT})<!-- /movekit:\\1 -->`;
+const TYPED_PRICE_RE = /US\\?\$\s?(?!0(?!\d|[.,]\d))\d/;
+const priceSeen = new Map();
+const withoutPriceMarkers = (text) => text.replace(new RegExp(PRICE_PAIR_SOURCE, "g"), (pair) => pair.replace(/[^\n]/g, ""));
+
+function checkPrices(rel, text) {
+  text.split("\n").forEach((line, i) => {
+    if (TYPED_PRICE_RE.test(line)) {
+      fail(`${rel}:${i + 1} has a US$ price typed outside a <!-- movekit:price-* --> sync marker`);
+    }
+  });
+  const markers = [...text.matchAll(/<!-- \/?movekit:(price-[a-z0-9-]+) -->/g)];
+  const pairs = [...text.matchAll(new RegExp(PRICE_PAIR_SOURCE, "g"))];
+  if (markers.length !== pairs.length * 2) {
+    fail(`${rel} has a broken movekit:price marker: each pair must wrap one bare amount such as 199 or 4.99`);
+  }
+  if (markers.length > 0 && !PRICE_FILES.has(rel)) {
+    fail(`${rel} has a price marker, but the sync only rewrites ${[...PRICE_FILES].join(", ")}`);
+  }
+  for (const key of new Set(markers.map((m) => m[1]))) {
+    if (!PRICE_KEYS.has(key)) fail(`${rel} has an unknown price marker movekit:${key}`);
+  }
+  for (const [, key, amount] of pairs) {
+    const first = priceSeen.get(key);
+    if (!first) priceSeen.set(key, { amount, rel });
+    else if (first.amount !== amount) {
+      fail(`${rel} gives movekit:${key} as ${amount} but ${first.rel} gives ${first.amount}`);
+    }
+  }
+}
+
 // 1. Ensure no raw media files are committed and no em/en dashes exist in repo files
 function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -62,6 +101,8 @@ function walk(dir) {
       if (/[\u2013\u2014]/.test(text)) {
         fail(`Em or en dash found in ${rel}`);
       }
+      // Catalogue data is not page copy: the daily data sync must never stop on this rule.
+      if (rel.split(path.sep)[0] !== "data") checkPrices(rel, text);
     }
   }
 }
@@ -398,6 +439,7 @@ if (existsSync(readmePath)) {
       block.replace(/[^\n]/g, ""),
     )
     .replace(/<!-- movekit:count -->\d+<!-- \/movekit:count -->/g, "")
+    .replace(new RegExp(PRICE_PAIR_SOURCE, "g"), "")
     .replace(/https:\/\/img\.shields\.io\/badge\/\d+-Exercises-[^"]*"\s+alt="\d+ Exercises"/g, "");
 
   const strippedLines = strippedReadme.split("\n");
@@ -418,7 +460,8 @@ if (existsSync(readmePath)) {
   for (const rel of ["index.html", "setup.html", "context7.json"]) {
     const full = path.join(ROOT, rel);
     if (!existsSync(full)) continue;
-    const raw = readFileSync(full, "utf8");
+    // A list price is not an exercise count, even on the day the two numbers are equal.
+    const raw = withoutPriceMarkers(readFileSync(full, "utf8"));
     const isHtml = rel.endsWith(".html");
     const visible = isHtml
       ? raw
