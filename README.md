@@ -65,13 +65,13 @@ Open JSON and CSV dataset of <!-- movekit:count -->697<!-- /movekit:count --> ex
   </tr>
 </table>
 
+If this dataset saves you time, [star it on GitHub](https://github.com/movekit-dev/exercise-database) to help other developers find it.
+
 <p align="center">
   <em>Structured exercise metadata and 12-language i18n packs in <code>data/</code> are free for commercial and indie apps under CC BY 4.0 (see <a href="./ATTRIBUTION.md">ATTRIBUTION.md</a>). Watermarked 3D MP4 <code>preview</code> and WebP <code>poster</code> URLs on <code>previews.movekit.com</code> are for development, staging, and evaluation only; clean unwatermarked high-resolution H.264 MP4s and audited coaching cues ship via MoveKit.</em>
 </p>
 
 [Live Exercise Browser](https://movekit-dev.github.io/exercise-database/) | [Setup](https://movekit-dev.github.io/exercise-database/setup.html) | [Explore in Datasette Lite](https://lite.datasette.io/?csv=https://raw.githubusercontent.com/movekit-dev/exercise-database/main/data/exercises.csv) | [Live JSON source](https://movekit.com/catalog.json) | [Attribution Guide](./ATTRIBUTION.md)
-
-> If this dataset saves you time, a GitHub star helps other fitness-app builders find it.
 
 ## Free vs. Paid
 
@@ -123,7 +123,16 @@ const { videoUrl, posterUrl } = media.resolve("barbell-bench-press");
 console.log(videoUrl, posterUrl);
 ```
 
-**Migrating from ExerciseDB or `free-exercise-db` (zero broken workout logs)**
+**Look up legacy IDs from ExerciseDB or `free-exercise-db`**
+
+The maps cover a subset of each dataset. [Check your IDs and current coverage](https://movekit-dev.github.io/exercise-database/setup.html#migrate) before migrating workout logs.
+
+| ID map | Source IDs matched | Exact | Alias | Close |
+| --- | ---: | ---: | ---: | ---: |
+| [ExerciseDB](./data/crosswalk-exercisedb.json) | 340 (25.7%) | 114 | 64 | 162 |
+| [`free-exercise-db`](./data/crosswalk-free-exercise-db.json) | 281 (31.9%) | 128 | 73 | 80 |
+
+Unmatched IDs return `undefined` in the lookup below. Keep the original ID for those entries and review `close` matches before replacing any IDs.
 
 ```ts
 const crosswalk = await fetch(
