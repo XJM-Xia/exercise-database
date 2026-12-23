@@ -1,0 +1,362 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		040F40ABFA4E75751CC7C56B /* DongZuoKuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC3238D87BF424625B92D81 /* DongZuoKuApp.swift */; };
+		33BEE86D77934279672EDF16 /* LICENSE-CODE in Resources */ = {isa = PBXBuildFile; fileRef = 0A78BDD72ECFB2CC4984DB5F /* LICENSE-CODE */; };
+		379824F4B3253D7304A60C1B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BBC9DC685AE1F6DEE4673010 /* Assets.xcassets */; };
+		799E5E90C3721A5363C52787 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = CA900CB80A95A551A589FDE2 /* LICENSE */; };
+		7A6B2ABB111FA3EC122686F6 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC8BD770AB8DB43EA816ACAF /* AboutView.swift */; };
+		81054A1D3D9723C5AAFB31F1 /* ATTRIBUTION.md in Resources */ = {isa = PBXBuildFile; fileRef = 1B5EBC9CB3BEA30AC9E9E1A0 /* ATTRIBUTION.md */; };
+		92C922195789086C6DC0D8A7 /* ExerciseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F08F280A245DEF7E849F1E /* ExerciseDetailView.swift */; };
+		9595E065B2B27768EAA87139 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EF48B245CF4B72063AE17D /* ContentView.swift */; };
+		9B32764CAAF2907BEA561F53 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8C08451F7B30A2AC7D6B2AA /* Models.swift */; };
+		9E86E0BBEC31C590FD22803B /* CatalogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B275242FE96BAF6CA4AB8EB6 /* CatalogStore.swift */; };
+		B803C60C22775D3DCCC4BE28 /* ExerciseListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A89A2A0E2FFE31F8A2D176 /* ExerciseListView.swift */; };
+		CAC21567D78BA790F1A7E3C4 /* data in Resources */ = {isa = PBXBuildFile; fileRef = BC55292526583600BA8F1F90 /* data */; };
+		CB36FF7F83B2CC1D051F1A2D /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = C59677340E14DB02E903573C /* NOTICE */; };
+		E2B1516B538F8F0BEF9C1302 /* RemoteMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDEE21F29CDAF44E181CA9EE /* RemoteMedia.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A78BDD72ECFB2CC4984DB5F /* LICENSE-CODE */ = {isa = PBXFileReference; path = "LICENSE-CODE"; sourceTree = "<group>"; };
+		12A89A2A0E2FFE31F8A2D176 /* ExerciseListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseListView.swift; sourceTree = "<group>"; };
+		1B5EBC9CB3BEA30AC9E9E1A0 /* ATTRIBUTION.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ATTRIBUTION.md; sourceTree = "<group>"; };
+		33EF48B245CF4B72063AE17D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		78D84A29FB679136D46A740D /* DongZuoKu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DongZuoKu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B275242FE96BAF6CA4AB8EB6 /* CatalogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogStore.swift; sourceTree = "<group>"; };
+		BBC9DC685AE1F6DEE4673010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BC55292526583600BA8F1F90 /* data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = data; path = ../../data; sourceTree = SOURCE_ROOT; };
+		BC8BD770AB8DB43EA816ACAF /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		BDEE21F29CDAF44E181CA9EE /* RemoteMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteMedia.swift; sourceTree = "<group>"; };
+		C59677340E14DB02E903573C /* NOTICE */ = {isa = PBXFileReference; path = NOTICE; sourceTree = "<group>"; };
+		C8C08451F7B30A2AC7D6B2AA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		CA900CB80A95A551A589FDE2 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+		F4F08F280A245DEF7E849F1E /* ExerciseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseDetailView.swift; sourceTree = "<group>"; };
+		FAC3238D87BF424625B92D81 /* DongZuoKuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DongZuoKuApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		779A7E9B63641AFA1D9DADEF = {
+			isa = PBXGroup;
+			children = (
+				BBC9DC685AE1F6DEE4673010 /* Assets.xcassets */,
+				FBEEF608266C5EA6B69AE8BF /* exercise-database */,
+				B3383A935DEC4146E44050C6 /* Sources */,
+				92B047D2E57F6D59CD2551A8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		92B047D2E57F6D59CD2551A8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				78D84A29FB679136D46A740D /* DongZuoKu.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B3383A935DEC4146E44050C6 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BC8BD770AB8DB43EA816ACAF /* AboutView.swift */,
+				B275242FE96BAF6CA4AB8EB6 /* CatalogStore.swift */,
+				33EF48B245CF4B72063AE17D /* ContentView.swift */,
+				FAC3238D87BF424625B92D81 /* DongZuoKuApp.swift */,
+				F4F08F280A245DEF7E849F1E /* ExerciseDetailView.swift */,
+				12A89A2A0E2FFE31F8A2D176 /* ExerciseListView.swift */,
+				C8C08451F7B30A2AC7D6B2AA /* Models.swift */,
+				BDEE21F29CDAF44E181CA9EE /* RemoteMedia.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		FBEEF608266C5EA6B69AE8BF /* exercise-database */ = {
+			isa = PBXGroup;
+			children = (
+				1B5EBC9CB3BEA30AC9E9E1A0 /* ATTRIBUTION.md */,
+				BC55292526583600BA8F1F90 /* data */,
+				CA900CB80A95A551A589FDE2 /* LICENSE */,
+				0A78BDD72ECFB2CC4984DB5F /* LICENSE-CODE */,
+				C59677340E14DB02E903573C /* NOTICE */,
+			);
+			name = "exercise-database";
+			path = ../..;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		59185B012B0705E5C1CE4A8F /* DongZuoKu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0C98228A856D0FDFB971491 /* Build configuration list for PBXNativeTarget "DongZuoKu" */;
+			buildPhases = (
+				74CC2BCC2CAEADD579C5E7C0 /* Sources */,
+				6B929F29A4D0AC27EA00A41B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DongZuoKu;
+			packageProductDependencies = (
+			);
+			productName = DongZuoKu;
+			productReference = 78D84A29FB679136D46A740D /* DongZuoKu.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8264BAA69BFC9D6AA2436DB7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 7EA51FF94315F2E17FBD58C7 /* Build configuration list for PBXProject "DongZuoKu" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 779A7E9B63641AFA1D9DADEF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 92B047D2E57F6D59CD2551A8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				59185B012B0705E5C1CE4A8F /* DongZuoKu */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6B929F29A4D0AC27EA00A41B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81054A1D3D9723C5AAFB31F1 /* ATTRIBUTION.md in Resources */,
+				379824F4B3253D7304A60C1B /* Assets.xcassets in Resources */,
+				799E5E90C3721A5363C52787 /* LICENSE in Resources */,
+				33BEE86D77934279672EDF16 /* LICENSE-CODE in Resources */,
+				CB36FF7F83B2CC1D051F1A2D /* NOTICE in Resources */,
+				CAC21567D78BA790F1A7E3C4 /* data in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		74CC2BCC2CAEADD579C5E7C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A6B2ABB111FA3EC122686F6 /* AboutView.swift in Sources */,
+				9E86E0BBEC31C590FD22803B /* CatalogStore.swift in Sources */,
+				9595E065B2B27768EAA87139 /* ContentView.swift in Sources */,
+				040F40ABFA4E75751CC7C56B /* DongZuoKuApp.swift in Sources */,
+				92C922195789086C6DC0D8A7 /* ExerciseDetailView.swift in Sources */,
+				B803C60C22775D3DCCC4BE28 /* ExerciseListView.swift in Sources */,
+				9B32764CAAF2907BEA561F53 /* Models.swift in Sources */,
+				E2B1516B538F8F0BEF9C1302 /* RemoteMedia.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3A85537335ADD6337BC253B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_ENTITLEMENTS = DongZuoKu.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dongzuoku.app;
+				PRODUCT_NAME = "动作库";
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+			};
+			name = Debug;
+		};
+		3F0DA90333F06CF67DE0B017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_ENTITLEMENTS = DongZuoKu.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dongzuoku.app;
+				PRODUCT_NAME = "动作库";
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+			};
+			name = Release;
+		};
+		6EE5F1923F6AF202C78FC43E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		82CE88FC19C95CA5B5DE2EA2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EA51FF94315F2E17FBD58C7 /* Build configuration list for PBXProject "DongZuoKu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82CE88FC19C95CA5B5DE2EA2 /* Debug */,
+				6EE5F1923F6AF202C78FC43E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F0C98228A856D0FDFB971491 /* Build configuration list for PBXNativeTarget "DongZuoKu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A85537335ADD6337BC253B8 /* Debug */,
+				3F0DA90333F06CF67DE0B017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8264BAA69BFC9D6AA2436DB7 /* Project object */;
+}
