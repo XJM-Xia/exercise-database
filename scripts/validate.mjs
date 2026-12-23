@@ -90,7 +90,7 @@ function walk(dir) {
       walk(full);
       continue;
     }
-    if (FORBIDDEN_MEDIA_EXT.test(entry.name)) {
+    if (FORBIDDEN_MEDIA_EXT.test(entry.name) && rel !== "phone-icon.png") {
       fail(`Forbidden binary media file committed: ${rel}`);
     }
     if (

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#F4F6F8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="动作库" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="动作库" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>动作库</title>
+  <link rel="manifest" href="./phone.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230B0F14'/%3E%3Crect x='36' y='42' width='108' height='28' rx='6' fill='%23F4F6F8'/%3E%3Crect x='36' y='76' width='108' height='28' rx='6' fill='%23F4F6F8'/%3E%3Crect x='36' y='110' width='108' height='28' rx='6' fill='%23F4F6F8'/%3E%3Crect x='36' y='42' width='10' height='28' fill='%230EA5E9'/%3E%3Crect x='36' y='76' width='10' height='28' fill='%2310B981'/%3E%3Crect x='36' y='110' width='10' height='28' fill='%236366F1'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./phone-icon.png" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F4F6F8;
+      --card: #FFFFFF;
+      --fg: #0B0F14;
+      --muted: #55606D;
+      --line: #E6E8EB;
+      --chip: #EEF1F4;
+      --accent: #0B0F14;
+      --media: #E9EBEE;
+      --danger: #9F1239;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    a { color: inherit; }
+
+    .app {
+      min-height: 100dvh;
+      padding: calc(12px + var(--safe-top)) calc(16px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding-bottom: 10px;
+      background: linear-gradient(var(--bg) 78%, rgba(244, 246, 248, 0));
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .install-note, .count, .hint, .legal, .fallback, .status {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .install-note {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .search {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--fg);
+      font-size: 16px;
+    }
+
+    .count { margin: 10px 2px 8px; }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      text-align: left;
+      color: inherit;
+    }
+
+    .thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      background: var(--media);
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb.is-empty {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .row-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .row-meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .empty, .error {
+      padding: 28px 8px;
+      text-align: center;
+    }
+
+    .detail { display: none; }
+    body.is-detail .catalog { display: none; }
+    body.is-detail .detail { display: block; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 0 0 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--fg);
+      font-size: 16px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .detail-en {
+      margin: 4px 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--media);
+      min-height: 180px;
+    }
+
+    .media img, .media video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: var(--media);
+    }
+
+    .media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+
+    .media video.is-playing { opacity: 1; }
+
+    .media-status {
+      margin: 8px 2px 0;
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .section p { margin: 0; line-height: 1.6; }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 8px 10px;
+      margin: 0;
+    }
+
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; }
+
+    .legal {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .legal p { margin: 0 0 8px; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="catalog" id="catalogView">
+      <header class="top">
+        <h1>动作库</h1>
+        <p class="install-note">请用 Safari 打开本页，点分享，再点「添加到主屏幕」。无需开发者账号，也不会经过 App Store。</p>
+        <input id="searchInput" class="search" type="search" enterkeyhint="search" placeholder="搜索动作、肌肉或器械" autocomplete="off" />
+        <p id="resultCount" class="count">正在载入动作库…</p>
+      </header>
+      <div id="exerciseList" class="list"></div>
+      <p id="emptyState" class="empty" hidden>没有找到匹配的动作。</p>
+      <p id="loadError" class="error" hidden>无法载入动作数据。请确认通过网页地址打开本页，并且 data 目录可以访问。</p>
+    </section>
+
+    <section class="detail" id="detailView" hidden>
+      <button id="backButton" class="back" type="button">返回目录</button>
+      <h1 id="detailName" class="detail-title"></h1>
+      <p id="detailEnglish" class="detail-en"></p>
+      <div class="media" id="mediaPane">
+        <img id="posterImage" alt="" />
+        <video id="previewVideo" muted playsinline loop preload="metadata"></video>
+      </div>
+      <p id="mediaStatus" class="media-status status">正在尝试加载官方预览…</p>
+      <section class="section">
+        <h2>要点</h2>
+        <p id="detailPoints"></p>
+      </section>
+      <section class="section">
+        <h2>训练信息</h2>
+        <dl class="kv">
+          <dt>主要肌肉</dt>
+          <dd id="detailPrimary"></dd>
+          <dt>辅助肌肉</dt>
+          <dd id="detailSecondary"></dd>
+          <dt>器械</dt>
+          <dd id="detailEquipment"></dd>
+        </dl>
+      </section>
+    </section>
+
+    <footer class="legal">
+      <p>动作数据由 <a href="https://movekit.com" rel="noopener">MoveKit</a> 提供，采用 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener nofollow">CC BY 4.0</a>。</p>
+      <p>本仓库只包含元数据，不包含视频或海报文件。数据集中的 poster 和 preview 地址指向 <a href="https://previews.movekit.com" rel="noopener">previews.movekit.com</a> 上带水印的评估预览，仅供本地开发、演示和评估。请保留水印，不要下载、镜像或再分发这些素材，也不要去除水印。完整许可边界见仓库中的 NOTICE。</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const resultCount = document.getElementById("resultCount");
+      const exerciseList = document.getElementById("exerciseList");
+      const emptyState = document.getElementById("emptyState");
+      const loadError = document.getElementById("loadError");
+      const catalogView = document.getElementById("catalogView");
+      const detailView = document.getElementById("detailView");
+      const backButton = document.getElementById("backButton");
+      const detailName = document.getElementById("detailName");
+      const detailEnglish = document.getElementById("detailEnglish");
+      const detailPoints = document.getElementById("detailPoints");
+      const detailPrimary = document.getElementById("detailPrimary");
+      const detailSecondary = document.getElementById("detailSecondary");
+      const detailEquipment = document.getElementById("detailEquipment");
+      const posterImage = document.getElementById("posterImage");
+      const previewVideo = document.getElementById("previewVideo");
+      const mediaStatus = document.getElementById("mediaStatus");
+
+      const state = {
+        exercises: [],
+        zh: null,
+        query: "",
+        current: null,
+        listScroll: 0,
+        posterOk: false,
+        videoOk: false,
+        posterDone: false,
+        videoDone: false
+      };
+
+      function chineseName(exercise) {
+        const item = state.zh && state.zh.exercises[exercise.slug];
+        return (item && item.name) || exercise.name;
+      }
+
+      function keyPoints(exercise) {
+        const item = state.zh && state.zh.exercises[exercise.slug];
+        return (item && item.description) || "暂无中文要点。";
+      }
+
+      function muscleLabel(name) {
+        return (state.zh && state.zh.muscles[name]) || name;
+      }
+
+      function equipmentLabel(name) {
+        return (state.zh && state.zh.equipment[name]) || name;
+      }
+
+      function joinLabels(values, mapper) {
+        if (!values || !values.length) return "无";
+        return values.map(mapper).join("、");
+      }
+
+      function searchBlob(exercise) {
+        const item = state.zh && state.zh.exercises[exercise.slug];
+        const parts = [
+          exercise.name,
+          exercise.slug,
+          exercise.id,
+          (exercise.aliases || []).join(" "),
+          (exercise.primaryMuscles || []).join(" "),
+          (exercise.secondaryMuscles || []).join(" "),
+          (exercise.equipment || []).join(" "),
+          chineseName(exercise),
+          item ? (item.aliases || []).join(" ") : "",
+          item ? item.description : "",
+          (exercise.primaryMuscles || []).map(muscleLabel).join(" "),
+          (exercise.secondaryMuscles || []).map(muscleLabel).join(" "),
+          (exercise.equipment || []).map(equipmentLabel).join(" ")
+        ];
+        return parts.join("\n").toLowerCase();
+      }
+
+      function filteredExercises() {
+        const query = state.query.trim().toLowerCase();
+        if (!query) return state.exercises;
+        return state.exercises.filter(function (exercise) {
+          return exercise._search.indexOf(query) !== -1;
+        });
+      }
+
+      function renderList() {
+        const items = filteredExercises();
+        resultCount.textContent = "共 " + items.length + " 个动作";
+        emptyState.hidden = items.length !== 0;
+        exerciseList.replaceChildren();
+        const frag = document.createDocumentFragment();
+        items.forEach(function (exercise) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "row";
+          button.dataset.slug = exercise.slug;
+
+          const thumb = document.createElement("img");
+          thumb.className = "thumb";
+          thumb.alt = "";
+          thumb.loading = "lazy";
+          thumb.decoding = "async";
+          thumb.src = exercise.poster;
+          thumb.addEventListener("error", function () {
+            const fallback = document.createElement("div");
+            fallback.className = "thumb is-empty";
+            fallback.textContent = "无图";
+            thumb.replaceWith(fallback);
+          });
+
+          const text = document.createElement("div");
+          const name = document.createElement("p");
+          name.className = "row-name";
+          name.textContent = chineseName(exercise);
+          const meta = document.createElement("p");
+          meta.className = "row-meta";
+          meta.textContent = joinLabels(exercise.primaryMuscles, muscleLabel) + " · " + joinLabels(exercise.equipment, equipmentLabel);
+          text.append(name, meta);
+          button.append(thumb, text);
+          button.addEventListener("click", function () {
+            openExercise(exercise.slug);
+          });
+          frag.append(button);
+        });
+        exerciseList.append(frag);
+      }
+
+      function stopPreview() {
+        previewVideo.pause();
+        previewVideo.removeAttribute("src");
+        previewVideo.removeAttribute("poster");
+        previewVideo.load();
+        previewVideo.classList.remove("is-playing");
+        posterImage.removeAttribute("src");
+        posterImage.hidden = false;
+      }
+
+      function updateMediaStatus() {
+        if (!state.posterDone || !state.videoDone) {
+          mediaStatus.textContent = "正在尝试加载官方预览…";
+          return;
+        }
+        if (state.videoOk) {
+          mediaStatus.textContent = "预览来自官方地址，画面含水印，仅供评估。";
+          return;
+        }
+        if (state.posterOk) {
+          mediaStatus.textContent = "动画无法加载，已显示海报。名称和要点仍可查看。";
+          return;
+        }
+        mediaStatus.textContent = "预览无法加载。名称和要点仍可查看。";
+      }
+
+      function loadPreview(exercise) {
+        state.posterOk = false;
+        state.videoOk = false;
+        state.posterDone = false;
+        state.videoDone = false;
+        updateMediaStatus();
+
+        posterImage.hidden = false;
+        posterImage.alt = chineseName(exercise) + " 海报";
+        posterImage.onload = function () {
+          state.posterOk = true;
+          state.posterDone = true;
+          updateMediaStatus();
+        };
+        posterImage.onerror = function () {
+          state.posterOk = false;
+          state.posterDone = true;
+          posterImage.hidden = true;
+          updateMediaStatus();
+        };
+        posterImage.src = exercise.poster;
+
+        previewVideo.classList.remove("is-playing");
+        previewVideo.muted = true;
+        previewVideo.defaultMuted = true;
+        previewVideo.playsInline = true;
+        previewVideo.setAttribute("playsinline", "");
+        previewVideo.setAttribute("muted", "");
+        previewVideo.poster = exercise.poster;
+        previewVideo.onloadeddata = function () {
+          state.videoOk = true;
+          state.videoDone = true;
+          previewVideo.classList.add("is-playing");
+          const playAttempt = previewVideo.play();
+          if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(function () {});
+          }
+          updateMediaStatus();
+        };
+        previewVideo.onerror = function () {
+          state.videoOk = false;
+          state.videoDone = true;
+          previewVideo.classList.remove("is-playing");
+          updateMediaStatus();
+        };
+        previewVideo.src = exercise.preview;
+      }
+
+      function showCatalog() {
+        document.body.classList.remove("is-detail");
+        catalogView.hidden = false;
+        detailView.hidden = true;
+        stopPreview();
+        state.current = null;
+        window.scrollTo(0, state.listScroll);
+      }
+
+      function showDetail(exercise) {
+        state.current = exercise;
+        document.body.classList.add("is-detail");
+        catalogView.hidden = true;
+        detailView.hidden = false;
+        detailName.textContent = chineseName(exercise);
+        detailEnglish.textContent = exercise.name;
+        detailPoints.textContent = keyPoints(exercise);
+        detailPrimary.textContent = joinLabels(exercise.primaryMuscles, muscleLabel);
+        detailSecondary.textContent = joinLabels(exercise.secondaryMuscles, muscleLabel);
+        detailEquipment.textContent = joinLabels(exercise.equipment, equipmentLabel);
+        loadPreview(exercise);
+        window.scrollTo(0, 0);
+      }
+
+      function route() {
+        const hash = location.hash.replace(/^#\/?/, "");
+        if (hash.indexOf("e/") === 0) {
+          const slug = decodeURIComponent(hash.slice(2));
+          const exercise = state.exercises.find(function (item) { return item.slug === slug; });
+          if (exercise) {
+            showDetail(exercise);
+            return;
+          }
+        }
+        showCatalog();
+      }
+
+      function openExercise(slug) {
+        state.listScroll = window.scrollY;
+        location.hash = "#/e/" + encodeURIComponent(slug);
+      }
+
+      backButton.addEventListener("click", function () {
+        if (location.hash) {
+          history.back();
+        } else {
+          showCatalog();
+        }
+      });
+
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value;
+        renderList();
+      });
+
+      window.addEventListener("hashchange", route);
+
+      Promise.all([
+        fetch("./data/exercises.json").then(function (res) {
+          if (!res.ok) throw new Error("exercises");
+          return res.json();
+        }),
+        fetch("./data/i18n/zh-CN.json").then(function (res) {
+          if (!res.ok) throw new Error("zh-CN");
+          return res.json();
+        })
+      ]).then(function (pair) {
+        const catalog = pair[0];
+        state.zh = pair[1];
+        state.exercises = (catalog.exercises || []).map(function (exercise) {
+          exercise._search = searchBlob(exercise);
+          return exercise;
+        });
+        loadError.hidden = true;
+        renderList();
+        route();
+      }).catch(function () {
+        resultCount.textContent = "";
+        loadError.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

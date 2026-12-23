@@ -1,0 +1,19 @@
+{
+  "name": "动作库",
+  "short_name": "动作库",
+  "lang": "zh-CN",
+  "start_url": "./phone.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "description": "中文动作库：浏览全部动作、搜索，并查看要点、肌肉和器械。",
+  "icons": [
+    {
+      "src": "./phone-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
